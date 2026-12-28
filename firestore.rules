@@ -12,6 +12,14 @@ rules_version = '2';
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
 //   · miles_tickets/{ticketId}    PulseMiles 오류·문의함 (lingo_tickets 와 동일)
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
+//   · redeem_codes/{codeHash}     1회용 리딤코드 · 선물 쿠폰 (문서 ID = 평문 코드의 SHA-256 hex)
+//       - 평문 코드는 저장하지 않음 / list: 관리자만 / get: 로그인 사용자(정확한 해시 1건)
+//       - create, delete: 관리자만 / update: 관리자 또는 미사용·미만료 코드를 본인 uid로 1회 사용 처리
+//       - grantDays: 혜택 지속 일수 (0 = 평생)
+//   · admin_vip/{uid}             VIP 명단 (PRO · AI 패스 · 관리자 배지)
+//       - get: 관리자 또는 본인 / list, delete: 관리자만
+//       - create, update: 관리자 또는 유효한 리딤코드를 사용(used=true, usedBy=본인)한 본인만
+//       - grantDays + vipExpiresAt(Timestamp|null): 0이면 null, >0이면 now + (grantDays+1)일 이하
 //
 // 관리자(isAdmin) = jbag02575@gmail.com + 이메일 인증 완료 계정
 //   · 통합 관리자 콘솔(pulse-admin/index.html)이 이 계정으로 로그인해 읽기/삭제를 수행합니다.
@@ -153,6 +161,58 @@ service cloud.firestore {
     // 선택 필드 app: 없으면 통과, 있으면 문자열 32자 이하만 허용
     function isValidOptionalApp(d) {
       return d.get('app', '') is string && d.get('app', '').size() <= 32;
+    }
+
+    // ------------------------------------------------------------------------
+    // 5) 1회용 리딤코드 redeem_codes/{codeHash} — 관리자 1회용 · 무료 선물 쿠폰
+    //    · 문서 ID = 평문 코드 정규화(code.toUpperCase().replace(/[^A-Z0-9]/g, ''))
+    //      후 SHA-256 소문자 hex(64자) — 평문 코드는 DB에 저장하지 않는다.
+    //    · list(전체 목록 스캔): 관리자만 / get(정확한 해시 1건): 로그인한(익명 포함) 사용자
+    //    · create, delete: 관리자만
+    //    · update: 관리자 또는 (미사용 + 미만료 + 본인 uid로 used=true 전환 +
+    //      used / usedBy / usedAt 3개 키만 변경 허용)
+    // ------------------------------------------------------------------------
+    match /redeem_codes/{codeHash} {
+      allow list: if isAdmin();
+      allow get: if request.auth != null;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (request.auth != null
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time
+        && request.resource.data.used == true
+        && request.resource.data.usedBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt']));
+    }
+
+    // ------------------------------------------------------------------------
+    // 6) VIP 명단 admin_vip/{uid}
+    //    · get: 관리자 또는 본인 / list, delete: 관리자만
+    //    · create, update: 관리자 또는 (본인 + 유효한 리딤코드 redeemed 조건)
+    //      - redeem_codes: 지금 used == false, expiresAt > now, 커밋 후 used == true & usedBy == 본인 uid
+    //      - pro · aiPass · adminBadge · app · grantDays 는 리딤코드 값과 일치해야 함
+    //    · grantDays(혜택 지속 일수, 0 = 평생) + vipExpiresAt(Timestamp | null)
+    //      - 0이면 vipExpiresAt == null
+    //      - >0이면 timestamp && vipExpiresAt <= request.time + (grantDays + 1)일 (+1일 시계 오차 버퍼)
+    // ------------------------------------------------------------------------
+    match /admin_vip/{uid} {
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list, delete: if isAdmin();
+      allow create, update: if isAdmin() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.codeHash is string
+        && request.resource.data.keys().hasOnly(['codeHash', 'app', 'pro', 'aiPass', 'adminBadge', 'grantDays', 'vipExpiresAt', 'createdAt', 'memo'])
+        && get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.used == false
+        && get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.expiresAt > request.time
+        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.used == true
+        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.usedBy == request.auth.uid
+        && request.resource.data.pro == get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.pro
+        && request.resource.data.aiPass == get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.aiPass
+        && request.resource.data.adminBadge == get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.adminBadge
+        && request.resource.data.app == get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.app
+        && request.resource.data.grantDays == get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeHash)).data.grantDays
+        && ((request.resource.data.grantDays == 0 && request.resource.data.vipExpiresAt == null)
+          || (request.resource.data.grantDays > 0
+            && request.resource.data.vipExpiresAt is timestamp
+            && request.resource.data.vipExpiresAt <= request.time + duration.value(request.resource.data.grantDays + 1, 'd'))));
     }
 
     // 그 밖의 경로는 기본 거부

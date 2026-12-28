@@ -317,16 +317,16 @@ code {
 }
 @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 
-/* ---------- 모바일 하단 4탭 ---------- */
+/* ---------- 모바일 하단 5탭 ---------- */
 .tabbar {
   position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--safe-b)); z-index: 40;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: 26px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 6px; border-radius: 26px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glass-hi);
 }
 .tab {
   -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ink-dim);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 8px 2px 7px; border-radius: 20px; font-size: 10.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  padding: 8px 1px 7px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
   cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent;
   transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -369,6 +369,81 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
 .conn-row .k { flex: 0 0 86px; color: var(--ink-faint); font-weight: 700; }
 .conn-row .v { min-width: 0; flex: 1 1 auto; font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; color: var(--ink-dim); }
 .mini-help { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-faint); }
+
+/* ---------- 코드·VIP 탭 (리딤코드 · 선물 쿠폰 · VIP) ---------- */
+.policy-note {
+  margin: 0 2px 12px; padding: 9px 12px; border-radius: 13px; font-size: 11.5px; line-height: 1.5;
+  color: #ffe7bd; background: rgba(255, 198, 107, 0.09); border: 1px solid rgba(255, 198, 107, 0.24);
+}
+.form-card { display: flex; flex-direction: column; gap: 12px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 640px) {
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid .span-2 { grid-column: 1 / -1; }
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-name { font-size: 11.5px; font-weight: 700; color: var(--ink-dim); margin-left: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-btn {
+  -webkit-appearance: none; appearance: none; min-height: 36px; padding: 0 11px; border-radius: 12px;
+  border: 1px solid rgba(170, 225, 255, 0.18); background: rgba(4, 10, 18, 0.55); color: var(--ink-dim);
+  font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.seg-btn[aria-pressed="true"] {
+  color: #04131d; background: linear-gradient(160deg, #b7f1ff 0%, #6fd4f8 55%, #45b6e9 100%);
+  border-color: rgba(190, 240, 255, 0.55); box-shadow: 0 6px 16px rgba(70, 200, 245, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.seg-btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.check-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-pill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 7px 11px; border-radius: 12px;
+  border: 1px solid rgba(170, 225, 255, 0.18); background: rgba(4, 10, 18, 0.5);
+  font-size: 12.5px; font-weight: 700; color: var(--ink-dim); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.check-pill input { width: 16px; height: 16px; margin: 0; accent-color: #6fd4f8; }
+.check-pill:has(input:checked) { color: var(--ink); border-color: rgba(127, 227, 255, 0.5); background: rgba(127, 227, 255, 0.12); }
+.text-input, .num-input {
+  height: 42px; padding: 0 12px; border-radius: 13px; border: 1px solid rgba(170, 225, 255, 0.2);
+  background: rgba(3, 9, 16, 0.62); color: var(--ink); font-size: 13.5px; outline: none; min-width: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.text-input::placeholder, .num-input::placeholder { color: var(--ink-faint); }
+.text-input:focus, .num-input:focus { border-color: rgba(127, 227, 255, 0.65); box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.16); }
+.num-input { width: 104px; flex: 0 0 auto; font-family: var(--mono); }
+.inline-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.inline-row .text-input { flex: 1 1 180px; }
+.redeem-result {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 12px; border-color: rgba(91, 230, 166, 0.38);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(91, 230, 166, 0.12);
+}
+.result-title { margin: 0; font-size: 16px; font-weight: 800; color: #c8ffe6; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.result-note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--ink-dim); overflow-wrap: anywhere; }
+.result-note b { color: var(--ink); }
+.code-lines {
+  display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; padding: 10px 12px; border-radius: 14px;
+  background: rgba(2, 6, 11, 0.72); border: 1px solid rgba(170, 225, 255, 0.12); -webkit-overflow-scrolling: touch;
+}
+.code-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.code-plain { font-family: var(--mono); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: #eaf6ff; overflow-wrap: anywhere; user-select: all; }
+.code-lines.is-single .code-plain { font-size: 20px; }
+.code-line .btn { min-height: 34px; padding: 6px 10px; font-size: 11.5px; }
+.gift-msg { min-height: 108px; font-family: var(--font); font-size: 13px; line-height: 1.55; resize: vertical; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.result-actions .btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 2px 10px; }
+.section-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.section-meta { font-size: 11.5px; color: var(--ink-dim); }
+.status-badge {
+  display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  border: 1px solid rgba(127, 227, 255, 0.22); background: rgba(127, 227, 255, 0.09); color: #bfefff;
+}
+.status-badge.pending { border-color: rgba(91, 230, 166, 0.45); background: rgba(91, 230, 166, 0.13); color: #c8ffe6; }
+.status-badge.used { border-color: rgba(127, 227, 255, 0.45); background: rgba(127, 227, 255, 0.14); color: #d6f5ff; }
+.status-badge.expired { border-color: rgba(170, 225, 255, 0.16); background: rgba(170, 225, 255, 0.05); color: var(--ink-faint); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.vip-uid { font-family: var(--mono); font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.vip-card.is-expired { opacity: 0.78; }
 
 /* ---------- 토스트 ---------- */
 .toast {
@@ -616,6 +691,39 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
   </div>
 </dialog>
 
+<!-- VIP 부여 모달 (티켓 카드 👑 VIP 부여) -->
+<dialog id="dlg-vip" class="modal" aria-labelledby="vip-dlg-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="vip-dlg-title" class="modal-title">👑 VIP 부여</h2>
+      <button id="vip-dlg-close-x" class="icon-btn" type="button" aria-label="닫기" title="닫기"></button>
+    </div>
+    <div id="vip-dlg-info" class="confirm-preview"></div>
+    <div class="field">
+      <span class="field-name">혜택 (하나 이상)</span>
+      <div class="check-row">
+        <label class="check-pill"><input type="checkbox" id="vipdlg-pro" checked><span>PRO (온디바이스)</span></label>
+        <label class="check-pill"><input type="checkbox" id="vipdlg-aipass"><span>AI 패스</span></label>
+        <label class="check-pill"><input type="checkbox" id="vipdlg-badge"><span>관리자 배지</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-name">혜택 기간 (0 = 평생)</span>
+      <div id="vip-dlg-grant"></div>
+    </div>
+    <div class="field">
+      <span class="field-name">메모 (선택)</span>
+      <input type="text" id="vip-dlg-memo" class="text-input" maxlength="120" placeholder="예: PulseCare 문의 VIP 부여" autocomplete="off">
+    </div>
+    <p id="vip-dlg-error" class="form-msg error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button id="vip-dlg-cancel" class="btn subtle" type="button">취소</button>
+      <span class="spacer"></span>
+      <button id="vip-dlg-save" class="btn primary" type="button">👑 VIP 부여</button>
+    </div>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -664,6 +772,12 @@ const TABS = [
     orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
     searchHint: '메시지 · 기기 · 버전 검색',
     empty: 'PulseMiles 문의함이 비어 있어요.',
+  },
+  {
+    id: 'codes', emoji: '🎟️', label: '코드·VIP', short: '코드·VIP',
+    kind: 'redeem', collection: 'redeem_codes',
+    searchHint: '',
+    empty: '아직 발급한 코드가 없어요.',
   },
 ];
 const TAB_BY_ID = Object.fromEntries(TABS.map((t) => [t.id, t]));
@@ -899,12 +1013,14 @@ const state = {
   tab: 'leaderboard',
   config: null,
   user: null,
-  data: { leaderboard: [], care: [], lingo: [], miles: [] },
-  loadedAt: { leaderboard: 0, care: 0, lingo: 0, miles: 0 },
-  loading: { leaderboard: false, care: false, lingo: false, miles: false },
-  error: { leaderboard: '', care: '', lingo: '', miles: '' },
-  search: { leaderboard: '', care: '', lingo: '', miles: '' },
-  crashOnly: { leaderboard: false, care: false, lingo: false, miles: false },
+  data: { leaderboard: [], care: [], lingo: [], miles: [], codes: [] },
+  loadedAt: { leaderboard: 0, care: 0, lingo: 0, miles: 0, codes: 0 },
+  loading: { leaderboard: false, care: false, lingo: false, miles: false, codes: false },
+  error: { leaderboard: '', care: '', lingo: '', miles: '', codes: '' },
+  search: { leaderboard: '', care: '', lingo: '', miles: '', codes: '' },
+  crashOnly: { leaderboard: false, care: false, lingo: false, miles: false, codes: false },
+  redeem: { list: [], vips: [], codesError: '', vipsError: '' },
+  lastIssue: null,
 };
 
 let fb = null;        // { app, auth, db, authApi, fsApi }
@@ -1093,6 +1209,9 @@ function resetDataCache() {
     state.error[t.id] = '';
     state.loading[t.id] = false;
   }
+  state.redeem = { list: [], vips: [], codesError: '', vipsError: '' };
+  state.lastIssue = null;
+  renderOneTimeResult();
 }
 
 async function handleAuthUser(user) {
@@ -1241,6 +1360,851 @@ function describeFirestoreError(err) {
   }
 }
 
+/* ------------------------------ 코드·VIP (리딤코드 · 선물 쿠폰 · admin_vip) ------------------------------ */
+const byId = (id) => document.getElementById(id);
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 0/O/1/I 제외 32자 (256 % 32 == 0 → 편향 없음)
+const REDEEM_APPS = [
+  { value: 'ALL', label: 'ALL', prefix: 'PA' },
+  { value: 'PulseCare', label: 'PulseCare', prefix: 'PC' },
+  { value: 'PulseLingo', label: 'PulseLingo', prefix: 'PL' },
+  { value: 'PulseMiles', label: 'PulseMiles', prefix: 'PM' },
+];
+const REDEEM_APP_BY_VALUE = Object.fromEntries(REDEEM_APPS.map((a) => [a.value, a]));
+const CODE_EXPIRY_OPTIONS = [
+  { value: 10 * 60 * 1000, label: '10분' },
+  { value: 60 * 60 * 1000, label: '1시간' },
+  { value: 24 * 60 * 60 * 1000, label: '24시간' },
+  { value: 7 * 24 * 60 * 60 * 1000, label: '7일' },
+  { value: 30 * 24 * 60 * 60 * 1000, label: '30일' },
+];
+const GRANT_PRESET_DAYS = [7, 30, 90, 365, 0];
+const MEMO_PRESETS = ['관리자 본인', '버그 보상', '체험단·유튜버', '지인 선물'];
+const CODE_COUNT_MAX = 500;   // Firestore writeBatch 1회 최대 500개
+const GRANT_DAYS_MAX = 3650;  // 10년
+const ADMIN_DIRECT_HASH = 'ADMIN_DIRECT';
+
+let redeemUI = null;
+let issueBusy = false;
+let vipDlg = null;
+let vipDialogCtx = null; // { uid, app }
+
+function normalizeRedeemCode(code) {
+  return String(code).toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function generateRedeemCode(prefix) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let body = '';
+  for (let i = 0; i < 8; i += 1) body += CODE_ALPHABET[bytes[i] & 31];
+  return `${prefix}-${body.slice(0, 4)}-${body.slice(4, 8)}`;
+}
+
+function maskedRedeemCode(code) {
+  const parts = String(code).split('-');
+  return `${parts[0] || '??'}-${parts[1] || '????'}-••••`;
+}
+
+function benefitChips(b) {
+  const out = [];
+  if (b && b.pro === true) out.push('PRO');
+  if (b && b.aiPass === true) out.push('AI 패스');
+  if (b && b.adminBadge === true) out.push('관리자 배지');
+  return out;
+}
+
+function grantDaysLabel(days) {
+  if (days === 0) return '평생';
+  if (days === 365) return '1년';
+  return `${days}일`;
+}
+
+function fmtDateOnly(d) {
+  if (!d) return '—';
+  try { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; } catch (_) { return '—'; }
+}
+
+function redeemAppName(app) {
+  const meta = REDEEM_APP_BY_VALUE[app];
+  if (!meta) return asString(app) || 'ALL';
+  return meta.value === 'ALL' ? 'Pulse 전체' : meta.label;
+}
+
+function couponTitle(meta) {
+  const benefit = benefitChips(meta).join(' + ') || '혜택';
+  const period = meta.grantDays === 0 ? '평생' : grantDaysLabel(meta.grantDays);
+  return `[${redeemAppName(meta.app)}] ${benefit} ${period} 무료 쿠폰`;
+}
+
+function buildGiftMessage(meta) {
+  const lines = [`🎁 ${couponTitle(meta)}`];
+  if (meta.codes.length === 1) lines.push(`코드: ${meta.codes[0]}`);
+  else {
+    lines.push(`코드 (${meta.codes.length}장):`);
+    for (const c of meta.codes) lines.push(c);
+  }
+  lines.push('사용법: 앱 설정 → 버전 7번 탭 → 코드 입력');
+  lines.push(`유효기간: ~${fmtDateOnly(meta.expiresAt)}`);
+  return lines.join('\n');
+}
+
+function codeStatus(item) {
+  if (item.used === true) return { key: 'used', label: '사용됨' };
+  const exp = toDate(item.expiresAt);
+  if (exp && exp.getTime() <= Date.now()) return { key: 'expired', label: '만료됨' };
+  return { key: 'pending', label: '대기중' };
+}
+
+function describeRedeemError(err) {
+  const code = err && typeof err.code === 'string' ? String(err.code).replace(/^firestore\//, '') : '';
+  if (code === 'permission-denied') {
+    return '권한이 거부됐어요 (permission-denied). 새 firestore.rules(redeem_codes · admin_vip 규칙)를 Firebase 콘솔 규칙 탭에 게시했는지 확인해 주세요.';
+  }
+  return describeFirestoreError(err);
+}
+
+/* ----- 폼 컨트롤 빌더 ----- */
+function fieldBox(label, control, extraClass) {
+  return h('div', { class: `field${extraClass ? ` ${extraClass}` : ''}` },
+    h('span', { class: 'field-name', text: label }),
+    control
+  );
+}
+
+function checkPill(input, text) {
+  return h('label', { class: 'check-pill' }, input, h('span', { text }));
+}
+
+function buildSegControl(id, options, defaultValue) {
+  let value = defaultValue;
+  const btns = new Map();
+  const el = h('div', { class: 'seg', id, role: 'group' });
+  for (const opt of options) {
+    const btn = h('button', {
+      class: 'seg-btn', type: 'button', 'aria-pressed': String(opt.value === value), dataset: { value: String(opt.value) },
+      on: { click: () => { value = opt.value; for (const [k, b] of btns) b.setAttribute('aria-pressed', String(k === value)); } },
+    }, opt.label);
+    btns.set(opt.value, btn);
+    el.appendChild(btn);
+  }
+  return {
+    el,
+    get: () => value,
+    set: (v) => { value = v; for (const [k, b] of btns) b.setAttribute('aria-pressed', String(k === value)); },
+  };
+}
+
+function buildGrantControl(idPrefix, defaultDays) {
+  let value = defaultDays;
+  const btns = new Map();
+  const input = h('input', {
+    type: 'number', id: `${idPrefix}-days-custom`, class: 'num-input', min: '0', max: String(GRANT_DAYS_MAX), step: '1',
+    inputmode: 'numeric', placeholder: '직접 입력 (일)', 'aria-label': '혜택 기간 직접 입력 (일, 0 = 평생)',
+  });
+  input.value = String(defaultDays);
+  const seg = h('div', { class: 'seg', id: `${idPrefix}-days-seg`, role: 'group' });
+  function sync() {
+    for (const [d, b] of btns) b.setAttribute('aria-pressed', String(Number.isInteger(value) && d === value));
+    if (document.activeElement !== input) input.value = Number.isFinite(value) ? String(value) : '';
+  }
+  for (const d of GRANT_PRESET_DAYS) {
+    const label = d === 0 ? '평생' : (d === 365 ? '1년' : `${d}일`);
+    const b = h('button', {
+      class: 'seg-btn', type: 'button', 'aria-pressed': String(d === value), dataset: { days: String(d) },
+      on: { click: () => { value = d; input.value = String(d); sync(); } },
+    }, label);
+    btns.set(d, b);
+    seg.appendChild(b);
+  }
+  input.addEventListener('input', () => {
+    const raw = input.value.trim();
+    if (raw === '') { value = NaN; sync(); return; }
+    const n = Number(raw);
+    value = Number.isInteger(n) ? n : NaN;
+    sync();
+  });
+  sync();
+  const el = h('div', { class: 'inline-row' }, seg, input);
+  return {
+    el,
+    input,
+    getDays: () => {
+      const raw = input.value.trim();
+      if (raw === '') return NaN;
+      const n = Number(raw);
+      return Number.isInteger(n) ? n : NaN;
+    },
+    setDays: (d) => { value = d; input.value = String(d); sync(); },
+  };
+}
+
+/* ----- 코드·VIP 탭 패널 ----- */
+function buildRedeemPanel(tab, refreshBtn) {
+  const appSeg = buildSegControl('issue-app', REDEEM_APPS.map((a) => ({ value: a.value, label: `${a.value} (${a.prefix})` })), 'ALL');
+  const expirySeg = buildSegControl('issue-expiry', CODE_EXPIRY_OPTIONS.map((o) => ({ value: o.value, label: o.label })), 24 * 60 * 60 * 1000);
+  const grantCtl = buildGrantControl('issue', 0);
+
+  const proCb = h('input', { type: 'checkbox', id: 'issue-pro', checked: true });
+  const aiCb = h('input', { type: 'checkbox', id: 'issue-aipass' });
+  const badgeCb = h('input', { type: 'checkbox', id: 'issue-badge' });
+
+  const countInput = h('input', {
+    type: 'number', id: 'issue-count', class: 'num-input', min: '1', max: String(CODE_COUNT_MAX), step: '1', value: '1',
+    inputmode: 'numeric', 'aria-label': `발급 수량 (1~${CODE_COUNT_MAX})`,
+  });
+  const countChips = [1, 5, 10, 50].map((n) => h('button', {
+    class: 'seg-btn', type: 'button', dataset: { quickCount: String(n) },
+    on: { click: () => { countInput.value = String(n); } },
+  }, `${n}장`));
+
+  const memoInput = h('input', {
+    type: 'text', id: 'issue-memo', class: 'text-input', maxlength: '120',
+    placeholder: '예: 지환님 폴드, 지인 선물', autocomplete: 'off',
+  });
+  const memoChips = MEMO_PRESETS.map((m) => h('button', {
+    class: 'seg-btn', type: 'button', dataset: { memoPreset: m },
+    on: { click: () => { memoInput.value = m; } },
+  }, m));
+
+  const issueCard = h('div', { class: 'glass card form-card', id: 'redeem-issue-card' },
+    h('div', { class: 'card-top' },
+      h('h3', { class: 'card-title', text: '🎟️ 1회용 코드 발급기' }),
+      h('span', { class: 'chip', text: '관리자 1회용 · 무료 선물 쿠폰' })
+    ),
+    h('div', { class: 'form-grid' },
+      fieldBox('앱 선택', appSeg.el, 'span-2'),
+      fieldBox('코드 유효기간 (입력 마감)', expirySeg.el),
+      fieldBox(`발급 수량 (1~${CODE_COUNT_MAX}장)`, h('div', { class: 'inline-row' }, countInput, countChips)),
+      fieldBox('혜택 (하나 이상)', h('div', { class: 'check-row' },
+        checkPill(proCb, 'PRO (온디바이스)'), checkPill(aiCb, 'AI 패스'), checkPill(badgeCb, '관리자 배지')), 'span-2'),
+      fieldBox(`혜택 기간 (지속 일수 · 0 = 평생, 최대 ${GRANT_DAYS_MAX}일)`, grantCtl.el, 'span-2'),
+      fieldBox('메모 (선택 · 최대 120자)', h('div', { class: 'field' },
+        h('div', { class: 'seg' }, memoChips), memoInput), 'span-2')
+    ),
+    h('p', { class: 'form-msg error', id: 'redeem-issue-error', role: 'alert', hidden: true }),
+    h('button', { class: 'btn primary block', type: 'button', id: 'redeem-issue-btn', on: { click: () => { void issueRedeemCodes(); } } }, '🎟️ 1회용 코드 발급')
+  );
+
+  const resultBox = h('div', { class: 'glass card redeem-result', id: 'redeem-result', hidden: true });
+  const codesList = h('div', { class: 'list', id: 'redeem-codes-list' });
+
+  const vipUid = h('input', {
+    type: 'text', id: 'vip-uid', class: 'text-input mono', maxlength: '128',
+    placeholder: 'Firebase UID (문의 카드의 uid)', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+  });
+  const vipPro = h('input', { type: 'checkbox', id: 'vipdir-pro', checked: true });
+  const vipAi = h('input', { type: 'checkbox', id: 'vipdir-aipass' });
+  const vipBadge = h('input', { type: 'checkbox', id: 'vipdir-badge' });
+  const vipGrant = buildGrantControl('vipdir', 0);
+  const vipMemo = h('input', {
+    type: 'text', id: 'vipdir-memo', class: 'text-input', maxlength: '120',
+    placeholder: '예: 지환님 폴드 본인 개통', autocomplete: 'off',
+  });
+  const vipCardEl = h('div', { class: 'glass card form-card', id: 'vip-direct-card' },
+    h('div', { class: 'card-top' },
+      h('h3', { class: 'card-title', text: '👑 VIP 직접 발급 / 수정' }),
+      h('span', { class: 'chip', text: 'admin_vip/{uid}' })
+    ),
+    h('div', { class: 'form-grid' },
+      fieldBox('UID (Firebase 사용자 uid)', vipUid, 'span-2'),
+      fieldBox('혜택 (하나 이상)', h('div', { class: 'check-row' },
+        checkPill(vipPro, 'PRO (온디바이스)'), checkPill(vipAi, 'AI 패스'), checkPill(vipBadge, '관리자 배지')), 'span-2'),
+      fieldBox(`혜택 기간 (0 = 평생, 최대 ${GRANT_DAYS_MAX}일)`, vipGrant.el, 'span-2'),
+      fieldBox('메모 (선택)', vipMemo, 'span-2')
+    ),
+    h('p', { class: 'form-msg error', id: 'vip-direct-error', role: 'alert', hidden: true }),
+    h('button', { class: 'btn primary block', type: 'button', id: 'vip-direct-save', on: { click: () => { void saveDirectVip(); } } }, '👑 VIP 발급/수정')
+  );
+
+  const vipList = h('div', { class: 'list', id: 'admin-vip-list' });
+
+  redeemUI = {
+    app: appSeg, expiry: expirySeg, grant: grantCtl,
+    pro: proCb, aiPass: aiCb, badge: badgeCb,
+    count: countInput, memo: memoInput,
+    vip: { uid: vipUid, pro: vipPro, aiPass: vipAi, badge: vipBadge, grant: vipGrant, memo: vipMemo },
+  };
+
+  return h('section', {
+    class: 'panel', id: `panel-${tab.id}`, role: 'tabpanel', 'aria-label': tab.label,
+    dataset: { tab: tab.id }, hidden: true,
+  },
+    h('div', { class: 'panel-head' },
+      h('div', { class: 'panel-title-wrap' },
+        h('h2', { class: 'panel-title' },
+          h('span', { class: 'panel-emoji', text: tab.emoji, 'aria-hidden': 'true' }),
+          h('span', { text: tab.label })
+        ),
+        h('p', { class: 'panel-sub', dataset: { role: 'meta' }, text: '' })
+      ),
+      refreshBtn
+    ),
+    h('p', { class: 'policy-note', text: '무료 선물·테스터·보상용 전용 (외부 유료 판매 시 Play 결제 정책 위반)' }),
+    issueCard,
+    resultBox,
+    h('div', { class: 'section-head' },
+      h('h3', { class: 'section-title', text: '📜 발급 코드 목록' }),
+      h('span', { class: 'section-meta', dataset: { role: 'codes-count' } })
+    ),
+    codesList,
+    h('div', { class: 'section-head' },
+      h('h3', { class: 'section-title', text: '👑 VIP 목록 (admin_vip)' }),
+      h('span', { class: 'section-meta', dataset: { role: 'vips-count' } })
+    ),
+    vipCardEl,
+    vipList
+  );
+}
+
+/* ----- 데이터 로드 ----- */
+async function loadRedeemTab() {
+  if (!fb || !state.user) return;
+  if (state.loading.codes) return;
+  state.loading.codes = true;
+  state.error.codes = '';
+  renderRedeemTab();
+  const { db, fsApi } = fb;
+  let list = [];
+  let codesError = '';
+  let vips = [];
+  let vipsError = '';
+  try {
+    const snap = await fsApi.getDocs(fsApi.query(
+      fsApi.collection(db, 'redeem_codes'),
+      fsApi.orderBy('createdAt', 'desc'),
+      fsApi.limit(300)
+    ));
+    snap.forEach((d) => list.push(Object.assign({ id: d.id }, d.data())));
+  } catch (err) {
+    console.warn('[PulseAdmin] load failed redeem_codes', err && err.code);
+    codesError = describeRedeemError(err);
+  }
+  try {
+    const snap = await fsApi.getDocs(fsApi.query(
+      fsApi.collection(db, 'admin_vip'),
+      fsApi.limit(300)
+    ));
+    snap.forEach((d) => vips.push(Object.assign({ id: d.id }, d.data())));
+    vips.sort((a, b) => {
+      const ta = toDate(a.createdAt);
+      const tb = toDate(b.createdAt);
+      return (tb ? tb.getTime() : 0) - (ta ? ta.getTime() : 0);
+    });
+  } catch (err) {
+    console.warn('[PulseAdmin] load failed admin_vip', err && err.code);
+    vipsError = describeRedeemError(err);
+  }
+  if (!state.user) return;
+  state.redeem.list = list;
+  state.redeem.codesError = codesError;
+  state.redeem.vips = vips;
+  state.redeem.vipsError = vipsError;
+  state.loadedAt.codes = Date.now();
+  state.loading.codes = false;
+  renderRedeemTab();
+}
+
+/* ----- 렌더 ----- */
+function redeemCodeCard(item) {
+  const st = codeStatus(item);
+  const exp = toDate(item.expiresAt);
+  const app = asString(item.app) || 'ALL';
+  const g = typeof item.grantDays === 'number' ? item.grantDays : 0;
+  const chips = benefitChips(item);
+  const memo = asString(item.memo);
+  const usedBy = asString(item.usedBy);
+  return h('article', { class: 'card glass ticket-card code-card', dataset: { id: asString(item.id) } },
+    h('div', { class: 'card-body' },
+      h('div', { class: 'ticket-head' },
+        h('span', { class: `status-badge ${st.key}`, text: st.label }),
+        h('span', { class: 'chip app-chip', text: app }),
+        h('span', { class: 'ticket-time', text: `만료 ${fmtRel(exp)}`, title: fmtAbs(exp) })
+      ),
+      h('h3', { class: 'card-title mono', text: asString(item.maskedCode) || `${asString(item.id).slice(0, 12)}…` }),
+      chips.length ? h('div', { class: 'chip-row' }, chips.map((c) => h('span', { class: 'chip', text: c }))) : null,
+      h('p', { class: 'card-sub', text: `혜택 기간 ${grantDaysLabel(g)} · 메모 ${memo || '—'}${usedBy ? ` · 사용자 ${usedBy}` : ''}` }),
+      h('p', { class: 'doc-id', text: `hash ${asString(item.id)}` })
+    ),
+    h('div', { class: 'card-actions' },
+      h('button', {
+        class: 'btn danger-ghost', type: 'button', dataset: { action: 'discard-code' },
+        'aria-label': `${asString(item.maskedCode) || '코드'} 폐기/삭제`,
+        on: { click: () => openCodeDiscardConfirm(item) },
+      }, svgIcon(ICON.trash, { size: 16 }), h('span', { text: '폐기/삭제' }))
+    )
+  );
+}
+
+function vipCard(item) {
+  const uid = asString(item.id) || asString(item.uid);
+  const g = typeof item.grantDays === 'number' ? item.grantDays : 0;
+  const exp = toDate(item.vipExpiresAt);
+  const expired = g > 0 && exp && exp.getTime() <= Date.now();
+  const chips = benefitChips(item);
+  const codeHash = asString(item.codeHash);
+  const memo = asString(item.memo);
+  const created = toDate(item.createdAt);
+  return h('article', { class: `card glass ticket-card vip-card${expired ? ' is-expired' : ''}`, dataset: { id: uid } },
+    h('div', { class: 'card-body' },
+      h('div', { class: 'ticket-head' },
+        h('span', { class: `status-badge ${expired ? 'expired' : 'pending'}`, text: expired ? '기간 만료' : (g === 0 ? '평생' : `${grantDaysLabel(g)} 유효`) }),
+        h('span', { class: 'chip app-chip', text: asString(item.app) || 'ALL' }),
+        h('span', { class: 'ticket-time', text: fmtRel(created), title: fmtAbs(created) })
+      ),
+      h('h3', { class: 'card-title vip-uid', text: uid }),
+      h('div', { class: 'chip-row' }, chips.length ? chips.map((c) => h('span', { class: 'chip', text: c })) : h('span', { class: 'chip', text: '혜택 없음' })),
+      h('p', { class: 'card-sub', text: `혜택 기간 ${g === 0 ? '평생' : `${g}일${exp ? ` · ~${fmtAbs(exp)}` : ''}`} · 메모 ${memo || '—'}` }),
+      h('p', { class: 'doc-id', text: `codeHash ${codeHash === ADMIN_DIRECT_HASH ? '관리자 직접 발급' : (codeHash ? `${codeHash.slice(0, 16)}…` : '—')}` })
+    ),
+    h('div', { class: 'card-actions' },
+      h('button', { class: 'btn subtle', type: 'button', dataset: { action: 'edit-vip' }, on: { click: () => loadVipIntoDirectForm(item) } }, '수정'),
+      h('button', { class: 'btn danger-ghost', type: 'button', dataset: { action: 'revoke-vip' }, 'aria-label': `${uid} VIP 회수`, on: { click: () => openVipRevokeConfirm(item) } }, svgIcon(ICON.trash, { size: 16 }), h('span', { text: '회수' }))
+    )
+  );
+}
+
+function renderOneTimeResult() {
+  const box = byId('redeem-result');
+  if (!box) return;
+  const last = state.lastIssue;
+  if (!last) { box.hidden = true; box.replaceChildren(); return; }
+  box.hidden = false;
+  box.replaceChildren();
+  const count = last.codes.length;
+  const benefits = benefitChips(last).join(' + ') || '—';
+  box.appendChild(h('h3', { class: 'result-title', text: `🎉 ${count === 1 ? '1회용 코드 1장' : `1회용 코드 ${count}장`} 발급 완료 — 지금 복사하세요!` }));
+  box.appendChild(h('p', { class: 'result-note', text: '평문 코드는 지금 이 화면에서 한 번만 표시돼요. DB엔 SHA-256 해시만 저장돼 다시 볼 수 없어요.' }));
+  box.appendChild(h('p', { class: 'result-note' },
+    h('b', { text: redeemAppName(last.app) }),
+    ` · 혜택 ${benefits} · 혜택 기간 ${grantDaysLabel(last.grantDays)} · 코드 유효기간 ~${fmtAbs(last.expiresAt)}${last.memo ? ` · 메모 ${last.memo}` : ''}`
+  ));
+  const lines = h('div', { class: `code-lines${count === 1 ? ' is-single' : ''}`, id: 'redeem-code-lines' });
+  for (const code of last.codes) {
+    lines.appendChild(h('div', { class: 'code-line' },
+      h('span', { class: 'code-plain', text: code }),
+      count <= 20 ? h('button', {
+        class: 'btn subtle', type: 'button', 'aria-label': `${code} 복사`,
+        on: { click: async () => {
+          const ok = await copyText(code);
+          toast(ok ? `${code} 복사했어요.` : '복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.', ok ? 'info' : 'warn');
+        } },
+      }, '복사') : null
+    ));
+  }
+  box.appendChild(lines);
+  box.appendChild(h('div', { class: 'result-actions' },
+    h('button', { class: 'btn primary', type: 'button', id: 'redeem-copy-all', on: { click: async () => {
+      const ok = await copyText(last.codes.join('\n'));
+      toast(ok ? (count === 1 ? '코드를 복사했어요.' : `${count}장 전체 코드를 복사했어요.`) : '복사하지 못했어요.', ok ? 'info' : 'warn');
+    } } }, svgIcon(ICON.copy, { size: 16 }), h('span', { text: '전체 복사' })),
+    h('button', { class: 'btn subtle', type: 'button', id: 'redeem-csv', on: { click: () => { saveIssuedCsv(last); } } }, '⬇️ CSV 저장'),
+    h('button', { class: 'btn subtle', type: 'button', id: 'redeem-clear', on: { click: () => { state.lastIssue = null; renderOneTimeResult(); } } }, '화면에서 지우기')
+  ));
+  box.appendChild(h('div', { class: 'section-head' },
+    h('h4', { class: 'section-title', text: '💬 카톡/DM 선물 메시지' })
+  ));
+  const msgArea = h('textarea', { class: 'code-input gift-msg', id: 'redeem-gift-msg', rows: '5', spellcheck: 'false', 'aria-label': '카톡/DM 선물 메시지' });
+  msgArea.value = typeof last.msgDraft === 'string' ? last.msgDraft : buildGiftMessage(last);
+  msgArea.addEventListener('input', () => { last.msgDraft = msgArea.value; });
+  box.appendChild(msgArea);
+  box.appendChild(h('div', { class: 'result-actions' },
+    h('button', { class: 'btn subtle', type: 'button', id: 'redeem-copy-msg', on: { click: async () => {
+      const ok = await copyText(msgArea.value);
+      toast(ok ? '선물 메시지를 복사했어요.' : '복사하지 못했어요. 메시지를 길게 눌러 직접 복사해 주세요.', ok ? 'info' : 'warn');
+    } } }, svgIcon(ICON.copy, { size: 16 }), h('span', { text: '메시지 복사' }))
+  ));
+}
+
+function renderRedeemTab() {
+  const panel = byId('panel-codes');
+  if (!panel) return;
+  const loading = state.loading.codes === true;
+  const refreshBtn = panel.querySelector('[data-action="refresh"]');
+  if (refreshBtn) { refreshBtn.disabled = loading; refreshBtn.classList.toggle('is-loading', loading); }
+
+  const metaEl = panel.querySelector('[data-role="meta"]');
+  if (metaEl) {
+    if (loading) metaEl.textContent = '불러오는 중…';
+    else {
+      const parts = [];
+      parts.push(state.redeem.codesError ? '코드 불러오기 실패' : `발급 코드 ${state.redeem.list.length}장`);
+      parts.push(state.redeem.vipsError ? 'VIP 불러오기 실패' : `VIP ${state.redeem.vips.length}명`);
+      if (state.loadedAt.codes) parts.push(`${fmtRel(new Date(state.loadedAt.codes))} 갱신`);
+      metaEl.textContent = parts.join(' · ');
+    }
+  }
+
+  renderOneTimeResult();
+
+  const codesList = byId('redeem-codes-list');
+  const codesCount = panel.querySelector('[data-role="codes-count"]');
+  if (codesCount) codesCount.textContent = loading ? '' : `${state.redeem.list.length}장`;
+  if (codesList) {
+    codesList.replaceChildren();
+    if (loading && state.redeem.list.length === 0) {
+      codesList.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    } else if (state.redeem.codesError) {
+      codesList.appendChild(h('div', { class: 'state-card glass' },
+        h('div', { class: 'state-emoji', text: '🛰️', 'aria-hidden': 'true' }),
+        h('h3', { class: 'state-title', text: '코드 목록을 불러오지 못했어요' }),
+        h('p', { class: 'state-desc', text: state.redeem.codesError }),
+        h('button', { class: 'btn primary', type: 'button', on: { click: () => { void loadRedeemTab(); } } }, '다시 시도')
+      ));
+    } else if (state.redeem.list.length === 0) {
+      codesList.appendChild(emptyCard('🎟️', '아직 발급한 코드가 없어요', '위 발급기에서 1회용 코드·선물 쿠폰을 만들어 보세요.'));
+    } else {
+      const frag = document.createDocumentFragment();
+      for (const item of state.redeem.list) frag.appendChild(redeemCodeCard(item));
+      codesList.appendChild(frag);
+    }
+  }
+
+  const vipList = byId('admin-vip-list');
+  const vipsCount = panel.querySelector('[data-role="vips-count"]');
+  if (vipsCount) vipsCount.textContent = loading ? '' : `${state.redeem.vips.length}명`;
+  if (vipList) {
+    vipList.replaceChildren();
+    if (loading && state.redeem.vips.length === 0) {
+      vipList.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    } else if (state.redeem.vipsError) {
+      vipList.appendChild(h('div', { class: 'state-card glass' },
+        h('div', { class: 'state-emoji', text: '🛰️', 'aria-hidden': 'true' }),
+        h('h3', { class: 'state-title', text: 'VIP 목록을 불러오지 못했어요' }),
+        h('p', { class: 'state-desc', text: state.redeem.vipsError }),
+        h('button', { class: 'btn primary', type: 'button', on: { click: () => { void loadRedeemTab(); } } }, '다시 시도')
+      ));
+    } else if (state.redeem.vips.length === 0) {
+      vipList.appendChild(emptyCard('👑', '아직 VIP가 없어요', 'UID를 직접 넣거나 문의 카드의 [👑 VIP 부여] 버튼으로 바로 부여할 수 있어요.'));
+    } else {
+      const frag = document.createDocumentFragment();
+      for (const item of state.redeem.vips) frag.appendChild(vipCard(item));
+      vipList.appendChild(frag);
+    }
+  }
+}
+
+/* ----- CSV 저장 (로컬 Blob 다운로드, 외부 요청 0건) ----- */
+function csvEscape(value) {
+  let s = String(value === null || value === undefined ? '' : value);
+  if (/^[=+\-@]/.test(s)) s = `'${s}`;
+  if (/[",\r\n]/.test(s)) s = `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+function downloadCsv(filename, rows) {
+  const csv = '\uFEFF' + rows.map((r) => r.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) { /* 무시 */ } }, 2000);
+}
+
+function saveIssuedCsv(last) {
+  const header = ['코드', '앱', '혜택', '혜택기간(일)', '코드유효기한', '메모', 'codeHash'];
+  const rows = [header];
+  const benefits = benefitChips(last).join(' + ');
+  for (let i = 0; i < last.codes.length; i += 1) {
+    rows.push([
+      last.codes[i],
+      last.app,
+      benefits,
+      last.grantDays === 0 ? '0 (평생)' : String(last.grantDays),
+      fmtAbs(last.expiresAt),
+      last.memo || '',
+      last.hashes[i] || '',
+    ]);
+  }
+  const d = new Date();
+  const filename = `pulse-coupon-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.csv`;
+  downloadCsv(filename, rows);
+  toast('CSV 파일을 저장했어요. (평문 코드가 들어 있어요!)');
+}
+
+/* ----- 코드 발급 ----- */
+async function issueRedeemCodes() {
+  if (issueBusy || !redeemUI) return;
+  const errEl = byId('redeem-issue-error');
+  const btn = byId('redeem-issue-btn');
+  const hideErr = () => { if (errEl) { errEl.hidden = true; errEl.textContent = ''; } };
+  const showErr = (msg) => { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } };
+  hideErr();
+  if (!fb || !state.user) return;
+
+  const app = redeemUI.app.get();
+  const expiryMs = redeemUI.expiry.get();
+  const countRaw = redeemUI.count.value.trim();
+  const count = Number(countRaw);
+  const benefits = { pro: redeemUI.pro.checked === true, aiPass: redeemUI.aiPass.checked === true, adminBadge: redeemUI.badge.checked === true };
+  const grantDays = redeemUI.grant.getDays();
+  const memo = redeemUI.memo.value.trim();
+
+  if (countRaw === '' || !Number.isInteger(count) || count < 1 || count > CODE_COUNT_MAX) {
+    const msg = `발급 수량은 1~${CODE_COUNT_MAX} 사이의 정수만 가능해요. (Firestore 1회 배치 최대 ${CODE_COUNT_MAX}개)`;
+    showErr(msg); toast(msg, 'warn'); return;
+  }
+  if (!Number.isInteger(grantDays) || grantDays < 0 || grantDays > GRANT_DAYS_MAX) {
+    const msg = `혜택 기간은 0(평생) 또는 1~${GRANT_DAYS_MAX}일 사이의 정수로 입력해 주세요.`;
+    showErr(msg); toast(msg, 'warn'); return;
+  }
+  if (!benefits.pro && !benefits.aiPass && !benefits.adminBadge) {
+    showErr('혜택을 하나 이상 선택해 주세요.'); return;
+  }
+  if (memo.length > 120) { showErr('메모는 120자 이하로 입력해 주세요.'); return; }
+  const fsApi = fb.fsApi;
+  if (!(typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.getRandomValues === 'function')) {
+    showErr('이 브라우저에서는 암호화 기능(crypto.subtle)을 쓸 수 없어요. https 주소(GitHub Pages)나 localhost에서 열어 주세요.');
+    return;
+  }
+
+  issueBusy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '발급 중…'; }
+  try {
+    const appMeta = REDEEM_APP_BY_VALUE[app] || REDEEM_APPS[0];
+    const codes = [];
+    const seen = new Set();
+    let guard = 0;
+    while (codes.length < count && guard < count * 20 + 200) {
+      guard += 1;
+      const c = generateRedeemCode(appMeta.prefix);
+      if (seen.has(c)) continue;
+      seen.add(c);
+      codes.push(c);
+    }
+    if (codes.length !== count) throw new Error('코드를 충분히 생성하지 못했어요. 다시 시도해 주세요.');
+    const hashes = await Promise.all(codes.map((c) => sha256Hex(normalizeRedeemCode(c))));
+    if (new Set(hashes).size !== count) throw new Error('해시 중복이 생겼어요. 다시 시도해 주세요.');
+
+    const now = Date.now();
+    const expiresAtDate = new Date(now + expiryMs);
+    const expiresAt = fsApi.Timestamp.fromMillis(expiresAtDate.getTime());
+    const batch = fsApi.writeBatch(fb.db);
+    for (let i = 0; i < codes.length; i += 1) {
+      batch.set(fsApi.doc(fb.db, 'redeem_codes', hashes[i]), {
+        codeHash: hashes[i],
+        maskedCode: maskedRedeemCode(codes[i]),
+        app,
+        pro: benefits.pro === true,
+        aiPass: benefits.aiPass === true,
+        adminBadge: benefits.adminBadge === true,
+        grantDays,
+        memo,
+        used: false,
+        usedBy: null,
+        usedAt: null,
+        createdAt: fsApi.serverTimestamp(),
+        expiresAt,
+      });
+    }
+    await batch.commit();
+    if (!state.user) return;
+
+    state.lastIssue = {
+      codes, hashes, app,
+      pro: benefits.pro === true,
+      aiPass: benefits.aiPass === true,
+      adminBadge: benefits.adminBadge === true,
+      grantDays, memo,
+      expiresAt: expiresAtDate,
+      msgDraft: null,
+    };
+    renderOneTimeResult();
+    toast(count === 1 ? '1회용 코드 1장을 발급했어요.' : `1회용 코드 ${count}장을 발급했어요.`);
+    await loadRedeemTab();
+  } catch (err) {
+    console.warn('[PulseAdmin] redeem issue failed', err && (err.code || err.message));
+    showErr(err && err.code
+      ? describeRedeemError(err)
+      : `코드를 발급하지 못했어요. ${err && err.message ? err.message : '잠시 후 다시 시도해 주세요.'}`);
+    toast('코드를 발급하지 못했어요.', 'error');
+  } finally {
+    issueBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = '🎟️ 1회용 코드 발급'; }
+  }
+}
+
+/* ----- 폐기 / VIP 회수 (2단계 확인 모달 재사용) ----- */
+function openCodeDiscardConfirm(item) {
+  const id = asString(item.id);
+  if (!id) return;
+  const st = codeStatus(item);
+  const g = typeof item.grantDays === 'number' ? item.grantDays : 0;
+  openCustomConfirm({
+    title1: '이 코드를 폐기할까요? (1/2)',
+    desc1: st.key === 'used' ? '이미 사용된 코드예요. 기록 정리용으로만 삭제하세요.' : '아직 안 쓴 코드를 폐기하면 누구도 이 코드로 혜택을 받을 수 없어요.',
+    title2: '정말 폐기할까요? (2/2)',
+    desc2: '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.',
+    finalLabel: '폐기·삭제',
+    toastMsg: '코드를 폐기했어요.',
+    preview: () => [
+      h('div', { class: 'pv-title mono', text: asString(item.maskedCode) || `${id.slice(0, 16)}…` }),
+      h('div', { class: 'pv-sub', text: `${asString(item.app) || 'ALL'} · ${benefitChips(item).join(' + ') || '혜택 없음'} · 혜택 기간 ${grantDaysLabel(g)} · ${st.label}` }),
+      h('div', { class: 'pv-sub', text: `만료 ${fmtAbs(toDate(item.expiresAt))}${asString(item.memo) ? ` · 메모 ${asString(item.memo)}` : ''}` }),
+    ],
+    run: async () => {
+      await fb.fsApi.deleteDoc(fb.fsApi.doc(fb.db, 'redeem_codes', id));
+      state.redeem.list = state.redeem.list.filter((x) => x.id !== id);
+      renderRedeemTab();
+    },
+  });
+}
+
+function openVipRevokeConfirm(item) {
+  const uid = asString(item.id) || asString(item.uid);
+  if (!uid) return;
+  const g = typeof item.grantDays === 'number' ? item.grantDays : 0;
+  openCustomConfirm({
+    title1: '이 VIP를 회수할까요? (1/2)',
+    desc1: '이 UID의 PRO·AI 패스·관리자 배지가 모두 회수돼요.',
+    title2: '정말 회수할까요? (2/2)',
+    desc2: '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.',
+    finalLabel: 'VIP 회수',
+    toastMsg: 'VIP를 회수했어요.',
+    preview: () => [
+      h('div', { class: 'pv-title mono', text: uid }),
+      h('div', { class: 'pv-sub', text: `${benefitChips(item).join(' + ') || '혜택 없음'} · 혜택 기간 ${grantDaysLabel(g)}${asString(item.memo) ? ` · 메모 ${asString(item.memo)}` : ''}` }),
+    ],
+    run: async () => {
+      await fb.fsApi.deleteDoc(fb.fsApi.doc(fb.db, 'admin_vip', uid));
+      state.redeem.vips = state.redeem.vips.filter((x) => (asString(x.id) || asString(x.uid)) !== uid);
+      renderRedeemTab();
+    },
+  });
+}
+
+/* ----- VIP 발급 / 수정 / 회수 ----- */
+async function writeVipDoc(uid, benefits, grantDays, memo, app) {
+  const { db, fsApi } = fb;
+  const existing = state.redeem.vips.find((x) => (asString(x.id) || asString(x.uid)) === uid);
+  const now = Date.now();
+  const data = {
+    codeHash: ADMIN_DIRECT_HASH,
+    app: app || 'ALL',
+    pro: benefits.pro === true,
+    aiPass: benefits.aiPass === true,
+    adminBadge: benefits.adminBadge === true,
+    grantDays,
+    vipExpiresAt: grantDays === 0 ? null : fsApi.Timestamp.fromMillis(now + grantDays * 86400000),
+    createdAt: existing && existing.createdAt ? existing.createdAt : fsApi.serverTimestamp(),
+    memo: memo || '',
+  };
+  await fsApi.setDoc(fsApi.doc(db, 'admin_vip', uid), data);
+  return data;
+}
+
+async function saveDirectVip() {
+  if (!redeemUI || !fb || !state.user) return;
+  const errEl = byId('vip-direct-error');
+  const showErr = (m) => { if (errEl) { errEl.textContent = m; errEl.hidden = false; } };
+  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  const v = redeemUI.vip;
+  const uid = v.uid.value.trim();
+  const benefits = { pro: v.pro.checked === true, aiPass: v.aiPass.checked === true, adminBadge: v.badge.checked === true };
+  const grantDays = v.grant.getDays();
+  const memo = v.memo.value.trim();
+  if (!uid) { showErr('UID를 입력해 주세요.'); return; }
+  if (uid.length > 128 || /\s/.test(uid)) { showErr('UID는 공백 없는 128자 이하 문자열이어야 해요.'); return; }
+  if (!benefits.pro && !benefits.aiPass && !benefits.adminBadge) { showErr('혜택을 하나 이상 선택해 주세요.'); return; }
+  if (!Number.isInteger(grantDays) || grantDays < 0 || grantDays > GRANT_DAYS_MAX) { showErr(`혜택 기간은 0(평생) 또는 1~${GRANT_DAYS_MAX}일 사이의 정수로 입력해 주세요.`); return; }
+  if (memo.length > 120) { showErr('메모는 120자 이하로 입력해 주세요.'); return; }
+  const btn = byId('vip-direct-save');
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+  try {
+    await writeVipDoc(uid, benefits, grantDays, memo, 'ALL');
+    toast(`👑 VIP 발급/수정 완료: ${uid}`);
+    v.uid.value = '';
+    v.memo.value = '';
+    await loadRedeemTab();
+  } catch (err) {
+    console.warn('[PulseAdmin] vip save failed', err && err.code);
+    showErr(describeRedeemError(err));
+    toast('VIP를 저장하지 못했어요.', 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '👑 VIP 발급/수정'; }
+  }
+}
+
+function loadVipIntoDirectForm(item) {
+  if (!redeemUI) return;
+  const v = redeemUI.vip;
+  v.uid.value = asString(item.id) || asString(item.uid);
+  v.pro.checked = item.pro === true;
+  v.aiPass.checked = item.aiPass === true;
+  v.badge.checked = item.adminBadge === true;
+  v.grant.setDays(typeof item.grantDays === 'number' ? item.grantDays : 0);
+  v.memo.value = asString(item.memo);
+  const card = byId('vip-direct-card');
+  if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast('VIP 정보를 불러왔어요. 수정한 뒤 [👑 VIP 발급/수정]을 눌러 주세요.');
+}
+
+function openVipDialog(opts) {
+  const uid = asString(opts && opts.uid).trim();
+  if (!uid) { toast('이 문의에는 uid가 없어 VIP를 부여할 수 없어요.', 'warn'); return; }
+  if (!vipDlg) return;
+  vipDialogCtx = { uid, app: (opts && opts.app) || 'ALL' };
+  const info = $('#vip-dlg-info');
+  if (info) {
+    info.replaceChildren(
+      h('div', { class: 'pv-title mono', text: `uid ${uid}` }),
+      h('div', { class: 'pv-sub', text: `${(opts && opts.appLabel) || ''}${opts && opts.message ? ` · ${opts.message}` : ''}` })
+    );
+  }
+  $('#vipdlg-pro').checked = true;
+  $('#vipdlg-aipass').checked = false;
+  $('#vipdlg-badge').checked = false;
+  vipDlg.grant.setDays(0);
+  const memoInput = $('#vip-dlg-memo');
+  memoInput.value = (opts && opts.memoDefault) || '';
+  const errEl = $('#vip-dlg-error');
+  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  const dlg = $('#dlg-vip');
+  if (dlg) {
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+  }
+}
+
+async function saveVipDialog() {
+  if (!vipDialogCtx || !fb || !state.user || !vipDlg) return;
+  const errEl = $('#vip-dlg-error');
+  const showErr = (m) => { if (errEl) { errEl.textContent = m; errEl.hidden = false; } };
+  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  const benefits = { pro: $('#vipdlg-pro').checked === true, aiPass: $('#vipdlg-aipass').checked === true, adminBadge: $('#vipdlg-badge').checked === true };
+  const grantDays = vipDlg.grant.getDays();
+  const memo = $('#vip-dlg-memo').value.trim();
+  if (!benefits.pro && !benefits.aiPass && !benefits.adminBadge) { showErr('혜택을 하나 이상 선택해 주세요.'); return; }
+  if (!Number.isInteger(grantDays) || grantDays < 0 || grantDays > GRANT_DAYS_MAX) { showErr(`혜택 기간은 0(평생) 또는 1~${GRANT_DAYS_MAX}일 사이의 정수로 입력해 주세요.`); return; }
+  if (memo.length > 120) { showErr('메모는 120자 이하로 입력해 주세요.'); return; }
+  const btn = $('#vip-dlg-save');
+  if (btn) { btn.disabled = true; btn.textContent = '부여 중…'; }
+  try {
+    const { uid, app } = vipDialogCtx;
+    await writeVipDoc(uid, benefits, grantDays, memo, app);
+    const dlg = $('#dlg-vip');
+    if (dlg && dlg.open) dlg.close();
+    vipDialogCtx = null;
+    toast(`👑 VIP를 부여했어요: ${uid}`);
+    if (state.tab === 'codes') { await loadRedeemTab(); } else { state.loadedAt.codes = 0; }
+  } catch (err) {
+    console.warn('[PulseAdmin] vip dialog save failed', err && err.code);
+    showErr(describeRedeemError(err));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '👑 VIP 부여'; }
+  }
+}
+
 /* ------------------------------ 콘솔 UI 구성 ------------------------------ */
 function mountIcons() {
   const topSettings = $('#btn-settings-top');
@@ -1249,6 +2213,8 @@ function mountIcons() {
   if (topSignout) topSignout.replaceChildren(svgIcon(ICON.logout, { size: 19 }));
   const closeX = $('#settings-close-x');
   if (closeX) closeX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
+  const vipCloseX = $('#vip-dlg-close-x');
+  if (vipCloseX) vipCloseX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
   const sideSettings = $('#btn-settings-side');
   if (sideSettings) sideSettings.replaceChildren(svgIcon(ICON.sliders, { size: 15 }), h('span', { text: '설정' }));
   const sideSignout = $('#btn-signout-side');
@@ -1289,6 +2255,8 @@ function buildPanel(tab) {
     class: 'icon-btn', type: 'button', 'aria-label': `${tab.label} 새로고침`, title: '새로고침',
     dataset: { action: 'refresh' }, on: { click: () => { void loadTab(tab.id); } },
   }, svgIcon(ICON.refresh, { size: 19 }));
+
+  if (tab.kind === 'redeem') return buildRedeemPanel(tab, refreshBtn);
 
   const searchInput = h('input', {
     type: 'search', class: 'search-input', placeholder: tab.searchHint,
@@ -1368,6 +2336,7 @@ function switchTab(tabId) {
 async function loadTab(tabId) {
   const tab = TAB_BY_ID[tabId];
   if (!tab || !fb || !state.user) return;
+  if (tab.kind === 'redeem') { return loadRedeemTab(); }
   if (state.loading[tabId]) return;
   state.loading[tabId] = true;
   state.error[tabId] = '';
@@ -1529,6 +2498,18 @@ function ticketCard(tab, item) {
     on: { click: () => openDeleteConfirm(tab, item, 0) },
   }, svgIcon(ICON.check, { size: 16 }), h('span', { text: '처리완료·삭제' }));
 
+  const vipBtn = h('button', {
+    class: 'btn subtle vip-grant-btn', type: 'button', dataset: { action: 'grant-vip' },
+    'aria-label': `${asString(item.uid) || '사용자'}에게 VIP 부여`,
+    on: { click: () => openVipDialog({
+      uid: asString(item.uid),
+      app: tab.label,
+      appLabel: tab.label,
+      message: asString(item.message).slice(0, 60),
+      memoDefault: `${tab.label} 문의 VIP 부여`,
+    }) },
+  }, h('span', { text: '👑 VIP 부여' }));
+
   return h('article', { class: `card glass ticket-card${hasCrash ? ' is-crash' : ''}`, dataset: { id: docId } },
     h('div', { class: 'card-body' },
       h('div', { class: 'ticket-head' },
@@ -1549,13 +2530,14 @@ function ticketCard(tab, item) {
       logPre,
       h('p', { class: 'doc-id', text: `uid ${uid}${docId ? ` · 문서 ${docId}` : ''} · ${fmtAbs(created)}` })
     ),
-    h('div', { class: 'card-actions' }, copyBtn, deleteBtn)
+    h('div', { class: 'card-actions' }, copyBtn, deleteBtn, vipBtn)
   );
 }
 
 function renderList(tabId) {
   const tab = TAB_BY_ID[tabId];
   if (!tab) return;
+  if (tab.kind === 'redeem') { renderRedeemTab(); return; }
   const panel = document.getElementById(`panel-${tabId}`);
   if (!panel) return;
   const listEl = panel.querySelector('[data-role="list"]');
@@ -1655,24 +2637,36 @@ function buildConfirmPreview(tab, item, rank) {
 
 function renderConfirmDialog() {
   if (!pendingDelete) return;
-  const { tab, item, rank } = pendingDelete;
   const step2 = confirmStep === 2;
   $('#confirm-dot-2').classList.toggle('active', step2);
 
-  if (tab.kind === 'leaderboard') {
-    $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '순위표 기록을 삭제할까요? (1/2)';
-    $('#confirm-desc').textContent = step2
-      ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
-      : '이 사용자의 폴드 기록이 전체 순위표에서 사라져요.';
+  let previewNodes;
+  let finalLabel;
+  if (pendingDelete.custom) {
+    const c = pendingDelete.custom;
+    $('#confirm-title').textContent = step2 ? c.title2 : c.title1;
+    $('#confirm-desc').textContent = step2 ? c.desc2 : c.desc1;
+    previewNodes = c.preview();
+    finalLabel = c.finalLabel || '삭제';
   } else {
-    $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '이 문의를 처리완료로 삭제할까요? (1/2)';
-    $('#confirm-desc').textContent = step2
-      ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
-      : '확인을 마친 문의를 오류함에서 지워요. 삭제하면 다시 볼 수 없어요.';
+    const { tab, item, rank } = pendingDelete;
+    if (tab.kind === 'leaderboard') {
+      $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '순위표 기록을 삭제할까요? (1/2)';
+      $('#confirm-desc').textContent = step2
+        ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
+        : '이 사용자의 폴드 기록이 전체 순위표에서 사라져요.';
+    } else {
+      $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '이 문의를 처리완료로 삭제할까요? (1/2)';
+      $('#confirm-desc').textContent = step2
+        ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
+        : '확인을 마친 문의를 오류함에서 지워요. 삭제하면 다시 볼 수 없어요.';
+    }
+    previewNodes = buildConfirmPreview(tab, item, rank);
+    finalLabel = confirmFinalLabel(tab);
   }
 
   const previewEl = $('#confirm-preview');
-  previewEl.replaceChildren(...buildConfirmPreview(tab, item, rank));
+  previewEl.replaceChildren(...previewNodes);
 
   const nextBtn = $('#confirm-next');
   const finalBtn = $('#confirm-final');
@@ -1680,12 +2674,22 @@ function renderConfirmDialog() {
   nextBtn.disabled = false;
   finalBtn.hidden = !step2;
   finalBtn.disabled = false;
-  finalBtn.textContent = confirmFinalLabel(tab);
+  finalBtn.textContent = finalLabel;
   $('#confirm-cancel').disabled = false;
 
   const errEl = $('#confirm-error');
   errEl.hidden = true;
   errEl.textContent = '';
+}
+
+function openCustomConfirm(custom) {
+  pendingDelete = { custom };
+  confirmStep = 1;
+  confirmBusy = false;
+  renderConfirmDialog();
+  const dlg = $('#dlg-confirm');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
 }
 
 function openDeleteConfirm(tab, item, rank) {
@@ -1700,7 +2704,7 @@ function openDeleteConfirm(tab, item, rank) {
 
 async function runConfirmedDelete() {
   if (confirmBusy || !pendingDelete) return;
-  const { tab, item } = pendingDelete;
+  const current = pendingDelete;
   const finalBtn = $('#confirm-final');
   const errEl = $('#confirm-error');
   confirmBusy = true;
@@ -1710,17 +2714,26 @@ async function runConfirmedDelete() {
   finalBtn.textContent = '삭제 중…';
   $('#confirm-cancel').disabled = true;
   try {
-    await deleteItem(tab, item);
-    pendingDelete = null;
-    const dlg = $('#dlg-confirm');
-    if (dlg && dlg.open) dlg.close();
-    toast(tab.kind === 'leaderboard' ? '순위표 기록을 삭제했어요.' : '문의를 처리완료로 삭제했어요.');
+    if (current.custom) {
+      await current.custom.run();
+      pendingDelete = null;
+      const dlg = $('#dlg-confirm');
+      if (dlg && dlg.open) dlg.close();
+      toast(current.custom.toastMsg || '삭제했어요.');
+    } else {
+      const { tab, item } = current;
+      await deleteItem(tab, item);
+      pendingDelete = null;
+      const dlg = $('#dlg-confirm');
+      if (dlg && dlg.open) dlg.close();
+      toast(tab.kind === 'leaderboard' ? '순위표 기록을 삭제했어요.' : '문의를 처리완료로 삭제했어요.');
+    }
   } catch (err) {
     console.warn('[PulseAdmin] delete failed', err && err.code);
-    errEl.textContent = describeFirestoreError(err);
+    errEl.textContent = current.custom ? describeRedeemError(err) : describeFirestoreError(err);
     errEl.hidden = false;
     finalBtn.disabled = false;
-    finalBtn.textContent = confirmFinalLabel(tab);
+    finalBtn.textContent = current.custom ? (current.custom.finalLabel || '삭제') : confirmFinalLabel(current.tab);
     $('#confirm-cancel').disabled = false;
   } finally {
     confirmBusy = false;
@@ -1812,6 +2825,14 @@ function submitSetup() {
 function wireStaticUI() {
   mountIcons();
   buildConsole();
+
+  const vipGrantWrap = $('#vip-dlg-grant');
+  vipDlg = { grant: buildGrantControl('vipdlg', 0) };
+  if (vipGrantWrap) vipGrantWrap.replaceChildren(vipDlg.grant.el);
+  $('#vip-dlg-close-x').addEventListener('click', () => $('#dlg-vip').close());
+  $('#vip-dlg-cancel').addEventListener('click', () => $('#dlg-vip').close());
+  $('#vip-dlg-save').addEventListener('click', () => { void saveVipDialog(); });
+  $('#dlg-vip').addEventListener('click', (ev) => { if (ev.target === $('#dlg-vip')) $('#dlg-vip').close(); });
 
   $('#setup-save').addEventListener('click', submitSetup);
   $('#setup-input').addEventListener('keydown', (ev) => {
