@@ -37,6 +37,10 @@
   - 조회(`get`)는 관리자 또는 본인 / 목록·삭제는 관리자만
   - 만들기·수정은 관리자 또는 **유효한 리딤코드를 사용(커밋 후 `used=true`, `usedBy=본인 uid`)한 본인만** — `pro` · `aiPass` · `adminBadge` · `app` · `grantDays`가 리딤코드 값과 일치해야 함
   - `vipExpiresAt`: `grantDays == 0`이면 `null`, `> 0`이면 Timestamp이며 `now + (grantDays + 1)일` 이하 (+1일 시계 오차 버퍼, 7일 쿠폰 → 평생 위조 차단)
+- **`battery_certs/{certId}`** *(신규 · PulseCare 중고거래 QR 배터리 인증서 — 개인정보 0건 · write-once)*
+  - 조회(`get`)는 **누구나** 가능 — QR 검증 페이지(`?cert={certId}`)가 로그인·API 키 없이 Firestore REST로 1건만 읽어요
+  - 목록(`list`)·삭제(`delete`)는 관리자만 / **수정(`update`)은 아무도 불가** (위조 수정 100% 차단)
+  - 만들기(`create`)는 로그인한(익명 포함) 사용자만 — 필수 3키 `model` · `healthPct` · `trustGrade` + 측정 시각(`measuredAt` 숫자 ms 또는 `createdAt == request.time`). 선택 필드 `cycleCount` · `cycles` · `appVersion` · `basis` · `designMah` · `estMah` · `hash` · `uid` 허용(있을 때만 타입·범위 검증)
 - 그 밖의 모든 경로는 기본 거부(`allow read, write: if false`)
 
 ---
@@ -113,7 +117,7 @@
   - **메모 프리셋**: `관리자 본인` · `버그 보상` · `체험단·유튜버` · `지인 선물` 또는 직접 입력
   - **`[🎟️ 1회용 코드 발급]`** → 발급 직후 **평문 코드 1회 표시 박스**가 나타나요(새로고침하거나 `[화면에서 지우기]`를 누르면 다시 볼 수 없어요 · DB엔 SHA-256 해시만 저장):
     - 코드별 `[복사]` · **`[전체 복사]`** · **`[⬇️ CSV 저장]`** (UTF-8 BOM, 코드·앱·혜택·기간·유효기한·메모·codeHash)
-    - **카톡/DM 선물 메시지** 자동 생성 + 편집 + **`[메시지 복사]`** (예: `🎁 [PulseMiles] PRO 30일 무료 쿠폰 / 코드: PM-XXXX-XXXX / 사용법: 앱 설정 → 버전 7번 탭 → 코드 입력 / 유효기간: ~2027-01-27`)
+    - **카톡/DM 선물 메시지** 자동 생성 + 편집 + **`[메시지 복사]`** (예: `🎁 [PulseMiles] PRO 30일 무료 쿠폰 / 코드: PM-XXXX-XXXX / 사용법: 앱 설정 → 무료 쿠폰·초대 코드 등록 / 유효기간: ~2027-01-27`)
   - **발급 코드 목록**: 상태 배지 `대기중` / `사용됨` / `만료됨`, 앱, 혜택, 혜택 기간, 메모, `[폐기/삭제]`(2단계 확인)
   - **VIP 목록 (`admin_vip`)**: UID 직접 입력 발급/수정(`PRO` · `AI 패스` · `관리자 배지` 체크, 혜택 기간, 메모) + 카드의 `[수정]` / `[회수]`(2단계 확인)
   - **문의 카드의 `[👑 VIP 부여]`**: `PulseCare` · `PulseLingo` · `PulseMiles` 문의 카드에서 클릭 1번 → 해당 `uid`에 VIP(기본 PRO · 평생)를 바로 부여
@@ -126,6 +130,7 @@
   - 삭제하면 Firebase 서버에서 바로 지워지고 목록에서 사라져요. (되돌릴 수 없음)
 - **진단 로그**: `진단 로그 보기`로 펼치기/접기, `로그 복사`로 문의 내용 + 진단 로그 전체를 클립보드에 복사
 - **⚙ 설정**: 연결된 `projectId` / `authDomain` / `appId` / 마스킹된 `apiKey` 확인, 새 설정 붙여넣기, **설정 초기화**
+- **🔋 배터리 인증서 공개 검증 (`?cert={certId}`)**: PulseCare가 인증카드 QR에 넣는 주소 `https://jbag02575-ai.github.io/pulse-admin/?cert={certId}`로 열면 **Google 로그인 없이** 다크 리퀴드 글래스 「PulseCare 배터리 인증서」 카드가 바로 떠요. 기종 · 배터리 건강도(원형 게이지) · 충전 사이클 · 측정 신뢰 등급(`A`/`B`/`C` 배지 + 1줄 근거) · 측정 시각 · 앱 버전(있으면) · 설계/추정 용량(있으면) · 무결성 안내("서버 저장 원본 — 포토샵 위조 방지 · Android 기기 제공치 기준")를 보여 주고, 하단에 `관리자 홈으로 돌아가기` 링크가 있어요. (규칙에 `battery_certs` `allow get: if true` 게시 후 동작)
 
 ---
 
@@ -155,5 +160,6 @@
 - **이중 차단**: 콘솔 화면에서도 관리자가 아닌 이메일은 즉시 로그아웃시켜요.
 - **앱 사용자 권한은 그대로**: 익명 인증 사용자는 `fold_leaderboard` 읽기 + 본인 기록 쓰기, `*_tickets` 생성만 가능해요. 오류함 읽기·삭제·수정은 앱에서도 불가.
 - **비밀값 0건**: `index.html`에는 API 키·비밀번호·토큰이 하드코딩돼 있지 않고, Firebase 웹 앱 설정은 브라우저 localStorage에만 사용자가 직접 넣어요. Public 저장소에 올려도 안전해요. 검색엔진에는 `noindex` 메타로 색인되지 않게 해 두었어요.
-- **XSS 안전**: Firestore에서 읽은 모든 값(닉네임·메시지·진단 로그 등)은 `textContent`/DOM 생성으로만 그려요. (`innerHTML` 사용 0건)
-- **외부 요청 최소화**: Firebase 공식 CDN ESM(`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js` 10.14.1) 3개뿐. 폰트·이미지·분석·광고 스크립트 0건.
+- **XSS 안전**: Firestore에서 읽은 모든 값(닉네임·메시지·진단 로그·인증서 필드 등)은 `textContent`/DOM 생성으로만 그려요. (`innerHTML` 사용 0건)
+- **배터리 인증서 공개 검증**: `battery_certs`는 개인정보 0건(기종·건강도·사이클·신뢰등급·측정일·해시)만 저장하고, 누구나 **정확한 `certId` 1건만 `get`** 가능해요. 목록 스캔은 관리자만, 수정은 규칙상 불가(`allow update: if false`)예요. 검증 페이지는 로그인·API 키 없이 `firestore.googleapis.com` 공개 REST GET 1건만 호출해요.
+- **외부 요청 최소화**: Firebase 공식 CDN ESM(`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js` 10.14.1) 3개 + 배터리 인증서 공개 검증 시 Firestore 공식 REST(`firestore.googleapis.com`) 1건뿐. 폰트·이미지·분석·광고 스크립트 0건.

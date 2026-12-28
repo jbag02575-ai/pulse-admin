@@ -20,6 +20,10 @@ rules_version = '2';
 //       - get: 관리자 또는 본인 / list, delete: 관리자만
 //       - create, update: 관리자 또는 유효한 리딤코드를 사용(used=true, usedBy=본인)한 본인만
 //       - grantDays + vipExpiresAt(Timestamp|null): 0이면 null, >0이면 now + (grantDays+1)일 이하
+//   · battery_certs/{certId}      PulseCare 중고거래 QR 배터리 인증서 (개인정보 0건 · write-once)
+//       - get: 누구나(공개 검증 페이지 ?cert= 가 API 키 없이 1건만 읽음) / list: 관리자만
+//       - create: 로그인한(익명 포함) 사용자 — model·healthPct·trustGrade + 측정 시각(measuredAt|createdAt)
+//       - update: 아무도 불가(위조 수정 100% 차단) / delete: 관리자만
 //
 // 관리자(isAdmin) = jbag02575@gmail.com + 이메일 인증 완료 계정
 //   · 통합 관리자 콘솔(pulse-admin/index.html)이 이 계정으로 로그인해 읽기/삭제를 수행합니다.
@@ -213,6 +217,48 @@ service cloud.firestore {
           || (request.resource.data.grantDays > 0
             && request.resource.data.vipExpiresAt is timestamp
             && request.resource.data.vipExpiresAt <= request.time + duration.value(request.resource.data.grantDays + 1, 'd'))));
+    }
+
+    // ------------------------------------------------------------------------
+    // 7) PulseCare 배터리 인증서 battery_certs/{certId} — QR 공개 검증 (개인정보 0건)
+    //    · get: 누구나 (공개 검증 페이지 ?cert= 가 API 키 없이 REST GET 1건만 조회)
+    //    · list: 관리자만 / update: false (write-once — 위조 수정 100% 불가) / delete: 관리자만
+    //    · create: 로그인한(익명 포함) 사용자
+    //      - 필수 3키: model · healthPct · trustGrade
+    //      - 측정 시각 키 필수: measuredAt(숫자 ms) 또는 createdAt == request.time
+    //      - PulseCare v1.5.4 실제 쓰기 키(model·healthPct·cycleCount·trustGrade·measuredAt·hash)와
+    //        선택 필드(cycles·appVersion·basis·designMah·estMah·uid) 모두 허용
+    // ------------------------------------------------------------------------
+    match /battery_certs/{certId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['model', 'healthPct', 'trustGrade'])
+        && request.resource.data.keys().hasAny(['createdAt', 'measuredAt'])
+        && request.resource.data.model is string
+        && request.resource.data.model.size() >= 1
+        && request.resource.data.model.size() <= 80
+        && request.resource.data.healthPct is number
+        && request.resource.data.healthPct >= -1
+        && request.resource.data.healthPct <= 110
+        && request.resource.data.trustGrade in ['A', 'B', 'C']
+        && request.resource.data.get('createdAt', request.time) == request.time
+        && isValidCertExtras(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 배터리 인증서 선택 필드 검증 — 없으면 기본값으로 통과, 있으면 타입·범위만 검사
+    function isValidCertExtras(d) {
+      return d.get('cycles', -1) is number && d.get('cycles', -1) >= -1 && d.get('cycles', -1) <= 50000
+        && d.get('cycleCount', -1) is number && d.get('cycleCount', -1) >= -1 && d.get('cycleCount', -1) <= 50000
+        && d.get('measuredAt', 0) is number && d.get('measuredAt', 0) >= 0 && d.get('measuredAt', 0) <= 4102444800000
+        && d.get('appVersion', '') is string && d.get('appVersion', '').size() <= 40
+        && d.get('basis', '') is string && d.get('basis', '').size() <= 200
+        && d.get('designMah', 0) is number && d.get('designMah', 0) >= 0 && d.get('designMah', 0) <= 30000
+        && d.get('estMah', 0) is number && d.get('estMah', 0) >= 0 && d.get('estMah', 0) <= 30000
+        && d.get('hash', '') is string && d.get('hash', '').size() <= 128
+        && d.get('uid', '') is string && d.get('uid', '').size() <= 128;
     }
 
     // 그 밖의 경로는 기본 거부
