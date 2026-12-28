@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b13">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse Admin">
+<meta name="application-name" content="Pulse Admin">
+<title>Pulse Admin — 삼총사 통합 관리자</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMGMxYTJjJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMTQ0MzVjJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTYnIGZpbGw9J3VybCgjZyknLz48cGF0aCBkPSdNMTAgMzNoOWw1LTE1IDkgMzAgNS0xNWgxNCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjN0ZFM0ZGJyBzdHJva2Utd2lkdGg9JzQuNScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+">
+<style>
+/* ==========================================================================
+   Pulse Admin — 다크 옵시디언 × 아이스시안 리퀴드 글래스
+   외부 폰트/이미지/스크립트 0건 (시스템 폰트 + CSS 그라디언트만 사용)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+:root {
+  --bg-0: #04070d;
+  --ink: #eaf6ff;
+  --ink-dim: #9cb3c8;
+  --ink-faint: #6c8398;
+  --ice: #7fe3ff;
+  --ice-2: #46c8f5;
+  --violet: #9d8cff;
+  --ok: #5be6a6;
+  --warn: #ffc66b;
+  --danger: #ff6b81;
+  --radius: 22px;
+  --glass-bg: linear-gradient(155deg, rgba(160, 225, 255, 0.13), rgba(11, 20, 33, 0.58) 46%, rgba(5, 11, 20, 0.72));
+  --glass-brd: rgba(170, 225, 255, 0.16);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(64, 190, 255, 0.24), transparent 55%),
+    radial-gradient(100% 80% at 100% 0%, rgba(139, 124, 255, 0.15), transparent 55%),
+    radial-gradient(120% 100% at 50% 115%, rgba(38, 150, 220, 0.2), transparent 60%),
+    var(--bg-0);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+button, input, textarea { font: inherit; }
+::selection { background: rgba(127, 227, 255, 0.32); }
+
+/* ---------- 배경 장식 (순수 CSS, 외부 요청 0건) ---------- */
+.bg-decor { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; will-change: transform; }
+.blob-a { width: 380px; height: 380px; left: -120px; top: -140px; background: radial-gradient(circle at 35% 35%, rgba(90, 210, 255, 0.55), rgba(20, 80, 120, 0.1) 70%); animation: drift-a 22s ease-in-out infinite alternate; }
+.blob-b { width: 340px; height: 340px; right: -140px; top: 18%; background: radial-gradient(circle at 40% 40%, rgba(140, 120, 255, 0.4), rgba(40, 30, 100, 0.08) 70%); animation: drift-b 26s ease-in-out infinite alternate; }
+.blob-c { width: 420px; height: 420px; left: 20%; bottom: -220px; background: radial-gradient(circle at 50% 50%, rgba(40, 170, 240, 0.35), rgba(10, 40, 70, 0.05) 70%); animation: drift-c 30s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate3d(60px, 40px, 0) scale(1.08); } }
+@keyframes drift-b { to { transform: translate3d(-50px, 60px, 0) scale(1.1); } }
+@keyframes drift-c { to { transform: translate3d(40px, -60px, 0) scale(1.06); } }
+
+.app { position: relative; z-index: 1; }
+.hidden { display: none !important; }
+[hidden] { display: none !important; }
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-brd);
+  box-shadow: var(--shadow), var(--glass-hi);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+
+/* ---------- 공통 버튼/입력 ---------- */
+.btn {
+  -webkit-appearance: none; appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 42px; padding: 10px 15px; border-radius: 14px;
+  border: 1px solid rgba(170, 225, 255, 0.18);
+  background: linear-gradient(160deg, rgba(160, 225, 255, 0.12), rgba(10, 20, 33, 0.55));
+  color: var(--ink); font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+.btn.block { width: 100%; }
+.btn.primary {
+  border-color: rgba(190, 240, 255, 0.5);
+  background: linear-gradient(160deg, #b7f1ff 0%, #6fd4f8 48%, #42b4e8 100%);
+  color: #04131d;
+  box-shadow: 0 10px 26px rgba(70, 200, 245, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.btn.subtle { background: rgba(127, 227, 255, 0.07); }
+.btn.danger {
+  border-color: rgba(255, 140, 155, 0.45);
+  background: linear-gradient(160deg, #ff8798 0%, #f2566f 55%, #d83a55 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255, 90, 115, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn.danger-ghost { border-color: rgba(255, 107, 129, 0.32); background: rgba(255, 107, 129, 0.08); color: #ffb8c2; }
+.btn.danger-ghost:hover { background: rgba(255, 107, 129, 0.16); }
+.btn.google { background: #f6f9fc; color: #16202b; border-color: rgba(255, 255, 255, 0.7); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 #fff; min-height: 48px; font-size: 14.5px; }
+.g-badge { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: #1a73e8; background: #fff; border: 1.5px solid #dadce0; }
+.icon-btn {
+  -webkit-appearance: none; appearance: none;
+  width: 42px; height: 42px; flex: 0 0 auto; border-radius: 14px;
+  border: 1px solid rgba(170, 225, 255, 0.14); background: rgba(127, 227, 255, 0.06);
+  color: var(--ink); display: inline-grid; place-items: center; cursor: pointer;
+  transition: background 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent;
+}
+.icon-btn:hover { background: rgba(127, 227, 255, 0.13); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:disabled { opacity: 0.5; cursor: default; }
+.icon-btn.is-loading svg { animation: spin 0.9s linear infinite; }
+.btn:focus-visible, .icon-btn:focus-visible, .tab:focus-visible, .search-input:focus-visible,
+.chip-toggle:focus-visible, .linkbtn:focus-visible, .link:focus-visible {
+  outline: 2px solid var(--ice); outline-offset: 2px;
+}
+code {
+  font-family: var(--mono); font-size: 0.9em; padding: 1px 5px; border-radius: 6px;
+  background: rgba(127, 227, 255, 0.1); border: 1px solid rgba(127, 227, 255, 0.14);
+  color: #c9f2ff; white-space: nowrap;
+}
+.link { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.link:hover { color: #fff; }
+
+/* ---------- 뷰 전환 / 부팅 ---------- */
+.view { min-height: 100dvh; }
+.view-center { display: flex; align-items: center; justify-content: center; padding: calc(20px + var(--safe-t)) 16px calc(28px + var(--safe-b)); }
+.boot-card { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 32px; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(127, 227, 255, 0.18); border-top-color: var(--ice); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.boot-text { margin: 0; color: var(--ink-dim); font-size: 14px; }
+
+/* ---------- 설정 / 로그인 / 거부 카드 ---------- */
+.auth-card { width: min(100%, 480px); border-radius: 28px; padding: 24px 20px 20px; }
+.auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.logo-badge {
+  width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 15px;
+  color: #04131d; background: linear-gradient(155deg, #b6f0ff 0%, #63cdf7 55%, #3ba6e0 100%);
+  box-shadow: 0 8px 22px rgba(70, 200, 245, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.logo-badge.sm { width: 36px; height: 36px; border-radius: 12px; }
+.logo-badge.sm svg { width: 20px; height: 20px; }
+.logo-badge.danger { background: linear-gradient(155deg, #ffb3bd, #ff6b81); color: #2a060c; font-size: 20px; }
+.eyebrow { margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); opacity: 0.85; font-weight: 700; }
+.auth-title { margin: 2px 0 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; }
+.auth-title span { font-size: 14px; font-weight: 600; color: var(--ink-dim); margin-left: 4px; }
+.auth-desc { margin: 8px 0 14px; color: var(--ink-dim); font-size: 13.5px; line-height: 1.6; }
+.auth-desc b { color: var(--ink); }
+.steps { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.steps li {
+  display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.55; color: var(--ink-dim);
+  padding: 10px 12px; border-radius: 14px; background: rgba(127, 227, 255, 0.055); border: 1px solid rgba(127, 227, 255, 0.1);
+}
+.steps b { color: var(--ink); }
+.step-n {
+  flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11.5px; font-weight: 800; color: #04131d; margin-top: 1px;
+  background: linear-gradient(160deg, #a9ecff, #4cc0ef);
+}
+.field-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-dim); margin: 0 0 6px 2px; }
+.code-input {
+  width: 100%; display: block; resize: vertical; min-height: 118px; padding: 12px 14px; border-radius: 16px;
+  border: 1px solid rgba(170, 225, 255, 0.2); background: rgba(3, 9, 16, 0.62); color: var(--ink);
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.55; outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.code-input::placeholder { color: var(--ink-faint); opacity: 0.75; }
+.code-input:focus { border-color: rgba(127, 227, 255, 0.65); box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.16); }
+.form-msg { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; padding: 10px 12px; border-radius: 12px; overflow-wrap: anywhere; }
+.form-msg.error { color: #ffd7dc; background: rgba(255, 107, 129, 0.13); border: 1px solid rgba(255, 107, 129, 0.35); }
+.form-msg.warn { color: #ffe7bd; background: rgba(255, 198, 107, 0.12); border: 1px solid rgba(255, 198, 107, 0.32); }
+.auth-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.fineprint { margin: 14px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-faint); }
+.conn-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 8px 12px; border-radius: 999px; background: rgba(127, 227, 255, 0.08);
+  border: 1px solid rgba(127, 227, 255, 0.16); font-size: 12.5px; color: var(--ink-dim); font-family: var(--mono);
+}
+.conn-chip > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-faint); flex: 0 0 auto; }
+.dot.ok { background: var(--ok); box-shadow: 0 0 10px rgba(91, 230, 166, 0.7); }
+.linkbtn { background: none; border: 0; padding: 2px 4px; margin-left: auto; color: var(--ice); font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.mono { font-family: var(--mono); }
+
+/* ---------- 메인 셸 (모바일 우선) ---------- */
+.shell { min-height: 100dvh; }
+.sidebar { display: none; }
+.main-col { min-width: 0; padding: 0 12px calc(118px + var(--safe-b)); }
+.topbar {
+  position: sticky; top: calc(8px + var(--safe-t)); z-index: 30;
+  margin-top: calc(8px + var(--safe-t));
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-radius: 20px;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
+.brand-sub { font-size: 10.5px; color: var(--ink-dim); white-space: nowrap; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.admin-chip {
+  display: none; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; color: var(--ink-dim); padding: 6px 9px; border-radius: 999px;
+  background: rgba(127, 227, 255, 0.07); border: 1px solid rgba(127, 227, 255, 0.12); font-family: var(--mono);
+}
+
+/* ---------- 패널 헤더 / 검색 ---------- */
+.panels { padding-top: 14px; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 4px 2px 10px; }
+.panel-title-wrap { min-width: 0; }
+.panel-title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.panel-emoji { font-size: 19px; }
+.panel-sub { margin: 4px 0 0; font-size: 12px; color: var(--ink-dim); }
+.panel-tools { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.search {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 46px;
+  border-radius: 16px; background: rgba(4, 10, 18, 0.55); border: 1px solid rgba(170, 225, 255, 0.16);
+  color: var(--ink-dim); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.search:focus-within { border-color: rgba(127, 227, 255, 0.55); box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.13); }
+.search-input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 14px; }
+.search-input::placeholder { color: var(--ink-faint); }
+.chip-toggle {
+  flex: 0 0 auto; height: 46px; padding: 0 13px; border-radius: 16px; border: 1px solid rgba(170, 225, 255, 0.16);
+  background: rgba(4, 10, 18, 0.55); color: var(--ink-dim); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.chip-toggle[aria-pressed="true"] {
+  color: #2a0810; background: linear-gradient(160deg, #ffb3be, #ff7d90); border-color: rgba(255, 190, 200, 0.6);
+  box-shadow: 0 6px 18px rgba(255, 107, 129, 0.25);
+}
+
+/* ---------- 목록 카드 ---------- */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.card { border-radius: var(--radius); padding: 15px 15px 13px; display: grid; gap: 8px 12px; animation: card-in 0.24s ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card.rank-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "rank body" "rank actions"; align-items: start; }
+.card.ticket-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "body" "actions"; }
+.card.ticket-card.is-crash { border-color: rgba(255, 107, 129, 0.28); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 107, 129, 0.08); }
+
+.rank {
+  grid-area: rank; position: relative; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(127, 227, 255, 0.07); border: 1px solid rgba(127, 227, 255, 0.13);
+}
+.rank-num { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-dim); }
+.rank.rank-top { background: linear-gradient(160deg, rgba(127, 227, 255, 0.22), rgba(60, 140, 190, 0.12)); border-color: rgba(127, 227, 255, 0.4); }
+.rank.rank-top .rank-num { color: #d8f6ff; }
+.rank.rank-1 { box-shadow: 0 0 18px rgba(255, 205, 100, 0.24); }
+.rank-medal { position: absolute; top: -8px; right: -8px; font-size: 16px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55)); }
+
+.card-body { grid-area: body; min-width: 0; }
+.card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-dim); overflow-wrap: anywhere; }
+.chip {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  border: 1px solid rgba(127, 227, 255, 0.24); background: rgba(127, 227, 255, 0.1); color: #c4f1ff;
+}
+.chip.app-chip { border-color: rgba(157, 140, 255, 0.35); background: rgba(157, 140, 255, 0.13); color: #d9d2ff; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.stat { min-width: 76px; flex: 1 1 auto; padding: 7px 10px; border-radius: 12px; background: rgba(4, 11, 19, 0.42); border: 1px solid rgba(170, 225, 255, 0.09); }
+.stat dt { margin: 0; }
+.stat dd { margin: 0; }
+.stat-k { font-size: 10.5px; color: var(--ink-faint); font-weight: 600; }
+.stat-v { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-accent .stat-v { color: var(--ice); font-size: 15px; }
+.doc-id { margin: 9px 0 0; font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); overflow-wrap: anywhere; }
+.card-actions { grid-area: actions; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.card-actions .btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
+
+/* ---------- 문의 카드 ---------- */
+.ticket-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  border: 1px solid rgba(127, 227, 255, 0.22); background: rgba(127, 227, 255, 0.09); color: #bfefff;
+}
+.badge.crash { border-color: rgba(255, 107, 129, 0.45); background: rgba(255, 107, 129, 0.15); color: #ffc0c8; box-shadow: 0 0 16px rgba(255, 107, 129, 0.16); }
+.ticket-time { margin-left: auto; font-size: 11.5px; color: var(--ink-dim); white-space: nowrap; }
+.ticket-msg { margin: 0; font-size: 14.5px; line-height: 1.55; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+.meta-item { padding: 7px 10px; border-radius: 12px; background: rgba(4, 11, 19, 0.42); border: 1px solid rgba(170, 225, 255, 0.09); min-width: 0; }
+.meta-k { display: block; font-size: 10.5px; color: var(--ink-faint); font-weight: 600; }
+.meta-v { display: block; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.log-toggle { margin-top: 11px; min-height: 38px; padding: 8px 12px; font-size: 12.5px; }
+.log-toggle svg { transition: transform 0.18s ease; }
+.log-toggle.is-open svg { transform: rotate(180deg); }
+.log {
+  margin: 9px 0 0; padding: 12px; border-radius: 14px; background: rgba(2, 6, 11, 0.72); border: 1px solid rgba(170, 225, 255, 0.12);
+  font-family: var(--mono); font-size: 11.5px; line-height: 1.6; color: #cbdcea; white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 260px; overflow: auto; -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 빈 상태 / 스켈레톤 ---------- */
+.state-card { border-radius: var(--radius); padding: 30px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.state-emoji { font-size: 30px; line-height: 1; }
+.state-title { margin: 2px 0 0; font-size: 15.5px; font-weight: 800; }
+.state-desc { margin: 0; max-width: 400px; font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); overflow-wrap: anywhere; }
+.state-card .btn { margin-top: 8px; }
+.skel {
+  height: 112px; border-radius: var(--radius); border: 1px solid rgba(170, 225, 255, 0.08);
+  background: linear-gradient(100deg, rgba(150, 215, 255, 0.06) 30%, rgba(150, 215, 255, 0.15) 50%, rgba(150, 215, 255, 0.06) 70%);
+  background-size: 220% 100%; animation: shimmer 1.5s linear infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* ---------- 모바일 하단 4탭 ---------- */
+.tabbar {
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--safe-b)); z-index: 40;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glass-hi);
+}
+.tab {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ink-dim);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 2px 7px; border-radius: 20px; font-size: 10.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.tab .tab-emoji { font-size: 19px; line-height: 1; }
+.tab .tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab.active {
+  color: #04131d; background: linear-gradient(160deg, #b9f2ff 0%, #6fd4f8 55%, #45b6e9 100%);
+  box-shadow: 0 8px 20px rgba(70, 200, 245, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- 모달(설정 / 2단계 확인) ---------- */
+dialog.modal {
+  -webkit-appearance: none; appearance: none; border: 1px solid var(--glass-brd); border-radius: 26px; padding: 0; margin: auto;
+  width: min(92vw, 520px); max-height: 88dvh; overflow: auto; color: var(--ink);
+  background: linear-gradient(155deg, rgba(160, 225, 255, 0.13), rgba(11, 20, 33, 0.86) 46%, rgba(6, 12, 22, 0.94));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), var(--glass-hi);
+  -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+}
+dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.modal-card { padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.modal-actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.modal-actions .spacer { flex: 1 1 auto; }
+.confirm-desc { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-dim); }
+.confirm-preview {
+  padding: 11px 12px; border-radius: 14px; background: rgba(4, 11, 19, 0.55); border: 1px solid rgba(170, 225, 255, 0.12);
+  font-size: 12.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px;
+}
+.confirm-preview .pv-title { font-weight: 800; font-size: 13.5px; overflow-wrap: anywhere; }
+.confirm-preview .pv-sub { color: var(--ink-dim); overflow-wrap: anywhere; }
+.step-dots { display: flex; gap: 6px; }
+.dot-step { height: 5px; flex: 1 1 0; border-radius: 999px; background: rgba(127, 227, 255, 0.14); transition: background 0.2s; }
+.dot-step.active { background: linear-gradient(90deg, #9be9ff, #4cc0ef); box-shadow: 0 0 10px rgba(90, 205, 255, 0.45); }
+.conn-info {
+  display: flex; flex-direction: column; gap: 5px; padding: 11px 12px; border-radius: 14px;
+  background: rgba(4, 11, 19, 0.5); border: 1px solid rgba(170, 225, 255, 0.1); font-size: 12px;
+}
+.conn-row { display: flex; gap: 8px; min-width: 0; }
+.conn-row .k { flex: 0 0 86px; color: var(--ink-faint); font-weight: 700; }
+.conn-row .v { min-width: 0; flex: 1 1 auto; font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; color: var(--ink-dim); }
+.mini-help { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-faint); }
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(96px + var(--safe-b)); transform: translate(-50%, 16px); z-index: 80;
+  max-width: min(90vw, 440px); padding: 11px 16px; border-radius: 16px;
+  background: rgba(10, 22, 34, 0.94); border: 1px solid rgba(127, 227, 255, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.45; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast[data-kind="warn"] { border-color: rgba(255, 198, 107, 0.5); color: #ffe7bd; }
+.toast[data-kind="error"] { border-color: rgba(255, 107, 129, 0.55); color: #ffd7dc; }
+
+/* ---------- 데스크톱(≥840px): 좌측 슬림 사이드바 자동 전환 ---------- */
+@media (min-width: 520px) {
+  .admin-chip { display: inline-block; }
+}
+@media (min-width: 840px) {
+  .shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); align-items: start; }
+  .sidebar {
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100dvh;
+    padding: 22px 14px calc(18px + var(--safe-b)); border-radius: 0 26px 26px 0; border-left: 0;
+    box-shadow: 12px 0 44px rgba(0, 0, 0, 0.4), var(--glass-hi);
+  }
+  .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 18px; }
+  .side-brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; }
+  .side-nav .tab {
+    flex-direction: row; justify-content: flex-start; gap: 10px; padding: 11px 12px; font-size: 13px;
+    border-radius: 15px; text-align: left;
+  }
+  .side-nav .tab .tab-emoji { font-size: 18px; }
+  .side-nav .tab .tab-label { overflow: visible; }
+  .side-nav .tab:not(.active):hover { background: rgba(127, 227, 255, 0.08); color: var(--ink); }
+  .side-foot { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(170, 225, 255, 0.1); }
+  .side-user { display: flex; align-items: center; gap: 7px; font-size: 11px; font-family: var(--mono); color: var(--ink-dim); overflow: hidden; }
+  .side-user span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-foot-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .side-foot-btns .btn { min-height: 38px; padding: 8px 6px; font-size: 12px; }
+  .topbar, .tabbar { display: none; }
+  .main-col { padding: 30px clamp(20px, 4vw, 46px) 64px; }
+  .panels { max-width: 880px; margin: 0 auto; padding-top: 0; }
+  .panel-title { font-size: 24px; }
+  .list { gap: 14px; }
+  .meta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .toast { bottom: 28px; }
+  .card-actions { align-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+  .card, .skel, .spinner, .icon-btn.is-loading svg { animation: none; }
+  .btn, .tab, .toast, .code-input { transition: none; }
+}
+</style>
+</head>
+<body data-view="boot">
+<div class="bg-decor" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+</div>
+<noscript>
+  <p style="position:relative;z-index:5;margin:24px;padding:16px;border-radius:16px;background:#0c1624;color:#eaf6ff;text-align:center;">
+    JavaScript를 켜야 Pulse Admin 관리자 콘솔을 사용할 수 있어요.
+  </p>
+</noscript>
+
+<main id="app">
+  <!-- 1) 부팅 -->
+  <section id="view-boot" class="view view-center" aria-live="polite">
+    <div class="boot-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="boot-text" id="boot-text">불러오는 중…</p>
+    </div>
+  </section>
+
+  <!-- 2) 처음 설정 (Firebase 웹 앱 구성 붙여넣기) -->
+  <section id="view-setup" class="view view-center hidden" aria-labelledby="setup-title">
+    <div class="auth-card glass">
+      <div class="auth-head">
+        <span class="logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Pulse Trio Admin</p>
+          <h1 id="setup-title" class="auth-title">Pulse Admin <span id="setup-title-sub">처음 설정</span></h1>
+        </div>
+      </div>
+      <p class="auth-desc">무료 <b>Firebase 웹 앱 설정</b>을 한 번만 붙여넣으면 끝나요. 설정 값은 <b>이 브라우저(localStorage)</b>에만 저장되고, 이 페이지 소스에는 비밀값이 전혀 없어요.</p>
+
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>Firebase 콘솔</b>에서 <code>pulsecare-db8a5</code> 프로젝트를 열어요.<br><a class="link" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">console.firebase.google.com 열기 ↗</a></div></li>
+        <li><span class="step-n">2</span><div>왼쪽 위 <b>⚙ 프로젝트 설정</b> → 아래 <b>내 앱</b> → <b>웹 앱 <code>&lt;/&gt;</code></b>을 선택해요 (없으면 <b>앱 추가 → <code>&lt;/&gt;</code></b>로 새로 만들어요).</div></li>
+        <li><span class="step-n">3</span><div><b>SDK 설정 및 구성</b>의 <code>firebaseConfig</code> 객체 전체를 복사해 아래에 붙여넣고 <b>저장</b>을 눌러요.</div></li>
+      </ol>
+
+      <label class="field-label" for="setup-input">firebaseConfig 붙여넣기</label>
+      <textarea id="setup-input" class="code-input" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "pulsecare-db8a5.firebaseapp.com",
+  projectId: "pulsecare-db8a5",
+  appId: "1:123456789012:web:abc123def456"
+};'></textarea>
+      <p id="setup-error" class="form-msg error" role="alert" hidden></p>
+      <p id="setup-warn" class="form-msg warn" role="status" hidden></p>
+      <div class="auth-actions">
+        <button id="setup-save" class="btn primary block" type="button">저장하고 시작하기</button>
+      </div>
+      <p class="fineprint">🔒 API 키·비밀번호·추적 스크립트는 하드코딩돼 있지 않아요. 외부 통신은 Firebase 공식 SDK(gstatic.com)와 Firestore뿐이에요.</p>
+    </div>
+  </section>
+
+  <!-- 3) 로그인 -->
+  <section id="view-login" class="view view-center hidden" aria-labelledby="login-title">
+    <div class="auth-card glass">
+      <div class="auth-head">
+        <span class="logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Pulse Trio Admin</p>
+          <h1 id="login-title" class="auth-title">관리자 로그인</h1>
+        </div>
+      </div>
+      <p class="auth-desc">PulseCare · PulseLingo · PulseMiles 통합 관리자 콘솔.<br>관리자(<b>jbag02575@gmail.com</b>) Google 계정으로만 열려요.</p>
+      <div class="conn-chip">
+        <span class="dot ok" aria-hidden="true"></span><span id="login-project">pulsecare-db8a5</span>
+        <button id="login-edit-config" class="linkbtn" type="button">설정 변경</button>
+      </div>
+      <p id="login-error" class="form-msg error" role="alert" hidden></p>
+      <div class="auth-actions">
+        <button id="btn-google-signin" class="btn google block" type="button">
+          <span class="g-badge" aria-hidden="true">G</span><span id="btn-google-label">Google 계정으로 로그인</span>
+        </button>
+      </div>
+      <p class="fineprint">로그인한 이메일이 관리자 계정이 아니면 즉시 자동 로그아웃돼요. 서버 보안 규칙(<code>firestore.rules</code>)도 관리자만 읽기·삭제를 허용해요.</p>
+    </div>
+  </section>
+
+  <!-- 4) 관리자 계정 거부 -->
+  <section id="view-denied" class="view view-center hidden" aria-labelledby="denied-title">
+    <div class="auth-card glass">
+      <div class="auth-head">
+        <span class="logo-badge danger" aria-hidden="true">⛔</span>
+        <div>
+          <p class="eyebrow">Access denied</p>
+          <h1 id="denied-title" class="auth-title">관리자 계정이 아니에요</h1>
+        </div>
+      </div>
+      <p class="auth-desc"><span id="denied-reason">관리자 계정이 아니어서</span> <b id="denied-email" class="mono">—</b> 계정은 즉시 로그아웃했어요. 이 콘솔은 <b>jbag02575@gmail.com</b> 관리자 전용이에요.</p>
+      <div class="auth-actions">
+        <button id="btn-retry-login" class="btn primary block" type="button">다른 계정으로 로그인</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) 메인 콘솔 -->
+  <div id="view-main" class="shell hidden">
+    <aside class="sidebar glass" aria-label="관리자 메뉴">
+      <div class="side-brand">
+        <span class="logo-badge sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+        </span>
+        <div class="side-brand-text">
+          <span class="brand-name">Pulse Admin</span>
+          <span class="brand-sub">삼총사 통합 관리자</span>
+        </div>
+      </div>
+      <nav id="side-nav" class="side-nav" aria-label="관리자 탭" role="tablist"></nav>
+      <div class="side-foot">
+        <div class="side-user"><span class="dot ok" aria-hidden="true"></span><span id="side-user-email">—</span></div>
+        <div class="side-foot-btns">
+          <button id="btn-settings-side" class="btn subtle" type="button">설정</button>
+          <button id="btn-signout-side" class="btn subtle" type="button">로그아웃</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar glass">
+        <div class="brand">
+          <span class="logo-badge sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">Pulse Admin</span>
+            <span class="brand-sub">삼총사 통합 관리자</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="top-user-email" class="admin-chip" title="관리자 계정">—</span>
+          <button id="btn-settings-top" class="icon-btn" type="button" aria-label="설정" title="설정"></button>
+          <button id="btn-signout-top" class="icon-btn" type="button" aria-label="로그아웃" title="로그아웃"></button>
+        </div>
+      </header>
+      <div id="panels" class="panels"></div>
+    </div>
+
+    <nav id="tabbar" class="tabbar glass" aria-label="관리자 탭" role="tablist"></nav>
+  </div>
+</main>
+
+<!-- 설정 모달 -->
+<dialog id="dlg-settings" class="modal" aria-labelledby="settings-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="settings-title" class="modal-title">⚙ 설정 — Firebase 연결</h2>
+      <button id="settings-close-x" class="icon-btn" type="button" aria-label="닫기" title="닫기"></button>
+    </div>
+    <div id="settings-current" class="conn-info"></div>
+    <label class="field-label" for="settings-input">새 firebaseConfig 붙여넣기</label>
+    <textarea id="settings-input" class="code-input" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='{
+  "apiKey": "AIza...",
+  "authDomain": "pulsecare-db8a5.firebaseapp.com",
+  "projectId": "pulsecare-db8a5",
+  "appId": "1:123456789012:web:abc123def456"
+}'></textarea>
+    <p class="mini-help">Firebase 콘솔 → ⚙ 프로젝트 설정 → 내 앱 → 웹 앱 <code>&lt;/&gt;</code> → <b>SDK 설정 및 구성</b>에서 <code>firebaseConfig</code> 전체를 복사해 붙여넣어 주세요. 저장하면 페이지를 다시 연결해요.</p>
+    <p id="settings-msg" class="form-msg error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button id="settings-clear" class="btn danger-ghost" type="button">설정 초기화</button>
+      <span class="spacer"></span>
+      <button id="settings-cancel" class="btn subtle" type="button">닫기</button>
+      <button id="settings-save" class="btn primary" type="button">저장하고 다시 연결</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 2단계 확인 모달 -->
+<dialog id="dlg-confirm" class="modal" aria-labelledby="confirm-title">
+  <div class="modal-card">
+    <div class="step-dots" aria-hidden="true"><span class="dot-step active" id="confirm-dot-1"></span><span class="dot-step" id="confirm-dot-2"></span></div>
+    <h2 id="confirm-title" class="modal-title">—</h2>
+    <p id="confirm-desc" class="confirm-desc">—</p>
+    <div id="confirm-preview" class="confirm-preview"></div>
+    <p id="confirm-error" class="form-msg error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="btn subtle" type="button">취소</button>
+      <span class="spacer"></span>
+      <button id="confirm-next" class="btn primary" type="button">다음 단계</button>
+      <button id="confirm-final" class="btn danger" type="button" hidden>영구 삭제</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* ============================================================================
+ * Pulse Admin — PulseCare · PulseLingo · PulseMiles 통합 관리자 콘솔
+ * ----------------------------------------------------------------------------
+ * · 단일 HTML 파일. 외부 리소스는 Firebase 공식 gstatic CDN ESM 3개뿐.
+ * · 비밀값 하드코딩 0건 — Firebase 웹 앱 설정은 화면에서 붙여넣어
+ *   이 브라우저의 localStorage에만 저장한다.
+ * · 관리자 판별: (1) 클라이언트 안내 + (2) Firestore 보안 규칙 isAdmin() 서버 차단.
+ * · 모든 Firestore/사용자 데이터는 textContent / DOM 생성으로만 렌더.
+ *   HTML 문자열 주입 API · 동적 코드 실행 사용 0건 (검증 스크립트로 확인)
+ * ========================================================================== */
+
+const ADMIN_EMAIL = 'jbag02575@gmail.com';
+const DEFAULT_PROJECT_ID = 'pulsecare-db8a5';
+const CONFIG_STORE_KEY = 'pulseAdmin.firebaseConfig.v1';
+const FLASH_STORE_KEY = 'pulseAdmin.flash.v1';
+const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+
+const TABS = [
+  {
+    id: 'leaderboard', emoji: '🏆', label: '폴드 순위표', short: '순위표',
+    collection: 'fold_leaderboard', kind: 'leaderboard',
+    orderField: 'totalFolds', orderDir: 'desc', limitCount: 300,
+    searchHint: '닉네임 · 기기명 검색',
+    empty: '아직 폴드 순위표 기록이 없어요.',
+  },
+  {
+    id: 'care', emoji: '🩺', label: 'PulseCare', short: 'PulseCare',
+    collection: 'support_tickets', kind: 'tickets',
+    orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
+    searchHint: '메시지 · 기기 · 버전 검색',
+    empty: 'PulseCare 문의함이 비어 있어요.',
+  },
+  {
+    id: 'lingo', emoji: '🎙️', label: 'PulseLingo', short: 'PulseLingo',
+    collection: 'lingo_tickets', kind: 'tickets',
+    orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
+    searchHint: '메시지 · 기기 · 버전 검색',
+    empty: 'PulseLingo 문의함이 비어 있어요.',
+  },
+  {
+    id: 'miles', emoji: '🏁', label: 'PulseMiles', short: 'PulseMiles',
+    collection: 'miles_tickets', kind: 'tickets',
+    orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
+    searchHint: '메시지 · 기기 · 버전 검색',
+    empty: 'PulseMiles 문의함이 비어 있어요.',
+  },
+];
+const TAB_BY_ID = Object.fromEntries(TABS.map((t) => [t.id, t]));
+
+/* 정적 SVG 아이콘 경로 (외부 아이콘 폰트/이미지 0건) */
+const ICON = {
+  refresh: ['M23 4v6h-6', 'M20.49 15a9 9 0 1 1-2.12-9.36L23 10'],
+  sliders: ['M4 21v-7', 'M4 10V3', 'M12 21v-9', 'M12 8V3', 'M20 21v-5', 'M20 12V3', 'M1 14h6', 'M9 8h6', 'M17 16h6'],
+  logout: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
+  search: ['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z', 'M21 21l-4.35-4.35'],
+  copy: ['M11 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z', 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'],
+  trash: ['M3 6h18', 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2', 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6', 'M10 11v6', 'M14 11v6'],
+  check: ['M20 6L9 17l-5-5'],
+  close: ['M18 6L6 18', 'M6 6l12 12'],
+  chevron: ['M6 9l6 6 6-6'],
+};
+
+/* ------------------------------ DOM 헬퍼 ------------------------------ */
+const $ = (sel) => document.querySelector(sel);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgIcon(paths, opts) {
+  const o = opts || {};
+  const size = o.size || 20;
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.9');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const d of paths) {
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute('d', d);
+    svg.appendChild(p);
+  }
+  return svg;
+}
+
+function appendAll(node, children) {
+  const flat = children.flat(Infinity);
+  for (const child of flat) {
+    if (child === null || child === undefined || child === false) continue;
+    node.appendChild(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+}
+
+/* h(태그, { class, text, dataset, on:{이벤트:핸들러}, ...속성 }, ...자식) — textContent만 사용 */
+function h(tag, props, ...children) {
+  const node = document.createElement(tag);
+  if (props) {
+    for (const key of Object.keys(props)) {
+      const val = props[key];
+      if (val === null || val === undefined || val === false) continue;
+      if (key === 'class') node.className = String(val);
+      else if (key === 'text') node.textContent = String(val);
+      else if (key === 'dataset') {
+        for (const dk of Object.keys(val)) node.dataset[dk] = String(val[dk]);
+      } else if (key === 'on') {
+        for (const evName of Object.keys(val)) node.addEventListener(evName, val[evName]);
+      } else {
+        node.setAttribute(key, val === true ? '' : String(val));
+      }
+    }
+  }
+  appendAll(node, children);
+  return node;
+}
+
+/* ------------------------------ 값 정규화 / 포맷 ------------------------------ */
+function asString(v) { return typeof v === 'string' ? v : ''; }
+function asNumber(v) {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+function fmtNum(v) {
+  const n = asNumber(v);
+  return n === null ? '—' : n.toLocaleString('ko-KR');
+}
+function toDate(v) {
+  if (!v) return null;
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v;
+  if (typeof v === 'object' && typeof v.toDate === 'function') {
+    try {
+      const d = v.toDate();
+      return d instanceof Date && !Number.isNaN(d.getTime()) ? d : null;
+    } catch (_) { return null; }
+  }
+  if (typeof v === 'object' && typeof v.seconds === 'number') return new Date(v.seconds * 1000);
+  if (typeof v === 'number') return new Date(v < 1e12 ? v * 1000 : v);
+  if (typeof v === 'string') {
+    const d = new Date(v);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  return null;
+}
+function pad2(n) { return n < 10 ? '0' + n : String(n); }
+function fmtAbs(d) {
+  if (!d) return '—';
+  try {
+    return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  } catch (_) { return '—'; }
+}
+function fmtRel(d) {
+  if (!d) return '—';
+  const diff = Date.now() - d.getTime();
+  if (diff < 45000) return '방금 전';
+  const sec = Math.floor(diff / 1000);
+  if (sec < 60) return '방금 전';
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}분 전`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}시간 전`;
+  const day = Math.floor(hr / 24);
+  if (day < 7) return `${day}일 전`;
+  return fmtAbs(d);
+}
+
+/* ------------------------------ Firebase 웹 앱 설정 ------------------------------ */
+class ConfigError extends Error {}
+
+const REQUIRED_KEYS = ['apiKey', 'authDomain', 'projectId', 'appId'];
+const OPTIONAL_KEYS = ['storageBucket', 'messagingSenderId', 'measurementId'];
+
+function extractConfigByRegex(text) {
+  const out = {};
+  const re = /["']?(apiKey|authDomain|projectId|appId|storageBucket|messagingSenderId|measurementId)["']?\s*[:=]\s*["']([^"']+)["']/g;
+  let m = null;
+  while ((m = re.exec(text)) !== null) out[m[1]] = m[2];
+  return Object.keys(out).length ? out : null;
+}
+
+function normalizeConfig(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+    throw new ConfigError('firebaseConfig 객체를 찾지 못했어요.');
+  }
+  const cfg = {};
+  const missing = [];
+  for (const k of REQUIRED_KEYS) {
+    const v = typeof obj[k] === 'string' ? obj[k].trim() : '';
+    if (!v) missing.push(k); else cfg[k] = v;
+  }
+  if (missing.length) throw new ConfigError(`필수 항목이 비어 있어요: ${missing.join(', ')}`);
+  for (const k of OPTIONAL_KEYS) {
+    const v = typeof obj[k] === 'string' ? obj[k].trim() : '';
+    if (v) cfg[k] = v;
+  }
+  if (cfg.apiKey.length < 10 || /\s/.test(cfg.apiKey)) {
+    throw new ConfigError('apiKey 형식이 올바르지 않아요. Firebase 콘솔의 값을 그대로 복사했는지 확인해 주세요.');
+  }
+  if (/:\/\//.test(cfg.authDomain) || cfg.authDomain.includes('/') || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(cfg.authDomain)) {
+    throw new ConfigError('authDomain은 `pulsecare-db8a5.firebaseapp.com` 같은 도메인 형식이어야 해요 (https:// 나 / 를 빼고).');
+  }
+  if (!/^[a-z0-9][a-z0-9-]{1,40}$/i.test(cfg.projectId)) {
+    throw new ConfigError('projectId 형식이 올바르지 않아요. (예: pulsecare-db8a5)');
+  }
+  if (!/^1:\d+:[a-z]+:[0-9a-f]+$/i.test(cfg.appId)) {
+    throw new ConfigError('appId 형식이 올바르지 않아요. Firebase 콘솔의 `appId` 값을 그대로 복사해 주세요.');
+  }
+  if (!/:web:/i.test(cfg.appId)) {
+    throw new ConfigError('이 appId는 웹 앱이 아니에요. Firebase 콘솔 → ⚙ 프로젝트 설정 → 내 앱 → 웹 앱(`</>`)의 firebaseConfig를 복사해 주세요.');
+  }
+  let warning = '';
+  if (cfg.projectId !== DEFAULT_PROJECT_ID) {
+    warning = `projectId가 ${DEFAULT_PROJECT_ID}가 아니에요(${cfg.projectId}). 삼총사 Firebase 프로젝트가 맞는지 확인해 주세요.`;
+  }
+  return { config: cfg, warning };
+}
+
+function parseFirebaseConfig(raw) {
+  if (typeof raw !== 'string' || !raw.trim()) {
+    throw new ConfigError('firebaseConfig 객체를 붙여넣어 주세요.');
+  }
+  const text = raw.trim();
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  let obj = null;
+  if (start >= 0 && end > start) {
+    const body = text.slice(start, end + 1).replace(/,\s*([}\]])/g, '$1');
+    try { obj = JSON.parse(body); } catch (_) { obj = null; }
+  }
+  if (!obj) obj = extractConfigByRegex(text);
+  if (!obj) {
+    throw new ConfigError('`{ ... }` 형태의 firebaseConfig를 찾지 못했어요. 콘솔에서 복사한 내용을 그대로 붙여넣어 주세요.');
+  }
+  return normalizeConfig(obj);
+}
+
+function loadStoredConfig() {
+  try {
+    const raw = localStorage.getItem(CONFIG_STORE_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    const { config } = normalizeConfig(obj);
+    return config;
+  } catch (_) {
+    return null;
+  }
+}
+function saveStoredConfig(config) {
+  try {
+    localStorage.setItem(CONFIG_STORE_KEY, JSON.stringify(config));
+  } catch (_) {
+    throw new ConfigError('브라우저 저장소(localStorage)에 저장하지 못했어요. 시크릿 모드나 쿠키/사이트 데이터 차단 설정을 확인해 주세요.');
+  }
+}
+function clearStoredConfig() {
+  try { localStorage.removeItem(CONFIG_STORE_KEY); } catch (_) { /* 무시 */ }
+}
+function setFlash(message) {
+  try { sessionStorage.setItem(FLASH_STORE_KEY, String(message)); } catch (_) { /* 무시 */ }
+}
+function takeFlash() {
+  try {
+    const v = sessionStorage.getItem(FLASH_STORE_KEY);
+    if (v) sessionStorage.removeItem(FLASH_STORE_KEY);
+    return v || '';
+  } catch (_) { return ''; }
+}
+function maskValue(v) {
+  const s = typeof v === 'string' ? v : '';
+  if (!s) return '—';
+  if (s.length <= 12) return '••••••';
+  return `${s.slice(0, 6)}……${s.slice(-4)}`;
+}
+
+/* ------------------------------ 앱 상태 ------------------------------ */
+const state = {
+  tab: 'leaderboard',
+  config: null,
+  user: null,
+  data: { leaderboard: [], care: [], lingo: [], miles: [] },
+  loadedAt: { leaderboard: 0, care: 0, lingo: 0, miles: 0 },
+  loading: { leaderboard: false, care: false, lingo: false, miles: false },
+  error: { leaderboard: '', care: '', lingo: '', miles: '' },
+  search: { leaderboard: '', care: '', lingo: '', miles: '' },
+  crashOnly: { leaderboard: false, care: false, lingo: false, miles: false },
+};
+
+let fb = null;        // { app, auth, db, authApi, fsApi }
+let deniedNotice = null; // { email, reason }
+
+/* ------------------------------ 뷰 전환 ------------------------------ */
+const VIEW_IDS = ['boot', 'setup', 'login', 'denied', 'main'];
+
+function showView(name) {
+  for (const v of VIEW_IDS) {
+    const el = document.getElementById(`view-${v}`);
+    if (el) el.classList.toggle('hidden', v !== name);
+  }
+  document.body.dataset.view = name;
+}
+function setBootText(text) {
+  const el = $('#boot-text');
+  if (el) el.textContent = text;
+}
+function setSetupError(message) {
+  const el = $('#setup-error');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = !message;
+}
+function clearLoginError() {
+  const el = $('#login-error');
+  if (!el) return;
+  el.textContent = '';
+  el.hidden = true;
+}
+function showLoginError(message) {
+  const el = $('#login-error');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+}
+
+function openSetupView(prefill) {
+  setSetupError('');
+  const warnEl = $('#setup-warn');
+  if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; }
+  const subEl = $('#setup-title-sub');
+  if (subEl) subEl.textContent = prefill ? '설정 변경' : '처음 설정';
+  const input = $('#setup-input');
+  if (prefill && state.config) {
+    try { input.value = JSON.stringify(state.config, null, 2); } catch (_) { input.value = ''; }
+  }
+  showView('setup');
+}
+
+function showDenied(notice) {
+  const emailEl = $('#denied-email');
+  const reasonEl = $('#denied-reason');
+  if (emailEl) emailEl.textContent = notice && notice.email ? notice.email : '—';
+  if (reasonEl) reasonEl.textContent = notice && notice.reason === 'unverified' ? '이메일 인증이 확인되지 않아서' : '관리자 계정이 아니어서';
+  showView('denied');
+}
+
+/* ------------------------------ 토스트 / 클립보드 ------------------------------ */
+let toastTimer = 0;
+function toast(message, kind) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = String(message);
+  el.dataset.kind = kind || 'info';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+async function copyText(text) {
+  const value = typeof text === 'string' ? text : '';
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch (_) { /* 아래 폴백 시도 */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, value.length); } catch (_) { /* 무시 */ }
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+/* ------------------------------ Firebase 초기화 / 인증 ------------------------------ */
+async function initFirebase(config) {
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(`${SDK_BASE}firebase-app.js`),
+    import(`${SDK_BASE}firebase-auth.js`),
+    import(`${SDK_BASE}firebase-firestore.js`),
+  ]);
+  const app = appMod.initializeApp(config);
+  const auth = authMod.getAuth(app);
+  try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (_) { /* 기본값 사용 */ }
+  const db = fsMod.getFirestore(app);
+  fb = { app, auth, db, authApi: authMod, fsApi: fsMod };
+  return fb;
+}
+
+function bindAuth() {
+  const { auth, authApi } = fb;
+  authApi.onAuthStateChanged(auth, (user) => { void handleAuthUser(user); });
+  authApi.getRedirectResult(auth).catch((err) => {
+    console.warn('[PulseAdmin] redirect result error', err && err.code);
+    showLoginError(describeAuthError(err));
+  });
+}
+
+function resetDataCache() {
+  for (const t of TABS) {
+    state.data[t.id] = [];
+    state.loadedAt[t.id] = 0;
+    state.error[t.id] = '';
+    state.loading[t.id] = false;
+  }
+}
+
+async function handleAuthUser(user) {
+  if (!user) {
+    state.user = null;
+    resetDataCache();
+    if (deniedNotice) showDenied(deniedNotice);
+    else showView('login');
+    return;
+  }
+  const email = typeof user.email === 'string' ? user.email : '';
+  if (email.toLowerCase() !== ADMIN_EMAIL) {
+    deniedNotice = { email: email || '이메일 없는 계정', reason: 'not-admin' };
+    state.user = null;
+    try { await fb.authApi.signOut(fb.auth); } catch (_) { /* 무시 */ }
+    return;
+  }
+  if (user.emailVerified !== true) {
+    deniedNotice = { email, reason: 'unverified' };
+    state.user = null;
+    try { await fb.authApi.signOut(fb.auth); } catch (_) { /* 무시 */ }
+    return;
+  }
+  deniedNotice = null;
+  state.user = { uid: user.uid, email };
+  showMain();
+}
+
+async function startSignIn() {
+  if (!fb) return;
+  const btn = $('#btn-google-signin');
+  const label = $('#btn-google-label');
+  if (!btn || !label || btn.disabled) return;
+  clearLoginError();
+  btn.disabled = true;
+  label.textContent = '로그인 창 여는 중…';
+
+  const { auth, authApi } = fb;
+  const provider = new authApi.GoogleAuthProvider();
+  try { provider.setCustomParameters({ prompt: 'select_account' }); } catch (_) { /* 무시 */ }
+
+  const ua = typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '';
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
+    || (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+  const redirectFallbackCodes = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-context-cancelled'];
+
+  try {
+    if (isMobile) {
+      // 모바일: 팝업 대신 리다이렉트로 바로 로그인
+      await authApi.signInWithRedirect(auth, provider);
+      return;
+    }
+    await authApi.signInWithPopup(auth, provider);
+    // 성공하면 onAuthStateChanged가 이어서 화면을 전환한다.
+  } catch (err) {
+    const code = err && typeof err.code === 'string' ? err.code : '';
+    if (!isMobile && redirectFallbackCodes.includes(code)) {
+      // 팝업이 막힌 데스크톱 브라우저: 리다이렉트 폴백
+      try {
+        await authApi.signInWithRedirect(auth, provider);
+        return;
+      } catch (err2) {
+        console.warn('[PulseAdmin] redirect sign-in failed', err2 && err2.code);
+        showLoginError(describeAuthError(err2));
+      }
+    } else {
+      console.warn('[PulseAdmin] sign-in failed', code);
+      showLoginError(describeAuthError(err));
+    }
+  } finally {
+    btn.disabled = false;
+    label.textContent = 'Google 계정으로 로그인';
+  }
+}
+
+async function doSignOut() {
+  if (!fb) return;
+  try {
+    await fb.authApi.signOut(fb.auth);
+    deniedNotice = null;
+    toast('로그아웃했어요.');
+  } catch (err) {
+    console.warn('[PulseAdmin] sign-out failed', err && err.code);
+    toast('로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+  }
+}
+
+function describeAuthError(err) {
+  const code = err && typeof err.code === 'string' ? err.code : '';
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return '이 사이트 주소가 Firebase 승인된 도메인에 없어요. Firebase 콘솔 → Authentication → Settings → 승인된 도메인에 현재 주소의 호스트(예: jbag02575-ai.github.io)를 추가해 주세요.';
+    case 'auth/operation-not-allowed':
+      return 'Google 로그인이 꺼져 있어요. Firebase 콘솔 → Authentication → Sign-in method → Google → 사용 설정을 켜 주세요.';
+    case 'auth/popup-blocked':
+      return '브라우저가 로그인 팝업을 막았어요. 팝업을 허용하거나 다시 시도해 주세요.';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return '로그인 창이 닫혔어요. 다시 시도해 주세요.';
+    case 'auth/network-request-failed':
+      return '네트워크에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+    case 'auth/account-exists-with-different-credential':
+      return '같은 이메일이 다른 로그인 방식으로 등록돼 있어요.';
+    case 'auth/too-many-requests':
+      return '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    case 'auth/configuration-not-found':
+      return 'Firebase Authentication이 아직 초기화되지 않았어요. 콘솔에서 Authentication → 시작하기를 눌러 주세요.';
+    default:
+      return code ? `로그인 중 문제가 생겼어요 (${code}).` : '로그인 중 문제가 생겼어요. 다시 시도해 주세요.';
+  }
+}
+
+function describeFirestoreError(err) {
+  const code = err && typeof err.code === 'string' ? String(err.code).replace(/^firestore\//, '') : '';
+  switch (code) {
+    case 'permission-denied':
+      return '권한이 거부됐어요 (permission-denied). ① 통합 firestore.rules가 게시됐는지, ② 관리자 계정(jbag02575@gmail.com)으로 로그인했는지 확인해 주세요.';
+    case 'unauthenticated':
+      return '로그인이 필요해요 (unauthenticated). 다시 로그인해 주세요.';
+    case 'unavailable':
+      return 'Firestore에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.';
+    case 'not-found':
+      return 'Firestore 데이터베이스를 찾을 수 없어요. Firebase 콘솔 → Firestore Database에서 데이터베이스를 만들어 주세요.';
+    case 'failed-precondition':
+      return '쿼리 조건을 확인해 주세요 (failed-precondition). 잠시 후 다시 시도해 보세요.';
+    default:
+      return code ? `불러오지 못했어요 (${code}). 잠시 후 다시 시도해 주세요.` : '불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+  }
+}
+
+/* ------------------------------ 콘솔 UI 구성 ------------------------------ */
+function mountIcons() {
+  const topSettings = $('#btn-settings-top');
+  if (topSettings) topSettings.replaceChildren(svgIcon(ICON.sliders, { size: 19 }));
+  const topSignout = $('#btn-signout-top');
+  if (topSignout) topSignout.replaceChildren(svgIcon(ICON.logout, { size: 19 }));
+  const closeX = $('#settings-close-x');
+  if (closeX) closeX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
+  const sideSettings = $('#btn-settings-side');
+  if (sideSettings) sideSettings.replaceChildren(svgIcon(ICON.sliders, { size: 15 }), h('span', { text: '설정' }));
+  const sideSignout = $('#btn-signout-side');
+  if (sideSignout) sideSignout.replaceChildren(svgIcon(ICON.logout, { size: 15 }), h('span', { text: '로그아웃' }));
+}
+
+function buildConsole() {
+  const sideNav = $('#side-nav');
+  const tabbar = $('#tabbar');
+  const panels = $('#panels');
+  if (!sideNav || !tabbar || !panels) return;
+  sideNav.replaceChildren();
+  tabbar.replaceChildren();
+  panels.replaceChildren();
+  for (const tab of TABS) {
+    sideNav.appendChild(h('button', {
+      class: 'tab', type: 'button', role: 'tab', id: `sidenav-${tab.id}`,
+      'aria-controls': `panel-${tab.id}`, 'aria-selected': 'false',
+      dataset: { tab: tab.id }, on: { click: () => switchTab(tab.id) },
+    },
+      h('span', { class: 'tab-emoji', text: tab.emoji, 'aria-hidden': 'true' }),
+      h('span', { class: 'tab-label', text: tab.label })
+    ));
+    tabbar.appendChild(h('button', {
+      class: 'tab', type: 'button', role: 'tab', id: `tabbar-${tab.id}`,
+      'aria-controls': `panel-${tab.id}`, 'aria-selected': 'false',
+      dataset: { tab: tab.id }, on: { click: () => switchTab(tab.id) },
+    },
+      h('span', { class: 'tab-emoji', text: tab.emoji, 'aria-hidden': 'true' }),
+      h('span', { class: 'tab-label', text: tab.short })
+    ));
+    panels.appendChild(buildPanel(tab));
+  }
+}
+
+function buildPanel(tab) {
+  const refreshBtn = h('button', {
+    class: 'icon-btn', type: 'button', 'aria-label': `${tab.label} 새로고침`, title: '새로고침',
+    dataset: { action: 'refresh' }, on: { click: () => { void loadTab(tab.id); } },
+  }, svgIcon(ICON.refresh, { size: 19 }));
+
+  const searchInput = h('input', {
+    type: 'search', class: 'search-input', placeholder: tab.searchHint,
+    'aria-label': `${tab.label} 검색`, autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search',
+    dataset: { role: 'search' },
+    on: { input: (ev) => { state.search[tab.id] = ev.target.value; scheduleRenderList(tab.id); } },
+  });
+
+  const searchBox = h('label', { class: 'search' }, svgIcon(ICON.search, { size: 18 }), searchInput);
+  const tools = h('div', { class: 'panel-tools' }, searchBox);
+
+  if (tab.kind === 'tickets') {
+    tools.appendChild(h('button', {
+      class: 'chip-toggle', type: 'button', 'aria-pressed': 'false',
+      'aria-label': `${tab.label} 크래시 문의만 보기`, dataset: { role: 'crash-filter' },
+      on: { click: (ev) => {
+        const btn = ev.currentTarget;
+        const next = !state.crashOnly[tab.id];
+        state.crashOnly[tab.id] = next;
+        btn.setAttribute('aria-pressed', String(next));
+        renderList(tab.id);
+      } },
+    }, '🚨 크래시만'));
+  }
+
+  return h('section', {
+    class: 'panel', id: `panel-${tab.id}`, role: 'tabpanel', 'aria-label': tab.label,
+    dataset: { tab: tab.id }, hidden: true,
+  },
+    h('div', { class: 'panel-head' },
+      h('div', { class: 'panel-title-wrap' },
+        h('h2', { class: 'panel-title' },
+          h('span', { class: 'panel-emoji', text: tab.emoji, 'aria-hidden': 'true' }),
+          h('span', { text: tab.label })
+        ),
+        h('p', { class: 'panel-sub', dataset: { role: 'meta' }, text: '' })
+      ),
+      refreshBtn
+    ),
+    tools,
+    h('div', { class: 'list', dataset: { role: 'list' } })
+  );
+}
+
+function showMain() {
+  showView('main');
+  const email = state.user ? state.user.email : ADMIN_EMAIL;
+  for (const id of ['side-user-email', 'top-user-email']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = email;
+  }
+  switchTab(state.tab || 'leaderboard');
+}
+
+function switchTab(tabId) {
+  if (!TAB_BY_ID[tabId]) return;
+  state.tab = tabId;
+  for (const t of TABS) {
+    const active = t.id === tabId;
+    const panel = document.getElementById(`panel-${t.id}`);
+    if (panel) panel.hidden = !active;
+    for (const btnId of [`sidenav-${t.id}`, `tabbar-${t.id}`]) {
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      }
+    }
+  }
+  window.scrollTo(0, 0);
+  const stale = !state.loadedAt[tabId] || (Date.now() - state.loadedAt[tabId] > 60000);
+  if (stale && !state.loading[tabId]) void loadTab(tabId);
+  else renderList(tabId);
+}
+
+/* ------------------------------ Firestore 조회 ------------------------------ */
+async function loadTab(tabId) {
+  const tab = TAB_BY_ID[tabId];
+  if (!tab || !fb || !state.user) return;
+  if (state.loading[tabId]) return;
+  state.loading[tabId] = true;
+  state.error[tabId] = '';
+  renderList(tabId);
+  try {
+    const { db, fsApi } = fb;
+    const qy = fsApi.query(
+      fsApi.collection(db, tab.collection),
+      fsApi.orderBy(tab.orderField, tab.orderDir),
+      fsApi.limit(tab.limitCount)
+    );
+    const snap = await fsApi.getDocs(qy);
+    if (!state.user) return; // 그 사이 로그아웃됨
+    const items = [];
+    snap.forEach((docSnap) => { items.push(Object.assign({ id: docSnap.id }, docSnap.data())); });
+    state.data[tabId] = items;
+    state.loadedAt[tabId] = Date.now();
+  } catch (err) {
+    console.warn('[PulseAdmin] load failed', tab.collection, err && err.code);
+    state.error[tabId] = describeFirestoreError(err);
+  } finally {
+    state.loading[tabId] = false;
+    renderList(tabId);
+  }
+}
+
+async function deleteItem(tab, item) {
+  const id = asString(item && item.id);
+  if (!id) throw new Error('문서 ID가 없어 삭제할 수 없어요.');
+  const { db, fsApi } = fb;
+  await fsApi.deleteDoc(fsApi.doc(db, tab.collection, id));
+  state.data[tab.id] = (state.data[tab.id] || []).filter((x) => x.id !== id);
+  renderList(tab.id);
+}
+
+/* ------------------------------ 목록 렌더 ------------------------------ */
+const renderTimers = new Map();
+function scheduleRenderList(tabId) {
+  clearTimeout(renderTimers.get(tabId));
+  renderTimers.set(tabId, setTimeout(() => renderList(tabId), 110));
+}
+
+function matchesQuery(tab, item, query) {
+  if (!query) return true;
+  if (tab.kind === 'leaderboard') {
+    return `${asString(item.nickname)} ${asString(item.model)}`.toLowerCase().includes(query);
+  }
+  return [item.message, item.report, item.appVersion, item.deviceModel, item.androidVersion, item.locale, item.uid, item.app]
+    .some((v) => asString(v).toLowerCase().includes(query));
+}
+
+function emptyCard(emoji, title, desc) {
+  return h('div', { class: 'state-card glass' },
+    h('div', { class: 'state-emoji', text: emoji, 'aria-hidden': 'true' }),
+    h('h3', { class: 'state-title', text: title }),
+    desc ? h('p', { class: 'state-desc', text: desc }) : null
+  );
+}
+
+function statBox(label, value, accent, titleText) {
+  return h('div', { class: 'stat' + (accent ? ' stat-accent' : '') },
+    h('dt', { class: 'stat-k', text: label }),
+    h('dd', { class: 'stat-v', text: value, title: titleText || null })
+  );
+}
+
+function metaBox(label, value) {
+  return h('div', { class: 'meta-item' },
+    h('span', { class: 'meta-k', text: label }),
+    h('span', { class: 'meta-v', text: value })
+  );
+}
+
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+function leaderboardCard(tab, item, rank) {
+  const updated = toDate(item.updatedAt);
+  const tier = asString(item.tier).trim();
+  const uid = asString(item.uid) || '—';
+  const docId = asString(item.id);
+  const top = rank >= 1 && rank <= 3;
+  return h('article', { class: 'card glass rank-card', dataset: { id: docId } },
+    h('div', { class: `rank${top ? ` rank-top rank-${rank}` : ''}` },
+      h('span', { class: 'rank-num', text: String(rank) }),
+      top ? h('span', { class: 'rank-medal', text: MEDALS[rank - 1], 'aria-hidden': 'true' }) : null
+    ),
+    h('div', { class: 'card-body' },
+      h('div', { class: 'card-top' },
+        h('h3', { class: 'card-title', text: asString(item.nickname) || '(닉네임 없음)' }),
+        tier ? h('span', { class: 'chip', text: tier }) : null
+      ),
+      h('p', { class: 'card-sub', text: asString(item.model) || '기기 정보 없음' }),
+      h('dl', { class: 'stats' },
+        statBox('누적', fmtNum(item.totalFolds) + '회', true),
+        statBox('오늘', fmtNum(item.todayFolds) + '회'),
+        statBox('업데이트', fmtRel(updated), false, fmtAbs(updated))
+      ),
+      h('p', { class: 'doc-id', text: `uid ${uid}${docId && docId !== uid ? ` · 문서 ${docId}` : ''}` })
+    ),
+    h('div', { class: 'card-actions' },
+      h('button', {
+        class: 'btn danger-ghost', type: 'button', 'aria-label': `${asString(item.nickname) || '기록'} 삭제`,
+        on: { click: () => openDeleteConfirm(tab, item, rank) },
+      }, svgIcon(ICON.trash, { size: 16 }), h('span', { text: '삭제' }))
+    )
+  );
+}
+
+function buildTicketClipboard(tab, item) {
+  const created = toDate(item.createdAt);
+  const lines = [
+    `[${tab.label}] ${item.hasCrash === true ? '크래시 문의' : '문의'}`,
+    `문서 ID: ${asString(item.id) || '—'}`,
+    `시간: ${fmtAbs(created)}`,
+    `버전: ${asString(item.appVersion) || '—'}`,
+    `기기: ${asString(item.deviceModel) || '—'}`,
+    `OS: ${asString(item.androidVersion) || '—'}`,
+    `언어: ${asString(item.locale) || '—'}`,
+    `uid: ${asString(item.uid) || '—'}`,
+  ];
+  if (asString(item.app)) lines.push(`앱: ${asString(item.app)}`);
+  lines.push('', '--- 메시지 ---', asString(item.message) || '(메시지 없음)', '', '--- 진단 로그 ---', asString(item.report) || '(진단 로그 없음)');
+  return lines.join('\n');
+}
+
+function ticketCard(tab, item) {
+  const created = toDate(item.createdAt);
+  const hasCrash = item.hasCrash === true;
+  const reportText = asString(item.report);
+  const appTag = asString(item.app);
+  const docId = asString(item.id);
+  const uid = asString(item.uid) || '—';
+
+  const logLabel = h('span', { text: '진단 로그 보기' });
+  const logPre = h('pre', { class: 'log', hidden: true });
+  logPre.textContent = reportText || '첨부된 진단 로그가 없어요.';
+
+  const logBtn = h('button', {
+    class: 'btn subtle log-toggle', type: 'button', 'aria-expanded': 'false',
+    on: { click: () => {
+      const open = logPre.hidden;
+      logPre.hidden = !open;
+      logBtn.setAttribute('aria-expanded', String(open));
+      logBtn.classList.toggle('is-open', open);
+      logLabel.textContent = open ? '진단 로그 접기' : '진단 로그 보기';
+    } },
+  }, svgIcon(ICON.chevron, { size: 16 }), logLabel);
+
+  const copyBtn = h('button', {
+    class: 'btn subtle', type: 'button',
+    on: { click: async () => {
+      const ok = await copyText(buildTicketClipboard(tab, item));
+      toast(ok ? '문의 내용과 진단 로그를 복사했어요.' : '복사하지 못했어요. 진단 로그를 길게 눌러 직접 복사해 주세요.', ok ? 'info' : 'warn');
+    } },
+  }, svgIcon(ICON.copy, { size: 16 }), h('span', { text: '로그 복사' }));
+
+  const deleteBtn = h('button', {
+    class: 'btn danger-ghost', type: 'button',
+    on: { click: () => openDeleteConfirm(tab, item, 0) },
+  }, svgIcon(ICON.check, { size: 16 }), h('span', { text: '처리완료·삭제' }));
+
+  return h('article', { class: `card glass ticket-card${hasCrash ? ' is-crash' : ''}`, dataset: { id: docId } },
+    h('div', { class: 'card-body' },
+      h('div', { class: 'ticket-head' },
+        hasCrash
+          ? h('span', { class: 'badge crash', text: '🚨 크래시' })
+          : h('span', { class: 'badge', text: '💬 문의' }),
+        appTag ? h('span', { class: 'chip app-chip', text: appTag }) : null,
+        h('span', { class: 'ticket-time', text: fmtRel(created), title: fmtAbs(created) })
+      ),
+      h('p', { class: 'ticket-msg', text: asString(item.message) || '(메시지 없음)' }),
+      h('div', { class: 'meta-grid' },
+        metaBox('버전', asString(item.appVersion) || '—'),
+        metaBox('기기', asString(item.deviceModel) || '—'),
+        metaBox('OS', asString(item.androidVersion) || '—'),
+        metaBox('언어', asString(item.locale) || '—')
+      ),
+      logBtn,
+      logPre,
+      h('p', { class: 'doc-id', text: `uid ${uid}${docId ? ` · 문서 ${docId}` : ''} · ${fmtAbs(created)}` })
+    ),
+    h('div', { class: 'card-actions' }, copyBtn, deleteBtn)
+  );
+}
+
+function renderList(tabId) {
+  const tab = TAB_BY_ID[tabId];
+  if (!tab) return;
+  const panel = document.getElementById(`panel-${tabId}`);
+  if (!panel) return;
+  const listEl = panel.querySelector('[data-role="list"]');
+  const metaEl = panel.querySelector('[data-role="meta"]');
+  const refreshBtn = panel.querySelector('[data-action="refresh"]');
+  if (!listEl || !metaEl) return;
+
+  const loading = state.loading[tabId] === true;
+  const errText = state.error[tabId] || '';
+  const items = Array.isArray(state.data[tabId]) ? state.data[tabId] : [];
+  const queryText = (state.search[tabId] || '').trim().toLowerCase();
+  const crashOnly = tab.kind === 'tickets' && state.crashOnly[tabId] === true;
+
+  const entries = [];
+  items.forEach((item, idx) => {
+    if (crashOnly && item.hasCrash !== true) return;
+    if (queryText && !matchesQuery(tab, item, queryText)) return;
+    entries.push({ item, idx });
+  });
+
+  if (refreshBtn) {
+    refreshBtn.disabled = loading;
+    refreshBtn.classList.toggle('is-loading', loading);
+  }
+
+  let metaText = '';
+  if (loading) metaText = '불러오는 중…';
+  else if (errText) metaText = '불러오기 실패';
+  else {
+    metaText = (queryText || crashOnly) ? `전체 ${items.length}건 · 표시 ${entries.length}건` : `전체 ${items.length}건`;
+    if (items.length >= tab.limitCount) metaText += ` · 최대 ${tab.limitCount}건`;
+    if (state.loadedAt[tabId]) metaText += ` · ${fmtRel(new Date(state.loadedAt[tabId]))} 갱신`;
+  }
+  metaEl.textContent = metaText;
+
+  listEl.replaceChildren();
+
+  if (loading && items.length === 0) {
+    listEl.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    listEl.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    listEl.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    return;
+  }
+  if (errText) {
+    listEl.appendChild(h('div', { class: 'state-card glass' },
+      h('div', { class: 'state-emoji', text: '🛰️', 'aria-hidden': 'true' }),
+      h('h3', { class: 'state-title', text: '불러오지 못했어요' }),
+      h('p', { class: 'state-desc', text: errText }),
+      h('button', { class: 'btn primary', type: 'button', on: { click: () => { void loadTab(tabId); } } }, '다시 시도')
+    ));
+    return;
+  }
+  if (items.length === 0) {
+    listEl.appendChild(emptyCard('🫧', tab.empty, '새로고침 버튼을 눌러 다시 확인해 보세요.'));
+    return;
+  }
+  if (entries.length === 0) {
+    listEl.appendChild(emptyCard('🔍', '조건에 맞는 항목이 없어요', '검색어를 지우거나 "크래시만" 필터를 꺼 보세요.'));
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const entry of entries) {
+    frag.appendChild(tab.kind === 'leaderboard'
+      ? leaderboardCard(tab, entry.item, entry.idx + 1)
+      : ticketCard(tab, entry.item));
+  }
+  listEl.appendChild(frag);
+}
+
+/* ------------------------------ 2단계 삭제 확인 ------------------------------ */
+let pendingDelete = null; // { tab, item, rank }
+let confirmStep = 1;
+let confirmBusy = false;
+
+function confirmFinalLabel(tab) {
+  return tab.kind === 'leaderboard' ? '영구 삭제' : '처리완료·삭제';
+}
+
+function buildConfirmPreview(tab, item, rank) {
+  if (tab.kind === 'leaderboard') {
+    const updated = toDate(item.updatedAt);
+    return [
+      h('div', { class: 'pv-title', text: `${rank}위 · ${asString(item.nickname) || '(닉네임 없음)'}` }),
+      h('div', { class: 'pv-sub', text: `${asString(item.model) || '기기 정보 없음'} · 누적 ${fmtNum(item.totalFolds)}회 · 오늘 ${fmtNum(item.todayFolds)}회` }),
+      h('div', { class: 'pv-sub', text: `업데이트 ${fmtAbs(updated)} · uid ${asString(item.uid) || '—'}` }),
+    ];
+  }
+  const created = toDate(item.createdAt);
+  const msg = asString(item.message) || '(메시지 없음)';
+  const shortMsg = msg.length > 140 ? `${msg.slice(0, 140)}…` : msg;
+  return [
+    h('div', { class: 'pv-title', text: `${item.hasCrash === true ? '🚨 크래시 문의' : '💬 문의'} · ${tab.label}` }),
+    h('div', { class: 'pv-sub', text: shortMsg }),
+    h('div', { class: 'pv-sub', text: `${fmtAbs(created)} · v${asString(item.appVersion) || '—'} · ${asString(item.deviceModel) || '기기 정보 없음'}` }),
+  ];
+}
+
+function renderConfirmDialog() {
+  if (!pendingDelete) return;
+  const { tab, item, rank } = pendingDelete;
+  const step2 = confirmStep === 2;
+  $('#confirm-dot-2').classList.toggle('active', step2);
+
+  if (tab.kind === 'leaderboard') {
+    $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '순위표 기록을 삭제할까요? (1/2)';
+    $('#confirm-desc').textContent = step2
+      ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
+      : '이 사용자의 폴드 기록이 전체 순위표에서 사라져요.';
+  } else {
+    $('#confirm-title').textContent = step2 ? '정말 삭제할까요? (2/2)' : '이 문의를 처리완료로 삭제할까요? (1/2)';
+    $('#confirm-desc').textContent = step2
+      ? '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.'
+      : '확인을 마친 문의를 오류함에서 지워요. 삭제하면 다시 볼 수 없어요.';
+  }
+
+  const previewEl = $('#confirm-preview');
+  previewEl.replaceChildren(...buildConfirmPreview(tab, item, rank));
+
+  const nextBtn = $('#confirm-next');
+  const finalBtn = $('#confirm-final');
+  nextBtn.hidden = step2;
+  nextBtn.disabled = false;
+  finalBtn.hidden = !step2;
+  finalBtn.disabled = false;
+  finalBtn.textContent = confirmFinalLabel(tab);
+  $('#confirm-cancel').disabled = false;
+
+  const errEl = $('#confirm-error');
+  errEl.hidden = true;
+  errEl.textContent = '';
+}
+
+function openDeleteConfirm(tab, item, rank) {
+  pendingDelete = { tab, item, rank };
+  confirmStep = 1;
+  confirmBusy = false;
+  renderConfirmDialog();
+  const dlg = $('#dlg-confirm');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+
+async function runConfirmedDelete() {
+  if (confirmBusy || !pendingDelete) return;
+  const { tab, item } = pendingDelete;
+  const finalBtn = $('#confirm-final');
+  const errEl = $('#confirm-error');
+  confirmBusy = true;
+  errEl.hidden = true;
+  errEl.textContent = '';
+  finalBtn.disabled = true;
+  finalBtn.textContent = '삭제 중…';
+  $('#confirm-cancel').disabled = true;
+  try {
+    await deleteItem(tab, item);
+    pendingDelete = null;
+    const dlg = $('#dlg-confirm');
+    if (dlg && dlg.open) dlg.close();
+    toast(tab.kind === 'leaderboard' ? '순위표 기록을 삭제했어요.' : '문의를 처리완료로 삭제했어요.');
+  } catch (err) {
+    console.warn('[PulseAdmin] delete failed', err && err.code);
+    errEl.textContent = describeFirestoreError(err);
+    errEl.hidden = false;
+    finalBtn.disabled = false;
+    finalBtn.textContent = confirmFinalLabel(tab);
+    $('#confirm-cancel').disabled = false;
+  } finally {
+    confirmBusy = false;
+  }
+}
+
+/* ------------------------------ 설정 모달 ------------------------------ */
+function renderSettingsCurrent() {
+  const wrap = $('#settings-current');
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const cfg = state.config;
+  if (!cfg) {
+    wrap.appendChild(h('div', { class: 'conn-row' },
+      h('span', { class: 'k', text: '상태' }),
+      h('span', { class: 'v', text: '아직 연결 설정이 없어요.' })
+    ));
+    return;
+  }
+  const rows = [
+    ['projectId', cfg.projectId],
+    ['authDomain', cfg.authDomain],
+    ['appId', cfg.appId],
+    ['apiKey', maskValue(cfg.apiKey)],
+  ];
+  for (const [k, v] of rows) {
+    wrap.appendChild(h('div', { class: 'conn-row' },
+      h('span', { class: 'k', text: k }),
+      h('span', { class: 'v', text: v })
+    ));
+  }
+}
+
+function openSettings() {
+  const msg = $('#settings-msg');
+  if (msg) { msg.hidden = true; msg.textContent = ''; }
+  const input = $('#settings-input');
+  if (input) input.value = '';
+  renderSettingsCurrent();
+  const dlg = $('#dlg-settings');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+
+function saveSettingsFromInput() {
+  const input = $('#settings-input');
+  const msg = $('#settings-msg');
+  if (msg) { msg.hidden = true; msg.textContent = ''; }
+  try {
+    const { config, warning } = parseFirebaseConfig(input.value);
+    saveStoredConfig(config);
+    setFlash(warning ? `⚠️ ${warning}` : 'Firebase 설정을 저장했어요. 다시 연결할게요.');
+    location.reload();
+  } catch (err) {
+    if (msg) {
+      msg.textContent = err instanceof ConfigError ? err.message : '설정을 확인하지 못했어요. 다시 시도해 주세요.';
+      msg.hidden = false;
+    }
+  }
+}
+
+function clearSettings() {
+  const ok = window.confirm('저장된 Firebase 설정을 이 브라우저에서 지울까요?\n(언제든 다시 붙여넣을 수 있어요.)');
+  if (!ok) return;
+  clearStoredConfig();
+  location.reload();
+}
+
+function submitSetup() {
+  const input = $('#setup-input');
+  const errEl = $('#setup-error');
+  const warnEl = $('#setup-warn');
+  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; }
+  try {
+    const { config, warning } = parseFirebaseConfig(input.value);
+    saveStoredConfig(config);
+    setFlash(warning ? `⚠️ ${warning}` : 'Firebase 설정을 저장했어요.');
+    location.reload();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err instanceof ConfigError ? err.message : '설정을 확인하지 못했어요. 다시 시도해 주세요.';
+      errEl.hidden = false;
+    }
+  }
+}
+
+/* ------------------------------ 정적 UI 연결 ------------------------------ */
+function wireStaticUI() {
+  mountIcons();
+  buildConsole();
+
+  $('#setup-save').addEventListener('click', submitSetup);
+  $('#setup-input').addEventListener('keydown', (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); submitSetup(); }
+  });
+
+  $('#btn-google-signin').addEventListener('click', () => { void startSignIn(); });
+  $('#login-edit-config').addEventListener('click', () => { openSetupView(true); });
+  $('#btn-retry-login').addEventListener('click', () => {
+    deniedNotice = null;
+    clearLoginError();
+    showView('login');
+  });
+
+  $('#btn-settings-top').addEventListener('click', openSettings);
+  $('#btn-settings-side').addEventListener('click', openSettings);
+  $('#btn-signout-top').addEventListener('click', () => { void doSignOut(); });
+  $('#btn-signout-side').addEventListener('click', () => { void doSignOut(); });
+
+  $('#settings-save').addEventListener('click', saveSettingsFromInput);
+  $('#settings-clear').addEventListener('click', clearSettings);
+  $('#settings-cancel').addEventListener('click', () => $('#dlg-settings').close());
+  $('#settings-close-x').addEventListener('click', () => $('#dlg-settings').close());
+  $('#dlg-settings').addEventListener('click', (ev) => {
+    if (ev.target === $('#dlg-settings')) $('#dlg-settings').close();
+  });
+
+  const dlgConfirm = $('#dlg-confirm');
+  $('#confirm-cancel').addEventListener('click', () => { if (!confirmBusy) dlgConfirm.close(); });
+  $('#confirm-next').addEventListener('click', () => {
+    if (confirmBusy) return;
+    confirmStep = 2;
+    renderConfirmDialog();
+    $('#confirm-final').focus();
+  });
+  $('#confirm-final').addEventListener('click', () => { void runConfirmedDelete(); });
+  dlgConfirm.addEventListener('cancel', (ev) => { if (confirmBusy) ev.preventDefault(); });
+  dlgConfirm.addEventListener('click', (ev) => {
+    if (ev.target === dlgConfirm && !confirmBusy) dlgConfirm.close();
+  });
+}
+
+/* ------------------------------ PWA: 매니페스트·아이콘을 런타임 생성 ------------------------------ */
+function installManifest() {
+  try {
+    const makeIcon = (size) => {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const g = c.getContext('2d');
+      if (!g) return '';
+      const r = size * 0.22;
+      g.beginPath();
+      g.moveTo(r, 0);
+      g.arcTo(size, 0, size, size, r);
+      g.arcTo(size, size, 0, size, r);
+      g.arcTo(0, size, 0, 0, r);
+      g.arcTo(0, 0, size, 0, r);
+      g.closePath();
+      const grad = g.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#0c1a2c');
+      grad.addColorStop(1, '#14435c');
+      g.fillStyle = grad;
+      g.fill();
+      g.strokeStyle = '#7fe3ff';
+      g.lineWidth = Math.max(2, size * 0.07);
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(size * 0.16, size * 0.52);
+      g.lineTo(size * 0.30, size * 0.52);
+      g.lineTo(size * 0.39, size * 0.27);
+      g.lineTo(size * 0.53, size * 0.75);
+      g.lineTo(size * 0.61, size * 0.52);
+      g.lineTo(size * 0.84, size * 0.52);
+      g.stroke();
+      return c.toDataURL('image/png');
+    };
+    const icon192 = makeIcon(192);
+    const icon512 = makeIcon(512);
+    const manifest = {
+      name: 'Pulse Admin — 삼총사 통합 관리자',
+      short_name: 'Pulse Admin',
+      start_url: location.href.split('#')[0],
+      display: 'standalone',
+      background_color: '#04070d',
+      theme_color: '#060b13',
+      lang: 'ko',
+      icons: [
+        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (_) { /* PWA 매니페스트를 못 만들어도 콘솔은 정상 동작 */ }
+}
+
+/* ------------------------------ 부팅 ------------------------------ */
+function describeConnectError(err) {
+  const msg = err && typeof err.message === 'string' ? err.message : '';
+  if (/dynamically imported module|Importing a module script failed|NetworkError|Load failed|Failed to fetch/i.test(msg)) {
+    return 'Firebase SDK를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요. (Firebase 공식 CDN: gstatic.com)';
+  }
+  return '저장된 Firebase 설정으로 연결하지 못했어요. 아래 설정을 확인하고 다시 저장해 주세요.';
+}
+
+async function boot() {
+  wireStaticUI();
+  installManifest();
+
+  const flash = takeFlash();
+  if (flash) setTimeout(() => toast(flash, flash.startsWith('⚠️') ? 'warn' : 'info'), 450);
+
+  const config = loadStoredConfig();
+  if (!config) {
+    showView('setup');
+    return;
+  }
+  state.config = config;
+  const projectEl = $('#login-project');
+  if (projectEl) projectEl.textContent = config.projectId;
+
+  setBootText('Firebase 연결 중…');
+  showView('boot');
+  try {
+    await initFirebase(config);
+    bindAuth();
+  } catch (err) {
+    console.warn('[PulseAdmin] firebase init failed', err && err.message);
+    setSetupError(describeConnectError(err));
+    const input = $('#setup-input');
+    if (input) {
+      try { input.value = JSON.stringify(config, null, 2); } catch (_) { /* 무시 */ }
+    }
+    const subEl = $('#setup-title-sub');
+    if (subEl) subEl.textContent = '설정 확인';
+    showView('setup');
+  }
+}
+
+void boot();
+</script>
+</body>
+</html>
