@@ -104,6 +104,7 @@ button, input, textarea { font: inherit; }
   box-shadow: 0 10px 26px rgba(70, 200, 245, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .btn.subtle { background: rgba(127, 227, 255, 0.07); }
+.btn.redirect-alt { min-height: 36px; padding: 8px 12px; font-size: 12px; font-weight: 600; opacity: 0.9; }
 .btn.danger {
   border-color: rgba(255, 140, 155, 0.45);
   background: linear-gradient(160deg, #ff8798 0%, #f2566f 55%, #d83a55 100%);
@@ -503,6 +504,7 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
         <button id="btn-google-signin" class="btn google block" type="button">
           <span class="g-badge" aria-hidden="true">G</span><span id="btn-google-label">Google 계정으로 로그인</span>
         </button>
+        <button id="btn-redirect-signin" class="btn subtle block redirect-alt" type="button" hidden>리다이렉트로 로그인 시도 (인앱·특수 브라우저용)</button>
       </div>
       <p class="fineprint">로그인한 이메일이 관리자 계정이 아니면 즉시 자동 로그아웃돼요. 서버 보안 규칙(<code>firestore.rules</code>)도 관리자만 읽기·삭제를 허용해요.</p>
     </div>
@@ -908,6 +910,32 @@ const state = {
 let fb = null;        // { app, auth, db, authApi, fsApi }
 let deniedNotice = null; // { email, reason }
 
+/* ----- 리다이렉트 로그인 세션 감지 (Chrome 115+ storage partitioning 대응) ----- */
+const REDIRECT_PENDING_KEY = 'pulseAdmin.redirectPending.v1';
+const POPUP_FALLBACK_CODES = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-context-cancelled'];
+const REDIRECT_LOST_MESSAGE = '브라우저의 서드파티 쿠키/저장소 제한으로 리다이렉트 로그인이 유지되지 않았어요. 위 [Google 계정으로 로그인] 버튼(팝업 방식)을 눌러 주세요!';
+
+function setRedirectPending() {
+  try { sessionStorage.setItem(REDIRECT_PENDING_KEY, String(Date.now())); } catch (_) { /* 무시 */ }
+}
+function takeRedirectPending() {
+  try {
+    const v = sessionStorage.getItem(REDIRECT_PENDING_KEY);
+    if (v) sessionStorage.removeItem(REDIRECT_PENDING_KEY);
+    return !!v;
+  } catch (_) { return false; }
+}
+function clearRedirectPending() {
+  try { sessionStorage.removeItem(REDIRECT_PENDING_KEY); } catch (_) { /* 무시 */ }
+}
+function isInAppBrowser(ua) {
+  return /KAKAOTALK|NAVER\(in-app\)|Instagram|FBAN|FBAV|Line\/|MicroMessenger|DaumApps|; wv\)/i.test(ua || '');
+}
+function showRedirectButton(show) {
+  const el = $('#btn-redirect-signin');
+  if (el) el.hidden = !show;
+}
+
 /* ------------------------------ 뷰 전환 ------------------------------ */
 const VIEW_IDS = ['boot', 'setup', 'login', 'denied', 'main'];
 
@@ -933,12 +961,30 @@ function clearLoginError() {
   if (!el) return;
   el.textContent = '';
   el.hidden = true;
+  el.className = 'form-msg error';
 }
 function showLoginError(message) {
   const el = $('#login-error');
   if (!el) return;
+  el.className = 'form-msg error';
   el.textContent = message;
   el.hidden = false;
+}
+function showLoginNotice(message) {
+  const el = $('#login-error');
+  if (!el) return;
+  el.className = 'form-msg warn';
+  el.textContent = message;
+  el.hidden = false;
+}
+function showPopupBlockedNotice() {
+  const ua = typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '';
+  if (isInAppBrowser(ua)) {
+    showLoginNotice('이 인앱 브라우저에서는 로그인 팝업이 막혀요. Chrome 등 기본 브라우저에서 이 페이지를 열어 다시 시도해 주세요. 아래 [리다이렉트로 로그인 시도]는 Chrome 115+ 저장소 분리 정책 때문에 로그인이 유지되지 않을 수 있어요.');
+  } else {
+    showLoginNotice('브라우저가 로그인 팝업을 막았어요. 팝업을 허용하고 위 [Google 계정으로 로그인] 버튼을 다시 눌러 주세요. 계속 막히면 아래 [리다이렉트로 로그인 시도]를 눌러 보세요. (Chrome 115+ 저장소 분리 정책으로 리다이렉트 로그인이 유지되지 않을 수 있어요.)');
+  }
+  showRedirectButton(true);
 }
 
 function openSetupView(prefill) {
@@ -1020,10 +1066,23 @@ async function initFirebase(config) {
 
 function bindAuth() {
   const { auth, authApi } = fb;
+  const redirectPending = takeRedirectPending();
   authApi.onAuthStateChanged(auth, (user) => { void handleAuthUser(user); });
-  authApi.getRedirectResult(auth).catch((err) => {
+  authApi.getRedirectResult(auth).then((result) => {
+    if (result && result.user) return;
+    if (redirectPending) {
+      // 리다이렉트로 돌아왔는데 세션이 유지되지 않음(서드파티 저장소 분리 등) → 조용히 튕기지 말고 안내
+      showView('login');
+      showLoginNotice(REDIRECT_LOST_MESSAGE);
+    }
+  }).catch((err) => {
     console.warn('[PulseAdmin] redirect result error', err && err.code);
-    showLoginError(describeAuthError(err));
+    if (redirectPending) {
+      showView('login');
+      showLoginNotice(REDIRECT_LOST_MESSAGE);
+    } else {
+      showLoginError(describeAuthError(err));
+    }
   });
 }
 
@@ -1058,6 +1117,7 @@ async function handleAuthUser(user) {
     return;
   }
   deniedNotice = null;
+  clearRedirectPending();
   state.user = { uid: user.uid, email };
   showMain();
 }
@@ -1068,44 +1128,57 @@ async function startSignIn() {
   const label = $('#btn-google-label');
   if (!btn || !label || btn.disabled) return;
   clearLoginError();
+  showRedirectButton(false);
   btn.disabled = true;
   label.textContent = '로그인 창 여는 중…';
 
   const { auth, authApi } = fb;
   const provider = new authApi.GoogleAuthProvider();
   try { provider.setCustomParameters({ prompt: 'select_account' }); } catch (_) { /* 무시 */ }
-
-  const ua = typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '';
-  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
-    || (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
-  const redirectFallbackCodes = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-context-cancelled'];
+  try { await authApi.setPersistence(auth, authApi.browserLocalPersistence); } catch (_) { /* 무시 */ }
 
   try {
-    if (isMobile) {
-      // 모바일: 팝업 대신 리다이렉트로 바로 로그인
-      await authApi.signInWithRedirect(auth, provider);
-      return;
-    }
+    // 모바일·데스크톱 모두 팝업 1순위 — 리다이렉트는 Chrome 115+ storage partitioning에서 세션이 유지되지 않음
     await authApi.signInWithPopup(auth, provider);
     // 성공하면 onAuthStateChanged가 이어서 화면을 전환한다.
   } catch (err) {
     const code = err && typeof err.code === 'string' ? err.code : '';
-    if (!isMobile && redirectFallbackCodes.includes(code)) {
-      // 팝업이 막힌 데스크톱 브라우저: 리다이렉트 폴백
-      try {
-        await authApi.signInWithRedirect(auth, provider);
-        return;
-      } catch (err2) {
-        console.warn('[PulseAdmin] redirect sign-in failed', err2 && err2.code);
-        showLoginError(describeAuthError(err2));
-      }
+    console.warn('[PulseAdmin] sign-in failed', code);
+    if (POPUP_FALLBACK_CODES.includes(code)) {
+      // 팝업이 막힌 브라우저: 안내 + 보조 리다이렉트 버튼 표시
+      showPopupBlockedNotice();
     } else {
-      console.warn('[PulseAdmin] sign-in failed', code);
       showLoginError(describeAuthError(err));
     }
   } finally {
     btn.disabled = false;
     label.textContent = 'Google 계정으로 로그인';
+  }
+}
+
+async function startRedirectSignIn() {
+  if (!fb) return;
+  const btn = $('#btn-redirect-signin');
+  if (!btn || btn.disabled) return;
+  clearLoginError();
+  btn.disabled = true;
+  const prevLabel = btn.textContent;
+  btn.textContent = '리다이렉트 준비 중…';
+
+  const { auth, authApi } = fb;
+  const provider = new authApi.GoogleAuthProvider();
+  try { provider.setCustomParameters({ prompt: 'select_account' }); } catch (_) { /* 무시 */ }
+  try { await authApi.setPersistence(auth, authApi.browserLocalPersistence); } catch (_) { /* 무시 */ }
+
+  try {
+    setRedirectPending();
+    await authApi.signInWithRedirect(auth, provider);
+  } catch (err) {
+    clearRedirectPending();
+    console.warn('[PulseAdmin] redirect sign-in failed', err && err.code);
+    showLoginError(describeAuthError(err));
+    btn.disabled = false;
+    btn.textContent = prevLabel;
   }
 }
 
@@ -1130,6 +1203,10 @@ function describeAuthError(err) {
       return 'Google 로그인이 꺼져 있어요. Firebase 콘솔 → Authentication → Sign-in method → Google → 사용 설정을 켜 주세요.';
     case 'auth/popup-blocked':
       return '브라우저가 로그인 팝업을 막았어요. 팝업을 허용하거나 다시 시도해 주세요.';
+    case 'auth/operation-not-supported-in-this-environment':
+      return '이 브라우저 환경에서는 팝업 로그인이 지원되지 않아요. Chrome 등 기본 브라우저에서 열어 주세요.';
+    case 'auth/web-context-cancelled':
+      return '브라우저가 로그인 창을 취소했어요. 다시 시도해 주세요.';
     case 'auth/popup-closed-by-user':
     case 'auth/cancelled-popup-request':
       return '로그인 창이 닫혔어요. 다시 시도해 주세요.';
@@ -1742,6 +1819,7 @@ function wireStaticUI() {
   });
 
   $('#btn-google-signin').addEventListener('click', () => { void startSignIn(); });
+  $('#btn-redirect-signin').addEventListener('click', () => { void startRedirectSignIn(); });
   $('#login-edit-config').addEventListener('click', () => { openSetupView(true); });
   $('#btn-retry-login').addEventListener('click', () => {
     deniedNotice = null;
