@@ -41,6 +41,7 @@
   - 조회(`get`)는 **누구나** 가능 — QR 검증 페이지(`?cert={certId}`)가 로그인·API 키 없이 Firestore REST로 1건만 읽어요
   - 목록(`list`)·삭제(`delete`)는 관리자만 / **수정(`update`)은 아무도 불가** (위조 수정 100% 차단)
   - 만들기(`create`)는 로그인한(익명 포함) 사용자만 — 필수 3키 `model` · `healthPct` · `trustGrade` + 측정 시각(`measuredAt` 숫자 ms 또는 `createdAt == request.time`). 선택 필드 `cycleCount` · `cycles` · `appVersion` · `basis` · `designMah` · `estMah` · `hash` · `uid` 허용(있을 때만 타입·범위 검증)
+  - **AI 종합 진단 소견(선택, PulseCare v1.6.2+)** — `aiSummary`(문자열 1~280자) · `aiCheckedAt`(정수 epoch ms 1~4102444800000) · `aiModel`(문자열 1~64자). 셋 다 선택이라 기존 6키 인증서와 100% 호환. 허용 키는 `hasOnly` 화이트리스트로 제한하며, 무결성 `hash`는 기존 6개 측정 키(`certId|model|healthPct|cycleCount|trustGrade|measuredAt`)만 서명해 AI 필드는 해시 대상에 넣지 않음
 - 그 밖의 모든 경로는 기본 거부(`allow read, write: if false`)
 
 ---
@@ -130,7 +131,7 @@
   - 삭제하면 Firebase 서버에서 바로 지워지고 목록에서 사라져요. (되돌릴 수 없음)
 - **진단 로그**: `진단 로그 보기`로 펼치기/접기, `로그 복사`로 문의 내용 + 진단 로그 전체를 클립보드에 복사
 - **⚙ 설정**: 연결된 `projectId` / `authDomain` / `appId` / 마스킹된 `apiKey` 확인, 새 설정 붙여넣기, **설정 초기화**
-- **🔋 배터리 인증서 공개 검증 (`?cert={certId}`)**: PulseCare가 인증카드 QR에 넣는 주소 `https://jbag02575-ai.github.io/pulse-admin/?cert={certId}`로 열면 **Google 로그인 없이** 다크 리퀴드 글래스 「PulseCare 배터리 인증서」 카드가 바로 떠요. 기종 · 배터리 건강도(원형 게이지) · 충전 사이클 · 측정 신뢰 등급(`A`/`B`/`C` 배지 + 1줄 근거) · 측정 시각 · 앱 버전(있으면) · 설계/추정 용량(있으면) · 무결성 안내("서버 저장 원본 — 포토샵 위조 방지 · Android 기기 제공치 기준")를 보여 주고, 하단에 `관리자 홈으로 돌아가기` 링크가 있어요. (규칙에 `battery_certs` `allow get: if true` 게시 후 동작)
+- **🔋 배터리 인증서 공개 검증 (`?cert={certId}`)**: PulseCare가 인증카드 QR에 넣는 주소 `https://jbag02575-ai.github.io/pulse-admin/?cert={certId}`로 열면 **Google 로그인 없이** 다크 리퀴드 글래스 「PulseCare 배터리 인증서」 카드가 바로 떠요. 기종 · 배터리 건강도(원형 게이지) · 충전 사이클 · 측정 신뢰 등급(`A`/`B`/`C` 배지 + 1줄 근거) · 측정 시각 · 앱 버전(있으면) · 설계/추정 용량(있으면) · 무결성 안내("서버 저장 원본 — 포토샵 위조 방지 · Android 기기 제공치 기준")를 보여 주고, 하단에 `관리자 홈으로 돌아가기` 링크가 있어요. (규칙에 `battery_certs` `allow get: if true` 게시 후 동작) 인증서에 `aiSummary`가 있으면 보라색 리퀴드 글래스 **`✨ AI 종합 진단 소견`** 카드(`aiSummary` · AI 검토 시각 `aiCheckedAt` · 모델 배지 `aiModel` · `AI 참고 의견 · 정식 서비스 점검 아님`)가 추가로 보이고, 없는 기존 인증서에서는 그 카드가 통째로 숨겨져요.
 
 ---
 

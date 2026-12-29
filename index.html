@@ -503,6 +503,38 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
 .cert-stat { min-width: 0; padding: 10px 12px; border-radius: 14px; background: rgba(4, 11, 19, 0.42); border: 1px solid rgba(170, 225, 255, 0.09); }
 .cert-stat-k { display: block; margin-bottom: 3px; font-size: 10.5px; font-weight: 600; color: var(--ink-faint); }
 .cert-stat-v { display: block; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* ✨ AI 종합 진단 소견 (선택 필드 aiSummary — 있으면 표시, 없으면 카드 통째로 숨김) */
+.cert-ai {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 9px; padding: 14px 14px 12px; border-radius: 20px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(157, 140, 255, 0.26), transparent 58%),
+    linear-gradient(160deg, rgba(157, 140, 255, 0.16), rgba(9, 16, 30, 0.64) 52%, rgba(5, 11, 20, 0.74));
+  border: 1px solid rgba(157, 140, 255, 0.34);
+  box-shadow: 0 12px 30px rgba(20, 12, 60, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+}
+.cert-ai::before {
+  content: ""; position: absolute; z-index: -1; top: -64px; right: -46px; width: 168px; height: 168px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(157, 140, 255, 0.34), transparent 68%); pointer-events: none;
+}
+.cert-ai-head { display: flex; align-items: center; gap: 8px; }
+.cert-ai-head-text { min-width: 0; }
+.cert-ai-eyebrow { margin: 0; font-size: 9.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #c9c0ff; }
+.cert-ai-title { margin: 1px 0 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; color: #f3efff; }
+.cert-ai-model {
+  margin-left: auto; flex: 0 1 auto; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 3px 8px; border-radius: 999px; font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+  color: #d9d2ff; background: rgba(157, 140, 255, 0.14); border: 1px solid rgba(157, 140, 255, 0.3);
+}
+.cert-ai-summary { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.62; color: #eff2ff; overflow-wrap: anywhere; }
+.cert-ai-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 9px; border-top: 1px solid rgba(157, 140, 255, 0.16); }
+.cert-ai-checked { font-size: 10.5px; font-weight: 700; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.cert-ai-disclaimer {
+  margin-left: auto; display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 700; white-space: nowrap; color: #cfc6ff;
+  background: rgba(157, 140, 255, 0.1); border: 1px solid rgba(157, 140, 255, 0.22);
+}
 .cert-integrity {
   margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.55; color: #c9f2ff;
   background: rgba(127, 227, 255, 0.07); border: 1px solid rgba(127, 227, 255, 0.16); overflow-wrap: anywhere;
@@ -788,6 +820,22 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
             <span id="cert-est" class="cert-stat-v">—</span>
           </div>
         </div>
+
+        <!-- ✨ AI 종합 진단 소견 — 선택 필드(aiSummary)가 있을 때만 표시. 기존 6키 인증서는 hidden -->
+        <section id="cert-ai-card" class="cert-ai" hidden aria-labelledby="cert-ai-title">
+          <div class="cert-ai-head">
+            <div class="cert-ai-head-text">
+              <p class="cert-ai-eyebrow">PulseCare AI</p>
+              <h2 id="cert-ai-title" class="cert-ai-title">✨ AI 종합 진단 소견</h2>
+            </div>
+            <span id="cert-ai-model" class="cert-ai-model" hidden>—</span>
+          </div>
+          <p id="cert-ai-summary" class="cert-ai-summary">—</p>
+          <div class="cert-ai-foot">
+            <span id="cert-ai-checked" class="cert-ai-checked" hidden></span>
+            <span id="cert-ai-disclaimer" class="cert-ai-disclaimer">AI 참고 의견 · 정식 서비스 점검 아님</span>
+          </div>
+        </section>
 
         <p id="cert-integrity" class="cert-integrity">🔒 서버 저장 원본 — 포토샵 위조 방지 · Android 기기 제공치 기준</p>
         <p id="cert-id" class="cert-meta-line">—</p>
@@ -3224,6 +3272,30 @@ function renderCertificate(certId, data) {
   const estCell = $('#cert-cell-est');
   if (estCell) estCell.hidden = !estOk;
   if (estOk) setCertText('#cert-est', `${Math.round(estMah).toLocaleString('ko-KR')} mAh`);
+
+  // ✨ AI 종합 진단 소견 (선택 필드 aiSummary · 없으면 카드 통째로 숨김 — 기존 6키 인증서 100% 호환)
+  // · AI 소견은 참고 의견이며 해시로 서명되는 6개 측정 키(model·healthPct·cycleCount·trustGrade·measuredAt·hash)에는 포함되지 않음
+  // · 값은 전부 textContent 로만 렌더 (HTML 해석 0건) + 제어문자 제거·공백 정리·280자 상한
+  const aiSummaryRaw = typeof data.aiSummary === 'string' ? data.aiSummary : '';
+  const aiSummary = aiSummaryRaw.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 280);
+  const aiCard = $('#cert-ai-card');
+  if (aiCard) aiCard.hidden = !aiSummary;
+  if (aiSummary) {
+    setCertText('#cert-ai-summary', aiSummary);
+    const aiModelRaw = typeof data.aiModel === 'string' ? data.aiModel : '';
+    const aiModel = aiModelRaw.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 64);
+    const aiModelEl = $('#cert-ai-model');
+    if (aiModelEl) {
+      aiModelEl.hidden = !aiModel;
+      if (aiModel) aiModelEl.textContent = aiModel;
+    }
+    const aiChecked = toDate(data.aiCheckedAt);
+    const aiCheckedEl = $('#cert-ai-checked');
+    if (aiCheckedEl) {
+      aiCheckedEl.hidden = !aiChecked;
+      if (aiChecked) aiCheckedEl.textContent = `AI 검토 ${fmtAbs(aiChecked)}`;
+    }
+  }
 
   // 인증서 ID · 무결성 해시 지문 (있을 때만)
   setCertText('#cert-id', `인증서 ID ${certId}`);
