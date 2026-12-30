@@ -8,10 +8,13 @@ rules_version = '2';
 //       - 로그인한(익명 포함) 사용자 읽기 / 본인 문서만 생성·수정 / 관리자만 삭제
 //   · support_tickets/{ticketId}  PulseCare 오류·문의함 (write-only)
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
+//       - 선택 스크린샷 첨부(v6+): screenshotBase64(450,000자 이하) · screenshotMime(image/jpeg|image/webp|image/png)
 //   · lingo_tickets/{ticketId}    PulseLingo 오류·문의함 (support_tickets 와 동일 스키마 + 선택 필드 app)
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
+//       - 선택 스크린샷 첨부(v6+): screenshotBase64 · screenshotMime (support_tickets 와 동일)
 //   · miles_tickets/{ticketId}    PulseMiles 오류·문의함 (lingo_tickets 와 동일)
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
+//       - 선택 스크린샷 첨부(v6+): screenshotBase64 · screenshotMime (support_tickets 와 동일)
 //   · redeem_codes/{codeHash}     1회용 리딤코드 · 선물 쿠폰 (문서 ID = 평문 코드의 SHA-256 hex)
 //       - 평문 코드는 저장하지 않음 / list: 관리자만 / get: 로그인 사용자(정확한 해시 1건)
 //       - create, delete: 관리자만 / update: 관리자 또는 미사용·미만료 코드를 본인 uid로 1회 사용 처리
@@ -20,6 +23,11 @@ rules_version = '2';
 //       - get: 관리자 또는 본인 / list, delete: 관리자만
 //       - create, update: 관리자 또는 유효한 리딤코드를 사용(used=true, usedBy=본인)한 본인만
 //       - grantDays + vipExpiresAt(Timestamp|null): 0이면 null, >0이면 now + (grantDays+1)일 이하
+//   · app_notices/{noticeId}      공지사항 · 업데이트 릴리즈 노트 (통합 · 공개 읽기 · 관리자 쓰기)
+//       - read: 관리자 또는 published == true (공개 공지·업데이트는 로그인 없이 읽기)
+//       - 앱 쿼리는 where('published','==',true) 단일 필드만 사용 → 복합 인덱스 불필요
+//       - create, update: 관리자만 + isValidNotice 검증 / delete: 관리자만
+//       - 허용 키: app · kind · versionName · title · body + 선택(titleEn · bodyEn · storeUrl) · pinned · published · createdAt · updatedAt
 //   · battery_certs/{certId}      PulseCare 중고거래 QR 배터리 인증서 (개인정보 0건 · write-once)
 //       - get: 누구나(공개 검증 페이지 ?cert= 가 API 키 없이 1건만 읽음) / list: 관리자만
 //       - create: 로그인한(익명 포함) 사용자 — model·healthPct·trustGrade + 측정 시각(measuredAt|createdAt)
@@ -101,7 +109,8 @@ service cloud.firestore {
     match /support_tickets/{ticketId} {
       allow create: if request.auth != null
         && hasOnlyCareTicketKeys(request.resource.data)
-        && isValidTicketCore(request.resource.data);
+        && isValidTicketCore(request.resource.data)
+        && isValidOptionalScreenshot(request.resource.data);
 
       allow read, delete: if isAdmin();
       allow update: if false;
@@ -115,7 +124,8 @@ service cloud.firestore {
       allow create: if request.auth != null
         && hasOnlyPulseTicketKeys(request.resource.data)
         && isValidTicketCore(request.resource.data)
-        && isValidOptionalApp(request.resource.data);
+        && isValidOptionalApp(request.resource.data)
+        && isValidOptionalScreenshot(request.resource.data);
 
       allow read, delete: if isAdmin();
       allow update: if false;
@@ -128,7 +138,8 @@ service cloud.firestore {
       allow create: if request.auth != null
         && hasOnlyPulseTicketKeys(request.resource.data)
         && isValidTicketCore(request.resource.data)
-        && isValidOptionalApp(request.resource.data);
+        && isValidOptionalApp(request.resource.data)
+        && isValidOptionalScreenshot(request.resource.data);
 
       allow read, delete: if isAdmin();
       allow update: if false;
@@ -136,20 +147,22 @@ service cloud.firestore {
 
     // ---- 오류·문의함 공통 검증 함수 ------------------------------------------
 
-    // support_tickets 기존 허용 키 9개 (추가 필드 불가)
+    // support_tickets 필수 키 9개 유지 + 선택 스크린샷 2키(screenshotBase64 · screenshotMime)만 추가 허용
     function hasOnlyCareTicketKeys(d) {
       return d.keys().hasAll(['uid', 'message', 'report', 'appVersion', 'deviceModel',
                                'androidVersion', 'locale', 'hasCrash', 'createdAt'])
         && d.keys().hasOnly(['uid', 'message', 'report', 'appVersion', 'deviceModel',
-                              'androidVersion', 'locale', 'hasCrash', 'createdAt']);
+                              'androidVersion', 'locale', 'hasCrash', 'createdAt',
+                              'screenshotBase64', 'screenshotMime']);
     }
 
-    // lingo_tickets / miles_tickets — 기존 9개 + 선택 필드 'app' 만 허용
+    // lingo_tickets / miles_tickets — 필수 9개 + 선택 필드 'app' + 선택 스크린샷 2키만 허용
     function hasOnlyPulseTicketKeys(d) {
       return d.keys().hasAll(['uid', 'message', 'report', 'appVersion', 'deviceModel',
                                'androidVersion', 'locale', 'hasCrash', 'createdAt'])
         && d.keys().hasOnly(['uid', 'message', 'report', 'appVersion', 'deviceModel',
-                              'androidVersion', 'locale', 'hasCrash', 'createdAt', 'app']);
+                              'androidVersion', 'locale', 'hasCrash', 'createdAt', 'app',
+                              'screenshotBase64', 'screenshotMime']);
     }
 
     // 기존 support_tickets 생성 검증과 동일한 핵심 조건 (9개 필드의 값 검증)
@@ -168,6 +181,16 @@ service cloud.firestore {
     // 선택 필드 app: 없으면 통과, 있으면 문자열 32자 이하만 허용
     function isValidOptionalApp(d) {
       return d.get('app', '') is string && d.get('app', '').size() <= 32;
+    }
+
+    // 선택 스크린샷 첨부(v6+) — 없으면 기본값으로 통과, 있으면 base64 450,000자 이하 + MIME 화이트리스트
+    // · base64 가 비어 있지 않으면 screenshotMime 이 반드시 허용 목록 중 하나여야 한다
+    function isValidOptionalScreenshot(d) {
+      return d.get('screenshotBase64', '') is string
+        && d.get('screenshotBase64', '').size() <= 450000
+        && d.get('screenshotMime', 'image/jpeg') is string
+        && d.get('screenshotMime', 'image/jpeg') in ['image/jpeg', 'image/webp', 'image/png']
+        && (d.get('screenshotBase64', '') == '' || d.get('screenshotMime', '') in ['image/jpeg', 'image/webp', 'image/png']);
     }
 
     // ------------------------------------------------------------------------
@@ -278,6 +301,39 @@ service cloud.firestore {
         && d.get('aiSummary', 'a') is string && d.get('aiSummary', 'a').size() >= 1 && d.get('aiSummary', 'a').size() <= 280
         && d.get('aiCheckedAt', 1) is int && d.get('aiCheckedAt', 1) >= 1 && d.get('aiCheckedAt', 1) <= 4102444800000
         && d.get('aiModel', 'a') is string && d.get('aiModel', 'a').size() >= 1 && d.get('aiModel', 'a').size() <= 64;
+    }
+
+    // ------------------------------------------------------------------------
+    // 8) 공지사항 · 업데이트 릴리즈 노트 app_notices/{noticeId} (통합 · 공개 읽기)
+    //    · read: 관리자 또는 published == true — 공개된 공지는 로그인 없이 누구나 읽기
+    //      (앱은 where('published','==',true) 단일 필드 쿼리만 사용 → 복합 인덱스 불필요)
+    //    · create, update: 관리자만 + isValidNotice 검증 / delete: 관리자만
+    //    · 허용 키: 필수 9키 + 선택 3키(titleEn · bodyEn · storeUrl) — 그 외 키는 hasOnly 로 거부
+    //    · storeUrl 은 빈 문자열이거나 https:// 로 시작해야 함
+    // ------------------------------------------------------------------------
+    match /app_notices/{noticeId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidNotice(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 공지·업데이트 문서 검증
+    function isValidNotice(d) {
+      return d.keys().hasAll(['app', 'kind', 'versionName', 'title', 'body', 'pinned', 'published', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['app', 'kind', 'versionName', 'title', 'body', 'titleEn', 'bodyEn', 'storeUrl', 'pinned', 'published', 'createdAt', 'updatedAt'])
+        && d.app in ['ALL', 'PulseCare', 'PulseLingo', 'PulseMiles']
+        && d.kind in ['notice', 'release', 'maintenance']
+        && d.versionName is string && d.versionName.size() <= 32
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
+        && d.body is string && d.body.size() >= 1 && d.body.size() <= 3000
+        && d.get('titleEn', '') is string && d.get('titleEn', '').size() <= 120
+        && d.get('bodyEn', '') is string && d.get('bodyEn', '').size() <= 3000
+        && d.get('storeUrl', '') is string && d.get('storeUrl', '').size() <= 500
+        && (d.get('storeUrl', '') == '' || d.get('storeUrl', '').matches('^https://.*'))
+        && d.pinned is bool
+        && d.published is bool
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
     }
 
     // 그 밖의 경로는 기본 거부

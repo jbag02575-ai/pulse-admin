@@ -225,9 +225,9 @@ code {
 .panel-title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
 .panel-emoji { font-size: 19px; }
 .panel-sub { margin: 4px 0 0; font-size: 12px; color: var(--ink-dim); }
-.panel-tools { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.panel-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .search {
-  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 46px;
+  flex: 1 1 150px; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 46px;
   border-radius: 16px; background: rgba(4, 10, 18, 0.55); border: 1px solid rgba(170, 225, 255, 0.16);
   color: var(--ink-dim); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
@@ -317,16 +317,16 @@ code {
 }
 @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 
-/* ---------- 모바일 하단 5탭 ---------- */
+/* ---------- 모바일 하단 6탭 ---------- */
 .tabbar {
   position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--safe-b)); z-index: 40;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 6px; border-radius: 26px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 26px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glass-hi);
 }
 .tab {
   -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ink-dim);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 8px 1px 7px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  padding: 8px 0 7px; border-radius: 20px; font-size: 9.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
   cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent;
   transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -546,6 +546,66 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
 @media (min-width: 520px) {
   .cert-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- 문의 스크린샷 첨부 · 전체화면 라이트박스 ---------- */
+.badge.shot { border-color: rgba(127, 227, 255, 0.42); background: rgba(127, 227, 255, 0.13); color: #d6f5ff; }
+.shot-thumb {
+  -webkit-appearance: none; appearance: none; display: block; width: min(100%, 240px); margin: 10px 0 0; padding: 0;
+  border: 1px solid rgba(170, 225, 255, 0.16); border-radius: 14px; overflow: hidden; cursor: zoom-in;
+  background: rgba(2, 6, 11, 0.72); text-align: left; -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.shot-thumb:hover { border-color: rgba(127, 227, 255, 0.5); }
+.shot-thumb:active { transform: scale(0.98); }
+.shot-thumb img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+.shot-thumb:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.chip-toggle.shot-toggle[aria-pressed="true"] {
+  color: #04202a; background: linear-gradient(160deg, #b7f1ff, #6fd4f8); border-color: rgba(190, 240, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(70, 200, 245, 0.25);
+}
+dialog.lightbox {
+  -webkit-appearance: none; appearance: none; border: 0; border-radius: 0; padding: 0; margin: 0;
+  width: 100vw; max-width: none; height: 100dvh; max-height: none; overflow: hidden; color: var(--ink);
+  background: rgba(2, 5, 10, 0.95);
+}
+dialog.lightbox::backdrop { background: rgba(2, 5, 10, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lightbox-card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: calc(12px + var(--safe-t)) 12px calc(12px + var(--safe-b)); }
+.lightbox-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 18px; background: rgba(11, 20, 33, 0.72); border: 1px solid var(--glass-brd); }
+.lightbox-title-wrap { min-width: 0; flex: 1 1 auto; }
+.lightbox-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.lightbox-meta { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lightbox-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px; overflow: auto; }
+.lightbox-stage img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; border: 1px solid rgba(170, 225, 255, 0.14); background: #02060b; }
+.lightbox-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* ---------- 📢 공지·업데이트 탭 (app_notices) ---------- */
+.notice-filters { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
+@media (min-width: 640px) { .notice-filters { flex-direction: row; gap: 14px; } .notice-filters .field { flex: 1 1 0; } }
+.field-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px 2px; }
+.field-head .field-name { margin: 0; }
+.char-count { margin-left: auto; font-size: 10.5px; font-weight: 600; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.notice-version-field.is-featured .text-input { border-color: rgba(127, 227, 255, 0.65); box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.14); }
+.notice-version-field.is-featured .field-name { color: var(--ice); }
+.notice-text { min-height: 128px; font-family: var(--font); font-size: 13.5px; line-height: 1.6; }
+.notice-text.is-sm { min-height: 104px; }
+.opt-more { border: 1px solid rgba(170, 225, 255, 0.14); border-radius: 14px; background: rgba(4, 10, 18, 0.42); padding: 0 12px; }
+.opt-more > summary { cursor: pointer; padding: 11px 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-dim); list-style: none; display: flex; align-items: center; gap: 6px; }
+.opt-more > summary::-webkit-details-marker { display: none; }
+.opt-more > summary::after { content: "▾"; margin-left: auto; font-size: 12px; transition: transform 0.15s; }
+.opt-more[open] > summary::after { transform: rotate(180deg); }
+.opt-more-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 12px; }
+.opt-more-body .field-name { margin-left: 2px; }
+.notice-card .card-title { font-size: 16.5px; }
+.notice-body { margin: 0; font-size: 13.5px; line-height: 1.62; color: #d7e8f5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.notice-body.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notice-en-preview { margin-top: 4px; }
+.notice-en-preview .notice-body { padding-bottom: 10px; }
+.badge.pinned { border-color: rgba(255, 198, 107, 0.45); background: rgba(255, 198, 107, 0.13); color: #ffe7bd; }
+.badge.draft { border-color: rgba(255, 198, 107, 0.4); background: rgba(255, 198, 107, 0.08); color: #ffd9a1; border-style: dashed; }
+.badge.kind-release { border-color: rgba(91, 230, 166, 0.45); background: rgba(91, 230, 166, 0.13); color: #c8ffe6; }
+.badge.kind-maint { border-color: rgba(255, 198, 107, 0.45); background: rgba(255, 198, 107, 0.12); color: #ffe7bd; }
+.badge.en { border-color: rgba(157, 140, 255, 0.4); background: rgba(157, 140, 255, 0.13); color: #d9d2ff; }
+.link-btn { text-decoration: none; }
 
 /* ---------- 토스트 ---------- */
 .toast {
@@ -927,6 +987,26 @@ dialog.modal::backdrop { background: rgba(2, 5, 10, 0.68); -webkit-backdrop-filt
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- 📎 문의 스크린샷 전체화면 라이트박스 -->
+<dialog id="dlg-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <div class="lightbox-title-wrap">
+        <h2 id="lightbox-title" class="lightbox-title">📎 문의 스크린샷</h2>
+        <p id="lightbox-meta" class="lightbox-meta">—</p>
+      </div>
+      <button id="lightbox-close" class="icon-btn" type="button" aria-label="닫기" title="닫기"></button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" alt="문의 첨부 스크린샷" decoding="async">
+    </div>
+    <div class="lightbox-actions">
+      <button id="lightbox-save" class="btn primary" type="button">⬇️ 이미지 저장</button>
+      <button id="lightbox-close-btn" class="btn subtle" type="button">닫기</button>
+    </div>
+  </div>
+</dialog>
+
 <script type="module">
 /* ============================================================================
  * Pulse Admin — PulseCare · PulseLingo · PulseMiles 통합 관리자 콘솔
@@ -954,21 +1034,21 @@ const TABS = [
     empty: '아직 폴드 순위표 기록이 없어요.',
   },
   {
-    id: 'care', emoji: '🩺', label: 'PulseCare', short: 'PulseCare',
+    id: 'care', emoji: '🩺', label: 'PulseCare', short: 'Care',
     collection: 'support_tickets', kind: 'tickets',
     orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
     searchHint: '메시지 · 기기 · 버전 검색',
     empty: 'PulseCare 문의함이 비어 있어요.',
   },
   {
-    id: 'lingo', emoji: '🎙️', label: 'PulseLingo', short: 'PulseLingo',
+    id: 'lingo', emoji: '🎙️', label: 'PulseLingo', short: 'Lingo',
     collection: 'lingo_tickets', kind: 'tickets',
     orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
     searchHint: '메시지 · 기기 · 버전 검색',
     empty: 'PulseLingo 문의함이 비어 있어요.',
   },
   {
-    id: 'miles', emoji: '🏁', label: 'PulseMiles', short: 'PulseMiles',
+    id: 'miles', emoji: '🏁', label: 'PulseMiles', short: 'Miles',
     collection: 'miles_tickets', kind: 'tickets',
     orderField: 'createdAt', orderDir: 'desc', limitCount: 300,
     searchHint: '메시지 · 기기 · 버전 검색',
@@ -979,6 +1059,13 @@ const TABS = [
     kind: 'redeem', collection: 'redeem_codes',
     searchHint: '',
     empty: '아직 발급한 코드가 없어요.',
+  },
+  {
+    id: 'notices', emoji: '📢', label: '공지·업데이트', short: '공지',
+    collection: 'app_notices', kind: 'notices',
+    orderField: 'createdAt', orderDir: 'desc', limitCount: 200,
+    searchHint: '제목 · 본문 · 버전 검색',
+    empty: '아직 등록한 공지·업데이트가 없어요.',
   },
 ];
 const TAB_BY_ID = Object.fromEntries(TABS.map((t) => [t.id, t]));
@@ -1214,12 +1301,14 @@ const state = {
   tab: 'leaderboard',
   config: null,
   user: null,
-  data: { leaderboard: [], care: [], lingo: [], miles: [], codes: [] },
-  loadedAt: { leaderboard: 0, care: 0, lingo: 0, miles: 0, codes: 0 },
-  loading: { leaderboard: false, care: false, lingo: false, miles: false, codes: false },
-  error: { leaderboard: '', care: '', lingo: '', miles: '', codes: '' },
-  search: { leaderboard: '', care: '', lingo: '', miles: '', codes: '' },
+  data: { leaderboard: [], care: [], lingo: [], miles: [], codes: [], notices: [] },
+  loadedAt: { leaderboard: 0, care: 0, lingo: 0, miles: 0, codes: 0, notices: 0 },
+  loading: { leaderboard: false, care: false, lingo: false, miles: false, codes: false, notices: false },
+  error: { leaderboard: '', care: '', lingo: '', miles: '', codes: '', notices: '' },
+  search: { leaderboard: '', care: '', lingo: '', miles: '', codes: '', notices: '' },
   crashOnly: { leaderboard: false, care: false, lingo: false, miles: false, codes: false },
+  shotOnly: { leaderboard: false, care: false, lingo: false, miles: false, codes: false },
+  noticeFilter: { app: 'all', kind: 'all' },
   redeem: { list: [], vips: [], codesError: '', vipsError: '' },
   lastIssue: null,
 };
@@ -1410,8 +1499,12 @@ function resetDataCache() {
     state.error[t.id] = '';
     state.loading[t.id] = false;
   }
+  state.shotOnly = { leaderboard: false, care: false, lingo: false, miles: false, codes: false };
+  for (const btn of document.querySelectorAll('[data-role="shot-filter"]')) btn.setAttribute('aria-pressed', 'false');
   state.redeem = { list: [], vips: [], codesError: '', vipsError: '' };
   state.lastIssue = null;
+  noticeEditingId = null;
+  if (noticesUI) resetNoticeForm();
   renderOneTimeResult();
 }
 
@@ -1682,14 +1775,18 @@ function checkPill(input, text) {
   return h('label', { class: 'check-pill' }, input, h('span', { text }));
 }
 
-function buildSegControl(id, options, defaultValue) {
+function buildSegControl(id, options, defaultValue, onChange) {
   let value = defaultValue;
   const btns = new Map();
   const el = h('div', { class: 'seg', id, role: 'group' });
   for (const opt of options) {
     const btn = h('button', {
       class: 'seg-btn', type: 'button', 'aria-pressed': String(opt.value === value), dataset: { value: String(opt.value) },
-      on: { click: () => { value = opt.value; for (const [k, b] of btns) b.setAttribute('aria-pressed', String(k === value)); } },
+      on: { click: () => {
+        value = opt.value;
+        for (const [k, b] of btns) b.setAttribute('aria-pressed', String(k === value));
+        if (typeof onChange === 'function') onChange(value);
+      } },
     }, opt.label);
     btns.set(opt.value, btn);
     el.appendChild(btn);
@@ -2406,6 +2503,675 @@ async function saveVipDialog() {
   }
 }
 
+/* ------------------------------ 문의 스크린샷 첨부 (screenshotBase64 · screenshotMime) ------------------------------ */
+const SHOT_MIME_ALLOW = ['image/jpeg', 'image/webp', 'image/png'];
+const SHOT_B64_RE = /^[A-Za-z0-9+/=\s]+$/;
+const SHOT_MAX_CHARS = 450000; // firestore.rules isValidOptionalScreenshot 와 동일
+
+function base64ByteLength(compact) {
+  const pad = compact.endsWith('==') ? 2 : (compact.endsWith('=') ? 1 : 0);
+  return Math.max(0, Math.floor((compact.length * 3) / 4) - pad);
+}
+
+/* Firestore 문의 문서에서 스크린샷을 꺼낸다 — 규칙과 동일한 검증을 통과한 경우에만 data URI 로 사용 */
+function readTicketScreenshot(item) {
+  const raw = asString(item && item.screenshotBase64);
+  if (!raw) return null;
+  const mime = asString(item && item.screenshotMime);
+  if (!SHOT_MIME_ALLOW.includes(mime)) return null;
+  const compact = raw.replace(/\s+/g, '');
+  if (!compact || compact.length > SHOT_MAX_CHARS) return null;
+  if (!SHOT_B64_RE.test(compact)) return null;
+  return { base64: compact, mime };
+}
+
+function shotExt(mime) {
+  if (mime === 'image/png') return 'png';
+  if (mime === 'image/webp') return 'webp';
+  return 'jpg';
+}
+
+let lightboxState = null;
+
+function openLightbox(shot, docId) {
+  const dlg = byId('dlg-lightbox');
+  const img = byId('lightbox-img');
+  const meta = byId('lightbox-meta');
+  if (!dlg || !img || !meta || !shot) return;
+  const bytes = base64ByteLength(shot.base64);
+  const kb = Math.max(1, Math.round(bytes / 1024));
+  const safeId = /^[A-Za-z0-9_-]{1,64}$/.test(docId) ? docId : '';
+  lightboxState = { base64: shot.base64, mime: shot.mime, docId: safeId };
+  const baseMeta = `${safeId ? `문서 ${safeId} · ` : ''}~${kb} KB · ${shot.mime}`;
+  meta.textContent = baseMeta;
+  const showDims = () => {
+    if (img.naturalWidth && img.naturalHeight) meta.textContent = `${img.naturalWidth}×${img.naturalHeight}px · ${baseMeta}`;
+  };
+  img.onload = showDims;
+  img.src = `data:${shot.mime};base64,${shot.base64}`;
+  if (img.complete) showDims();
+  if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+  else dlg.setAttribute('open', '');
+}
+
+function closeLightbox() {
+  const dlg = byId('dlg-lightbox');
+  if (dlg && (dlg.open || dlg.hasAttribute('open'))) {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+  }
+}
+
+function saveLightboxImage() {
+  if (!lightboxState) return;
+  const { base64, mime, docId } = lightboxState;
+  try {
+    const bin = atob(base64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) arr[i] = bin.charCodeAt(i);
+    const blob = new Blob([arr], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pulse-ticket-${docId || 'unknown'}.${shotExt(mime)}`;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) { /* 무시 */ } }, 2000);
+    toast('스크린샷 이미지를 저장했어요.');
+  } catch (_) {
+    toast('이미지를 저장하지 못했어요. 이미지를 길게 눌러 저장해 주세요.', 'warn');
+  }
+}
+
+/* ------------------------------ 📢 공지·업데이트 (app_notices) ------------------------------ */
+const NOTICE_APPS = [
+  { value: 'ALL', label: 'ALL', name: 'Pulse 삼총사' },
+  { value: 'PulseCare', label: 'PulseCare', name: 'PulseCare' },
+  { value: 'PulseLingo', label: 'PulseLingo', name: 'PulseLingo' },
+  { value: 'PulseMiles', label: 'PulseMiles', name: 'PulseMiles' },
+];
+const NOTICE_APP_NAME = Object.fromEntries(NOTICE_APPS.map((a) => [a.value, a.name]));
+const NOTICE_KINDS = {
+  notice: { label: '📢 공지', badge: 'badge' },
+  release: { label: '🚀 업데이트', badge: 'badge kind-release' },
+  maintenance: { label: '🛠️ 점검·중요', badge: 'badge kind-maint' },
+};
+const NOTICE_TITLE_MAX = 120;
+const NOTICE_BODY_MAX = 3000;
+const NOTICE_VERSION_MAX = 32;
+const NOTICE_URL_MAX = 500;
+
+let noticesUI = null;
+let noticeEditingId = null;
+let noticeBusy = false;
+
+/* storeUrl 은 https:// 로 시작하는 주소만 허용 (href 에 넣기 전 엄격 검증) */
+function safeStoreUrl(value) {
+  const url = asString(value).trim();
+  if (!url || url.length > NOTICE_URL_MAX || /\s/.test(url)) return '';
+  if (!/^https:\/\//i.test(url)) return '';
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return '';
+  } catch (_) { return ''; }
+  return url;
+}
+
+function describeNoticeError(err) {
+  const code = err && typeof err.code === 'string' ? String(err.code).replace(/^firestore\//, '') : '';
+  if (code === 'permission-denied') {
+    return '권한이 거부됐어요 (permission-denied). 새 firestore.rules(app_notices 규칙)를 Firebase Console → Firestore Database → 규칙 탭에 붙여넣고 게시했는지 확인해 주세요.';
+  }
+  return describeFirestoreError(err);
+}
+
+function syncNoticeFormMode() {
+  if (!noticesUI) return;
+  const isRelease = noticesUI.kind.get() === 'release';
+  noticesUI.versionField.classList.toggle('is-featured', isRelease);
+  noticesUI.versionLabel.textContent = isRelease ? '🚀 업데이트 버전 (versionName)' : '앱 버전 (versionName · 선택)';
+  noticesUI.version.placeholder = isRelease ? '예: 1.6.5 (릴리즈 버전)' : '예: 1.6.5';
+}
+
+function syncNoticeCounts() {
+  if (!noticesUI) return;
+  const c = noticesUI.counts;
+  c.title.textContent = `${noticesUI.title.value.length}/${NOTICE_TITLE_MAX}`;
+  c.body.textContent = `${noticesUI.body.value.length}/${NOTICE_BODY_MAX}`;
+  c.titleEn.textContent = `${noticesUI.titleEn.value.length}/${NOTICE_TITLE_MAX}`;
+  c.bodyEn.textContent = `${noticesUI.bodyEn.value.length}/${NOTICE_BODY_MAX}`;
+}
+
+function resetNoticeForm(opts) {
+  if (!noticesUI) return;
+  const keepApp = opts && opts.keepApp ? noticesUI.app.get() : 'ALL';
+  noticeEditingId = null;
+  noticesUI.app.set(keepApp);
+  noticesUI.kind.set('notice');
+  noticesUI.version.value = '';
+  noticesUI.title.value = '';
+  noticesUI.body.value = '';
+  noticesUI.titleEn.value = '';
+  noticesUI.bodyEn.value = '';
+  noticesUI.storeUrl.value = '';
+  noticesUI.storeUrl.style.borderColor = '';
+  noticesUI.pinned.checked = false;
+  noticesUI.published.checked = true;
+  noticesUI.err.hidden = true;
+  noticesUI.err.textContent = '';
+  noticesUI.formTitle.textContent = '📢 새 공지·업데이트 작성';
+  noticesUI.submit.textContent = '📢 공지 등록';
+  noticesUI.cancel.hidden = true;
+  noticesUI.details.open = false;
+  syncNoticeCounts();
+  syncNoticeFormMode();
+}
+
+function fillNoticeTemplate() {
+  if (!noticesUI) return;
+  if (noticesUI.title.value.trim() && noticesUI.body.value.trim()) {
+    toast('이미 제목·본문이 채워져 있어요. 지우고 다시 누르면 템플릿이 들어가요.', 'warn');
+    return;
+  }
+  const appName = NOTICE_APP_NAME[noticesUI.app.get()] || 'Pulse';
+  const version = noticesUI.version.value.trim().replace(/^v/i, '');
+  const verLabel = version ? ` v${version}` : '';
+  noticesUI.kind.set('release');
+  if (!noticesUI.title.value.trim()) noticesUI.title.value = `${appName}${verLabel} 업데이트 안내`;
+  if (!noticesUI.body.value.trim()) {
+    noticesUI.body.value = [
+      `안녕하세요, ${appName} 팀입니다.${verLabel ? ` ${verLabel.trim()} 업데이트` : ' 새 업데이트'}가 출시되었어요. 🎉`,
+      '',
+      '✨ 새 기능',
+      '· ',
+      '',
+      '🛠️ 개선 사항',
+      '· ',
+      '',
+      '🐞 버그 수정',
+      '· ',
+      '',
+      '업데이트 후에도 불편한 점은 앱의 오류·문의 보내기로 알려 주세요. 늘 감사합니다!',
+    ].join('\n');
+  }
+  syncNoticeCounts();
+  syncNoticeFormMode();
+  noticesUI.title.focus();
+  toast('릴리즈 노트 템플릿을 채웠어요. 내용을 고쳐서 등록하세요.');
+}
+
+function loadNoticeIntoForm(item) {
+  if (!noticesUI || !item) return;
+  const id = asString(item.id);
+  if (!id) return;
+  noticeEditingId = id;
+  noticesUI.app.set(NOTICE_APP_NAME[asString(item.app)] ? asString(item.app) : 'ALL');
+  noticesUI.kind.set(NOTICE_KINDS[asString(item.kind)] ? asString(item.kind) : 'notice');
+  noticesUI.version.value = asString(item.versionName);
+  noticesUI.title.value = asString(item.title);
+  noticesUI.body.value = asString(item.body);
+  noticesUI.titleEn.value = asString(item.titleEn);
+  noticesUI.bodyEn.value = asString(item.bodyEn);
+  noticesUI.storeUrl.value = asString(item.storeUrl);
+  noticesUI.storeUrl.style.borderColor = '';
+  noticesUI.pinned.checked = item.pinned === true;
+  noticesUI.published.checked = item.published === true;
+  noticesUI.details.open = !!(noticesUI.titleEn.value || noticesUI.bodyEn.value);
+  noticesUI.err.hidden = true;
+  noticesUI.err.textContent = '';
+  noticesUI.formTitle.textContent = '✏️ 공지·업데이트 수정 중';
+  noticesUI.submit.textContent = '💾 수정 저장';
+  noticesUI.cancel.hidden = false;
+  syncNoticeCounts();
+  syncNoticeFormMode();
+  const card = byId('notice-form-card');
+  if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast('수정할 공지를 불러왔어요. 고친 뒤 [💾 수정 저장]을 눌러 주세요.');
+}
+
+async function saveNotice() {
+  if (noticeBusy || !noticesUI || !fb || !state.user) return;
+  const ui = noticesUI;
+  const showErr = (m) => { ui.err.textContent = m; ui.err.hidden = false; };
+  ui.err.hidden = true;
+  ui.err.textContent = '';
+
+  const app = ui.app.get();
+  const kind = ui.kind.get();
+  const versionName = ui.version.value.trim();
+  const title = ui.title.value.trim();
+  const body = ui.body.value.trim();
+  const titleEn = ui.titleEn.value.trim();
+  const bodyEn = ui.bodyEn.value.trim();
+  const storeUrlRaw = ui.storeUrl.value.trim();
+  const storeUrl = storeUrlRaw ? safeStoreUrl(storeUrlRaw) : '';
+  const pinned = ui.pinned.checked === true;
+  const published = ui.published.checked === true;
+
+  if (!NOTICE_KINDS[kind]) { showErr('공지 종류를 선택해 주세요.'); return; }
+  if (!NOTICE_APP_NAME[app]) { showErr('앱을 선택해 주세요.'); return; }
+  if (versionName.length > NOTICE_VERSION_MAX) { showErr(`버전은 ${NOTICE_VERSION_MAX}자 이하로 입력해 주세요.`); return; }
+  if (kind === 'release' && !versionName) { showErr('업데이트 릴리즈에는 버전(versionName · 예: 1.6.5)을 입력해 주세요.'); return; }
+  if (!title) { showErr('제목을 입력해 주세요.'); return; }
+  if (title.length > NOTICE_TITLE_MAX) { showErr(`제목은 ${NOTICE_TITLE_MAX}자 이하로 입력해 주세요.`); return; }
+  if (!body) { showErr('본문을 입력해 주세요.'); return; }
+  if (body.length > NOTICE_BODY_MAX) { showErr(`본문은 ${NOTICE_BODY_MAX}자 이하로 입력해 주세요.`); return; }
+  if (titleEn.length > NOTICE_TITLE_MAX) { showErr(`영어 제목은 ${NOTICE_TITLE_MAX}자 이하로 입력해 주세요.`); return; }
+  if (bodyEn.length > NOTICE_BODY_MAX) { showErr(`영어 본문은 ${NOTICE_BODY_MAX}자 이하로 입력해 주세요.`); return; }
+  if (storeUrlRaw && !storeUrl) {
+    showErr('스토어 링크는 https:// 로 시작하는 올바른 주소만 넣을 수 있어요. (빈칸 또는 https://apps.samsung.com/... 같은 주소)');
+    return;
+  }
+
+  const fsApi = fb.fsApi;
+  const existing = noticeEditingId ? (state.data.notices || []).find((x) => asString(x.id) === noticeEditingId) : null;
+  const payload = {
+    app, kind, versionName, title, body,
+    pinned, published,
+    createdAt: existing && existing.createdAt ? existing.createdAt : fsApi.serverTimestamp(),
+    updatedAt: fsApi.serverTimestamp(),
+  };
+  if (titleEn) payload.titleEn = titleEn;
+  if (bodyEn) payload.bodyEn = bodyEn;
+  if (storeUrl) payload.storeUrl = storeUrl;
+
+  noticeBusy = true;
+  ui.submit.disabled = true;
+  ui.submit.textContent = noticeEditingId ? '저장 중…' : '등록 중…';
+  try {
+    if (noticeEditingId) {
+      await fsApi.setDoc(fsApi.doc(fb.db, 'app_notices', noticeEditingId), payload);
+      toast(published ? '📢 공지·업데이트를 수정했어요.' : '📝 초안을 수정 저장했어요.');
+    } else {
+      await fsApi.addDoc(fsApi.collection(fb.db, 'app_notices'), payload);
+      toast(published ? '📢 공지·업데이트를 등록하고 바로 공개했어요.' : '📝 초안으로 임시저장했어요. [공개]를 누르면 앱에 노출돼요.');
+    }
+    resetNoticeForm({ keepApp: true });
+    await loadTab('notices');
+  } catch (err) {
+    console.warn('[PulseAdmin] notice save failed', err && err.code);
+    showErr(err && err.code
+      ? describeNoticeError(err)
+      : `저장하지 못했어요. ${err && err.message ? err.message : '잠시 후 다시 시도해 주세요.'}`);
+    toast('공지·업데이트를 저장하지 못했어요.', 'error');
+  } finally {
+    noticeBusy = false;
+    ui.submit.disabled = false;
+    ui.submit.textContent = noticeEditingId ? '💾 수정 저장' : '📢 공지 등록';
+  }
+}
+
+async function toggleNoticeFlag(item, field) {
+  const id = asString(item && item.id);
+  if (!id || !fb || !state.user) return;
+  if (field !== 'pinned' && field !== 'published') return;
+  const next = !(item[field] === true);
+  const { db, fsApi } = fb;
+  try {
+    const patch = { updatedAt: fsApi.serverTimestamp() };
+    patch[field] = next;
+    await fsApi.updateDoc(fsApi.doc(db, 'app_notices', id), patch);
+    item[field] = next;
+    if (noticeEditingId === id && noticesUI) {
+      noticesUI.pinned.checked = item.pinned === true;
+      noticesUI.published.checked = item.published === true;
+    }
+    if (field === 'pinned') toast(next ? '📌 상단 고정했어요.' : '📌 상단 고정을 해제했어요.');
+    else toast(next ? '👁️ 공개했어요. 이제 앱에 노출돼요.' : '🙈 숨겼어요. 임시저장 초안으로만 남아요.');
+    renderNoticesTab();
+  } catch (err) {
+    console.warn('[PulseAdmin] notice toggle failed', err && err.code);
+    toast(describeNoticeError(err), 'error');
+    await loadTab('notices');
+  }
+}
+
+function openNoticeDeleteConfirm(item) {
+  const id = asString(item && item.id);
+  if (!id) return;
+  const kind = NOTICE_KINDS[asString(item.kind)] || NOTICE_KINDS.notice;
+  const created = toDate(item.createdAt);
+  const version = asString(item.versionName).trim();
+  openCustomConfirm({
+    title1: '이 공지·업데이트를 삭제할까요? (1/2)',
+    desc1: item.published === true ? '앱에 공개된 공지예요. 삭제하면 앱 공지 목록에서 바로 사라져요.' : '임시저장 초안이에요. 삭제하면 다시 복구할 수 없어요.',
+    title2: '정말 삭제할까요? (2/2)',
+    desc2: '되돌릴 수 없어요. Firebase 서버에서 바로 영구 삭제돼요.',
+    finalLabel: '삭제',
+    toastMsg: '공지·업데이트를 삭제했어요.',
+    describeError: describeNoticeError,
+    preview: () => [
+      h('div', { class: 'pv-title', text: `${kind.label} · ${asString(item.title) || '(제목 없음)'}` }),
+      h('div', { class: 'pv-sub', text: `${asString(item.app) || 'ALL'}${version ? ` · v${version.replace(/^v/i, '')}` : ''} · ${item.published === true ? '공개' : '임시저장'}${item.pinned === true ? ' · 📌 고정' : ''}` }),
+      h('div', { class: 'pv-sub', text: `생성 ${fmtAbs(created)}` }),
+    ],
+    run: async () => {
+      await fb.fsApi.deleteDoc(fb.fsApi.doc(fb.db, 'app_notices', id));
+      state.data.notices = (state.data.notices || []).filter((x) => asString(x.id) !== id);
+      if (noticeEditingId === id) resetNoticeForm();
+      renderNoticesTab();
+    },
+  });
+}
+
+function noticeCard(item) {
+  const id = asString(item.id);
+  const app = NOTICE_APP_NAME[asString(item.app)] ? asString(item.app) : 'ALL';
+  const kindKey = NOTICE_KINDS[asString(item.kind)] ? asString(item.kind) : 'notice';
+  const kind = NOTICE_KINDS[kindKey];
+  const version = asString(item.versionName).trim();
+  const verLabel = version ? (/^v/i.test(version) ? version : `v${version}`) : '';
+  const title = asString(item.title) || '(제목 없음)';
+  const body = asString(item.body);
+  const titleEn = asString(item.titleEn).trim();
+  const bodyEn = asString(item.bodyEn).trim();
+  const created = toDate(item.createdAt);
+  const updated = toDate(item.updatedAt);
+  const pinned = item.pinned === true;
+  const published = item.published === true;
+  const storeUrl = safeStoreUrl(item.storeUrl);
+
+  const longBody = body.length > 200 || body.split('\n').length > 5;
+  const bodyEl = h('p', { class: `notice-body${longBody ? ' is-clamped' : ''}`, text: body });
+  const expLabel = h('span', { text: '본문 더 보기' });
+  const expandBtn = longBody ? h('button', {
+    class: 'btn subtle log-toggle', type: 'button', 'aria-expanded': 'false',
+    on: { click: () => {
+      const open = bodyEl.classList.contains('is-clamped');
+      bodyEl.classList.toggle('is-clamped', !open);
+      expandBtn.classList.toggle('is-open', open);
+      expandBtn.setAttribute('aria-expanded', String(open));
+      expLabel.textContent = open ? '본문 접기' : '본문 더 보기';
+    } },
+  }, svgIcon(ICON.chevron, { size: 16 }), expLabel) : null;
+
+  const edited = updated && created && Math.abs(updated.getTime() - created.getTime()) > 60000;
+  const docLine = `문서 ${id || '—'} · 생성 ${fmtAbs(created)}${edited ? ` · 수정 ${fmtAbs(updated)}` : ''}`;
+
+  return h('article', { class: `card glass ticket-card notice-card${pinned ? ' is-pinned' : ''}`, dataset: { id } },
+    h('div', { class: 'card-body' },
+      h('div', { class: 'ticket-head' },
+        h('span', { class: kind.badge, text: kind.label }),
+        h('span', { class: 'chip app-chip', text: app }),
+        verLabel ? h('span', { class: 'chip mono', text: verLabel }) : null,
+        pinned ? h('span', { class: 'badge pinned', text: '📌 고정' }) : null,
+        !published ? h('span', { class: 'badge draft', text: '임시저장' }) : null,
+        (titleEn || bodyEn) ? h('span', { class: 'badge en', text: '🌍 EN' }) : null,
+        h('span', { class: 'ticket-time', text: fmtRel(created), title: fmtAbs(created) })
+      ),
+      h('h3', { class: 'card-title', text: title }),
+      h('div', { class: 'notice-body-wrap' }, bodyEl),
+      expandBtn,
+      (titleEn || bodyEn) ? h('details', { class: 'opt-more notice-en-preview' },
+        h('summary', { text: titleEn ? `🌍 English — ${titleEn}` : '🌍 English' }),
+        h('div', { class: 'opt-more-body' },
+          bodyEn ? h('p', { class: 'notice-body', text: bodyEn }) : h('p', { class: 'mini-help', text: '영어 본문은 비어 있어요.' })
+        )
+      ) : null,
+      storeUrl ? h('div', { class: 'result-actions' },
+        h('a', { class: 'btn subtle link-btn', href: storeUrl, target: '_blank', rel: 'noopener noreferrer' }, '🛍️ 스토어 업데이트 링크 ↗')
+      ) : null,
+      h('p', { class: 'doc-id', text: docLine })
+    ),
+    h('div', { class: 'card-actions' },
+      h('button', { class: 'btn subtle', type: 'button', dataset: { action: 'edit-notice' }, on: { click: () => loadNoticeIntoForm(item) } }, '수정'),
+      h('button', { class: 'btn subtle', type: 'button', dataset: { action: 'pin-notice' }, on: { click: () => { void toggleNoticeFlag(item, 'pinned'); } } }, pinned ? '📌 고정 해제' : '📌 고정'),
+      h('button', { class: 'btn subtle', type: 'button', dataset: { action: 'publish-notice' }, on: { click: () => { void toggleNoticeFlag(item, 'published'); } } }, published ? '🙈 숨김' : '👁️ 공개'),
+      h('button', { class: 'btn danger-ghost', type: 'button', dataset: { action: 'delete-notice' }, on: { click: () => openNoticeDeleteConfirm(item) } }, svgIcon(ICON.trash, { size: 16 }), h('span', { text: '삭제' }))
+    )
+  );
+}
+
+function renderNoticesTab() {
+  const tab = TAB_BY_ID.notices;
+  const panel = byId('panel-notices');
+  if (!panel) return;
+  const listEl = panel.querySelector('[data-role="list"]');
+  const metaEl = panel.querySelector('[data-role="meta"]');
+  const countEl = panel.querySelector('[data-role="notice-count"]');
+  const refreshBtn = panel.querySelector('[data-action="refresh"]');
+  if (!listEl || !metaEl) return;
+
+  const loading = state.loading.notices === true;
+  const errText = state.error.notices || '';
+  const items = Array.isArray(state.data.notices) ? state.data.notices : [];
+  const queryText = (state.search.notices || '').trim().toLowerCase();
+  const filterApp = state.noticeFilter.app || 'all';
+  const filterKind = state.noticeFilter.kind || 'all';
+
+  const entries = [];
+  for (const item of items) {
+    if (filterApp !== 'all' && asString(item.app) !== filterApp) continue;
+    if (filterKind !== 'all' && asString(item.kind) !== filterKind) continue;
+    if (queryText) {
+      const hay = [item.title, item.body, item.versionName, item.titleEn, item.bodyEn]
+        .map((v) => asString(v)).join(' ').toLowerCase();
+      if (!hay.includes(queryText)) continue;
+    }
+    entries.push(item);
+  }
+  // 서버는 createdAt DESC — 같은 값 안정 정렬을 유지하며 pinned 를 최상단으로
+  entries.sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true));
+
+  if (refreshBtn) {
+    refreshBtn.disabled = loading;
+    refreshBtn.classList.toggle('is-loading', loading);
+  }
+  if (noticesUI && noticesUI.banner) {
+    const showBanner = !!errText;
+    noticesUI.banner.hidden = !showBanner;
+    noticesUI.banner.textContent = showBanner
+      ? `⚠️ ${errText} app_notices 규칙이 들어간 새 firestore.rules를 Firebase Console → Firestore Database → 규칙 탭에 붙여넣고 게시하면 해결돼요.`
+      : '';
+  }
+
+  const filtered = !!queryText || filterApp !== 'all' || filterKind !== 'all';
+  let metaText = '';
+  if (loading) metaText = '불러오는 중…';
+  else if (errText) metaText = '불러오기 실패';
+  else {
+    metaText = filtered ? `전체 ${items.length}건 · 표시 ${entries.length}건` : `전체 ${items.length}건`;
+    if (items.length >= tab.limitCount) metaText += ` · 최대 ${tab.limitCount}건`;
+    if (state.loadedAt.notices) metaText += ` · ${fmtRel(new Date(state.loadedAt.notices))} 갱신`;
+  }
+  metaEl.textContent = metaText;
+  if (countEl) countEl.textContent = loading ? '' : `${entries.length}건`;
+
+  listEl.replaceChildren();
+  if (loading && items.length === 0) {
+    listEl.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    listEl.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }));
+    return;
+  }
+  if (errText) {
+    listEl.appendChild(h('div', { class: 'state-card glass' },
+      h('div', { class: 'state-emoji', text: '🛰️', 'aria-hidden': 'true' }),
+      h('h3', { class: 'state-title', text: '공지·업데이트를 불러오지 못했어요' }),
+      h('p', { class: 'state-desc', text: errText }),
+      h('button', { class: 'btn primary', type: 'button', on: { click: () => { void loadTab('notices'); } } }, '다시 시도')
+    ));
+    return;
+  }
+  if (items.length === 0) {
+    listEl.appendChild(h('div', { class: 'state-card glass' },
+      h('div', { class: 'state-emoji', text: '📢', 'aria-hidden': 'true' }),
+      h('h3', { class: 'state-title', text: tab.empty }),
+      h('p', { class: 'state-desc', text: '위 작성 카드에서 첫 공지나 업데이트 릴리즈 노트를 등록해 보세요. 공개하면 세 앱에 바로 노출돼요.' })
+    ));
+    return;
+  }
+  if (entries.length === 0) {
+    listEl.appendChild(emptyCard('🔍', '조건에 맞는 공지가 없어요', '검색어를 지우거나 앱·종류 필터를 "전체"로 바꿔 보세요.'));
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const item of entries) frag.appendChild(noticeCard(item));
+  listEl.appendChild(frag);
+}
+
+/* ----- 📢 공지·업데이트 탭 패널 ----- */
+function buildNoticesPanel(tab, refreshBtn) {
+  const appSeg = buildSegControl('notice-app', NOTICE_APPS.map((a) => ({ value: a.value, label: a.label })), 'ALL');
+  const kindSeg = buildSegControl('notice-kind', Object.keys(NOTICE_KINDS).map((k) => ({ value: k, label: NOTICE_KINDS[k].label })), 'notice');
+
+  const versionInput = h('input', {
+    type: 'text', id: 'notice-version', class: 'text-input mono', maxlength: String(NOTICE_VERSION_MAX),
+    placeholder: '예: 1.6.5', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+  });
+  const versionLabel = h('span', { class: 'field-name', text: '앱 버전 (versionName · 선택)' });
+  const versionField = h('div', { class: 'field notice-version-field', id: 'notice-version-field' }, versionLabel, versionInput);
+
+  const titleInput = h('input', {
+    type: 'text', id: 'notice-title', class: 'text-input', maxlength: String(NOTICE_TITLE_MAX),
+    placeholder: '예: PulseCare 1.6.5 업데이트 안내', autocomplete: 'off',
+  });
+  const titleCount = h('span', { class: 'char-count', text: `0/${NOTICE_TITLE_MAX}` });
+  const bodyInput = h('textarea', {
+    id: 'notice-body', class: 'code-input notice-text', rows: '6', maxlength: String(NOTICE_BODY_MAX),
+    placeholder: '공지·업데이트 내용을 입력하세요.', spellcheck: 'false',
+  });
+  const bodyCount = h('span', { class: 'char-count', text: `0/${NOTICE_BODY_MAX}` });
+
+  const titleEnInput = h('input', {
+    type: 'text', id: 'notice-title-en', class: 'text-input', maxlength: String(NOTICE_TITLE_MAX),
+    placeholder: 'English title (optional)', autocomplete: 'off',
+  });
+  const titleEnCount = h('span', { class: 'char-count', text: `0/${NOTICE_TITLE_MAX}` });
+  const bodyEnInput = h('textarea', {
+    id: 'notice-body-en', class: 'code-input notice-text is-sm', rows: '4', maxlength: String(NOTICE_BODY_MAX),
+    placeholder: 'English body (optional)', spellcheck: 'false',
+  });
+  const bodyEnCount = h('span', { class: 'char-count', text: `0/${NOTICE_BODY_MAX}` });
+  const enDetails = h('details', { class: 'opt-more', id: 'notice-en-details' },
+    h('summary', { text: '🌍 해외 사용자 영어 (선택)' }),
+    h('div', { class: 'opt-more-body' },
+      h('div', { class: 'field' },
+        h('div', { class: 'field-head' }, h('span', { class: 'field-name', text: '제목 (English)' }), titleEnCount),
+        titleEnInput),
+      h('div', { class: 'field' },
+        h('div', { class: 'field-head' }, h('span', { class: 'field-name', text: '본문 (English)' }), bodyEnCount),
+        bodyEnInput)
+    )
+  );
+
+  const storeUrlInput = h('input', {
+    type: 'url', id: 'notice-store-url', class: 'text-input', maxlength: String(NOTICE_URL_MAX),
+    placeholder: 'https://apps.samsung.com/... 또는 https://play.google.com/...',
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: 'url',
+  });
+  const urlHint = h('p', { class: 'mini-help', text: '비워 두거나 https:// 로 시작하는 스토어 주소만 저장할 수 있어요.' });
+
+  const pinnedCb = h('input', { type: 'checkbox', id: 'notice-pinned' });
+  const publishedCb = h('input', { type: 'checkbox', id: 'notice-published', checked: true });
+
+  const errEl = h('p', { class: 'form-msg error', id: 'notice-form-error', role: 'alert', hidden: true });
+  const formTitle = h('h3', { class: 'card-title', id: 'notice-form-title', text: '📢 새 공지·업데이트 작성' });
+  const cancelBtn = h('button', { class: 'btn subtle', type: 'button', id: 'notice-cancel', hidden: true, on: { click: () => { resetNoticeForm(); } } }, '취소');
+  const submitBtn = h('button', { class: 'btn primary', type: 'button', id: 'notice-submit', on: { click: () => { void saveNotice(); } } }, '📢 공지 등록');
+
+  const formCard = h('div', { class: 'glass card form-card', id: 'notice-form-card' },
+    h('div', { class: 'card-top' }, formTitle, h('span', { class: 'chip', text: 'app_notices' })),
+    h('div', { class: 'form-grid' },
+      fieldBox('앱 선택', appSeg.el, 'span-2'),
+      fieldBox('종류', kindSeg.el, 'span-2'),
+      versionField,
+      fieldBox('스토어 업데이트 링크 (선택)', h('div', { class: 'field' }, storeUrlInput, urlHint)),
+      h('div', { class: 'field span-2' },
+        h('div', { class: 'field-head' }, h('span', { class: 'field-name', text: '제목 (한국어)' }), titleCount),
+        titleInput),
+      h('div', { class: 'field span-2' },
+        h('div', { class: 'field-head' }, h('span', { class: 'field-name', text: '본문 (한국어)' }), bodyCount),
+        bodyInput),
+      h('div', { class: 'span-2' }, enDetails),
+      h('div', { class: 'check-row span-2' },
+        checkPill(pinnedCb, '📌 상단 고정 (앱 홈 배너 노출)'),
+        checkPill(publishedCb, '👁️ 바로 공개'))
+    ),
+    errEl,
+    h('div', { class: 'result-actions' },
+      h('button', { class: 'btn subtle', type: 'button', id: 'notice-template-btn', on: { click: () => { fillNoticeTemplate(); } } }, '🚀 릴리즈 노트 템플릿 채우기'),
+      submitBtn,
+      cancelBtn)
+  );
+
+  const bannerEl = h('p', { class: 'form-msg warn', id: 'notice-banner', role: 'status', hidden: true });
+
+  const appFilter = buildSegControl('notice-filter-app',
+    [{ value: 'all', label: '전체' }].concat(NOTICE_APPS.map((a) => ({ value: a.value, label: a.label }))),
+    'all', (v) => { state.noticeFilter.app = asString(v) || 'all'; renderNoticesTab(); });
+  const kindFilter = buildSegControl('notice-filter-kind',
+    [
+      { value: 'all', label: '전체' },
+      { value: 'notice', label: '📢 공지' },
+      { value: 'release', label: '🚀 업데이트' },
+      { value: 'maintenance', label: '🛠️ 점검' },
+    ],
+    'all', (v) => { state.noticeFilter.kind = asString(v) || 'all'; renderNoticesTab(); });
+
+  const searchInput = h('input', {
+    type: 'search', class: 'search-input', placeholder: tab.searchHint,
+    'aria-label': `${tab.label} 검색`, autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search',
+    dataset: { role: 'search' },
+    on: { input: (ev) => { state.search.notices = ev.target.value; scheduleRenderList('notices'); } },
+  });
+  const searchBox = h('label', { class: 'search' }, svgIcon(ICON.search, { size: 18 }), searchInput);
+  const listEl = h('div', { class: 'list', dataset: { role: 'list' } });
+
+  noticesUI = {
+    app: appSeg, kind: kindSeg, version: versionInput, versionField, versionLabel,
+    title: titleInput, body: bodyInput, titleEn: titleEnInput, bodyEn: bodyEnInput,
+    storeUrl: storeUrlInput, pinned: pinnedCb, published: publishedCb,
+    err: errEl, formTitle, submit: submitBtn, cancel: cancelBtn,
+    banner: bannerEl, details: enDetails,
+    counts: { title: titleCount, body: bodyCount, titleEn: titleEnCount, bodyEn: bodyEnCount },
+  };
+
+  const bindCount = (input, el, max) => input.addEventListener('input', () => { el.textContent = `${input.value.length}/${max}`; });
+  bindCount(titleInput, titleCount, NOTICE_TITLE_MAX);
+  bindCount(bodyInput, bodyCount, NOTICE_BODY_MAX);
+  bindCount(titleEnInput, titleEnCount, NOTICE_TITLE_MAX);
+  bindCount(bodyEnInput, bodyEnCount, NOTICE_BODY_MAX);
+  kindSeg.el.addEventListener('click', (ev) => {
+    if (ev.target && typeof ev.target.closest === 'function' && ev.target.closest('.seg-btn')) syncNoticeFormMode();
+  });
+  storeUrlInput.addEventListener('input', () => {
+    const raw = storeUrlInput.value.trim();
+    storeUrlInput.style.borderColor = (!raw || safeStoreUrl(raw)) ? '' : 'rgba(255, 107, 129, 0.7)';
+  });
+  syncNoticeFormMode();
+
+  return h('section', {
+    class: 'panel', id: `panel-${tab.id}`, role: 'tabpanel', 'aria-label': tab.label,
+    dataset: { tab: tab.id }, hidden: true,
+  },
+    h('div', { class: 'panel-head' },
+      h('div', { class: 'panel-title-wrap' },
+        h('h2', { class: 'panel-title' },
+          h('span', { class: 'panel-emoji', text: tab.emoji, 'aria-hidden': 'true' }),
+          h('span', { text: tab.label })
+        ),
+        h('p', { class: 'panel-sub', dataset: { role: 'meta' }, text: '' })
+      ),
+      refreshBtn
+    ),
+    h('p', { class: 'policy-note', text: '👁️ 바로 공개를 켜면 세 앱의 공지·업데이트 화면에 즉시 노출돼요 (Firebase Spark $0 · 로그인 없이 읽기). 끄면 임시저장 초안으로 관리자만 볼 수 있어요.' }),
+    formCard,
+    bannerEl,
+    h('div', { class: 'section-head' },
+      h('h3', { class: 'section-title', text: '📋 등록된 공지·업데이트' }),
+      h('span', { class: 'section-meta', dataset: { role: 'notice-count' } })
+    ),
+    h('div', { class: 'notice-filters' },
+      h('div', { class: 'field' }, h('span', { class: 'field-name', text: '앱 필터' }), appFilter.el),
+      h('div', { class: 'field' }, h('span', { class: 'field-name', text: '종류 필터' }), kindFilter.el)
+    ),
+    h('div', { class: 'panel-tools' }, searchBox),
+    listEl
+  );
+}
+
 /* ------------------------------ 콘솔 UI 구성 ------------------------------ */
 function mountIcons() {
   const topSettings = $('#btn-settings-top');
@@ -2416,6 +3182,8 @@ function mountIcons() {
   if (closeX) closeX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
   const vipCloseX = $('#vip-dlg-close-x');
   if (vipCloseX) vipCloseX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
+  const lbCloseX = $('#lightbox-close');
+  if (lbCloseX) lbCloseX.replaceChildren(svgIcon(ICON.close, { size: 18 }));
   const sideSettings = $('#btn-settings-side');
   if (sideSettings) sideSettings.replaceChildren(svgIcon(ICON.sliders, { size: 15 }), h('span', { text: '설정' }));
   const sideSignout = $('#btn-signout-side');
@@ -2458,6 +3226,7 @@ function buildPanel(tab) {
   }, svgIcon(ICON.refresh, { size: 19 }));
 
   if (tab.kind === 'redeem') return buildRedeemPanel(tab, refreshBtn);
+  if (tab.kind === 'notices') return buildNoticesPanel(tab, refreshBtn);
 
   const searchInput = h('input', {
     type: 'search', class: 'search-input', placeholder: tab.searchHint,
@@ -2481,6 +3250,17 @@ function buildPanel(tab) {
         renderList(tab.id);
       } },
     }, '🚨 크래시만'));
+    tools.appendChild(h('button', {
+      class: 'chip-toggle shot-toggle', type: 'button', 'aria-pressed': 'false',
+      'aria-label': `${tab.label} 스크린샷 첨부 문의만 보기`, dataset: { role: 'shot-filter' },
+      on: { click: (ev) => {
+        const btn = ev.currentTarget;
+        const next = !state.shotOnly[tab.id];
+        state.shotOnly[tab.id] = next;
+        btn.setAttribute('aria-pressed', String(next));
+        renderList(tab.id);
+      } },
+    }, '📎 스크린샷만'));
   }
 
   return h('section', {
@@ -2670,6 +3450,7 @@ function ticketCard(tab, item) {
   const appTag = asString(item.app);
   const docId = asString(item.id);
   const uid = asString(item.uid) || '—';
+  const shot = readTicketScreenshot(item);
 
   const logLabel = h('span', { text: '진단 로그 보기' });
   const logPre = h('pre', { class: 'log', hidden: true });
@@ -2717,10 +3498,18 @@ function ticketCard(tab, item) {
         hasCrash
           ? h('span', { class: 'badge crash', text: '🚨 크래시' })
           : h('span', { class: 'badge', text: '💬 문의' }),
+        shot ? h('span', { class: 'badge shot', text: '📎 스크린샷' }) : null,
         appTag ? h('span', { class: 'chip app-chip', text: appTag }) : null,
         h('span', { class: 'ticket-time', text: fmtRel(created), title: fmtAbs(created) })
       ),
       h('p', { class: 'ticket-msg', text: asString(item.message) || '(메시지 없음)' }),
+      shot ? h('button', {
+        class: 'shot-thumb', type: 'button', 'aria-label': '첨부 스크린샷 크게 보기',
+        on: { click: () => openLightbox(shot, docId) },
+      }, h('img', {
+        src: `data:${shot.mime};base64,${shot.base64}`,
+        alt: '문의 첨부 스크린샷', loading: 'lazy', decoding: 'async',
+      })) : null,
       h('div', { class: 'meta-grid' },
         metaBox('버전', asString(item.appVersion) || '—'),
         metaBox('기기', asString(item.deviceModel) || '—'),
@@ -2739,6 +3528,7 @@ function renderList(tabId) {
   const tab = TAB_BY_ID[tabId];
   if (!tab) return;
   if (tab.kind === 'redeem') { renderRedeemTab(); return; }
+  if (tab.kind === 'notices') { renderNoticesTab(); return; }
   const panel = document.getElementById(`panel-${tabId}`);
   if (!panel) return;
   const listEl = panel.querySelector('[data-role="list"]');
@@ -2751,10 +3541,12 @@ function renderList(tabId) {
   const items = Array.isArray(state.data[tabId]) ? state.data[tabId] : [];
   const queryText = (state.search[tabId] || '').trim().toLowerCase();
   const crashOnly = tab.kind === 'tickets' && state.crashOnly[tabId] === true;
+  const shotOnly = tab.kind === 'tickets' && state.shotOnly[tabId] === true;
 
   const entries = [];
   items.forEach((item, idx) => {
     if (crashOnly && item.hasCrash !== true) return;
+    if (shotOnly && !readTicketScreenshot(item)) return;
     if (queryText && !matchesQuery(tab, item, queryText)) return;
     entries.push({ item, idx });
   });
@@ -2768,7 +3560,7 @@ function renderList(tabId) {
   if (loading) metaText = '불러오는 중…';
   else if (errText) metaText = '불러오기 실패';
   else {
-    metaText = (queryText || crashOnly) ? `전체 ${items.length}건 · 표시 ${entries.length}건` : `전체 ${items.length}건`;
+    metaText = (queryText || crashOnly || shotOnly) ? `전체 ${items.length}건 · 표시 ${entries.length}건` : `전체 ${items.length}건`;
     if (items.length >= tab.limitCount) metaText += ` · 최대 ${tab.limitCount}건`;
     if (state.loadedAt[tabId]) metaText += ` · ${fmtRel(new Date(state.loadedAt[tabId]))} 갱신`;
   }
@@ -2796,7 +3588,7 @@ function renderList(tabId) {
     return;
   }
   if (entries.length === 0) {
-    listEl.appendChild(emptyCard('🔍', '조건에 맞는 항목이 없어요', '검색어를 지우거나 "크래시만" 필터를 꺼 보세요.'));
+    listEl.appendChild(emptyCard('🔍', '조건에 맞는 항목이 없어요', '검색어를 지우거나 "크래시만" · "스크린샷만" 필터를 꺼 보세요.'));
     return;
   }
   const frag = document.createDocumentFragment();
@@ -2931,7 +3723,7 @@ async function runConfirmedDelete() {
     }
   } catch (err) {
     console.warn('[PulseAdmin] delete failed', err && err.code);
-    errEl.textContent = current.custom ? describeRedeemError(err) : describeFirestoreError(err);
+    errEl.textContent = current.custom ? (current.custom.describeError ? current.custom.describeError(err) : describeRedeemError(err)) : describeFirestoreError(err);
     errEl.hidden = false;
     finalBtn.disabled = false;
     finalBtn.textContent = current.custom ? (current.custom.finalLabel || '삭제') : confirmFinalLabel(current.tab);
@@ -3053,6 +3845,29 @@ function wireStaticUI() {
   $('#btn-settings-side').addEventListener('click', openSettings);
   $('#btn-signout-top').addEventListener('click', () => { void doSignOut(); });
   $('#btn-signout-side').addEventListener('click', () => { void doSignOut(); });
+
+  const dlgLightbox = $('#dlg-lightbox');
+  if (dlgLightbox) {
+    const lbClose = $('#lightbox-close');
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    const lbCloseBtn = $('#lightbox-close-btn');
+    if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+    const lbSave = $('#lightbox-save');
+    if (lbSave) lbSave.addEventListener('click', saveLightboxImage);
+    const lbStage = $('#lightbox-stage');
+    if (lbStage) lbStage.addEventListener('click', (ev) => { if (ev.target === lbStage) closeLightbox(); });
+    dlgLightbox.addEventListener('click', (ev) => {
+      const t = ev.target;
+      if (t === dlgLightbox || (t && t.classList && t.classList.contains('lightbox-card'))) closeLightbox();
+    });
+    dlgLightbox.addEventListener('close', () => {
+      const img = $('#lightbox-img');
+      if (img) { img.onload = null; img.removeAttribute('src'); }
+      const meta = $('#lightbox-meta');
+      if (meta) meta.textContent = '—';
+      lightboxState = null;
+    });
+  }
 
   $('#settings-save').addEventListener('click', saveSettingsFromInput);
   $('#settings-clear').addEventListener('click', clearSettings);

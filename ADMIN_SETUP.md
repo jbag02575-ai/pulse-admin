@@ -23,11 +23,19 @@
 3. 규칙 편집기의 기존 내용을 **전부 지우고**, 이 폴더의 `firestore.rules` 내용을 **통째로 붙여넣기**
 4. 오른쪽 위 **게시(Publish)** → "규칙이 게시됨" 확인
 
+> ⚠️ **이전에 이미 규칙을 게시한 적이 있다면(v5 이하) 꼭 다시 붙여넣고 게시하세요.** v6에서 `app_notices`(공지·업데이트) 규칙과 문의 스크린샷 선택 필드(`screenshotBase64` · `screenshotMime`)가 추가됐어요. 다시 게시하지 않으면 문의에 스크린샷을 첨부하거나 공지를 불러올 때 `permission-denied`가 떠요.
+
 **이렇게 바뀌어요 (기존 기능은 그대로)**
 
 - `fold_leaderboard`: 앱 사용자는 지금처럼 읽기(로그인) + 본인 기록만 만들기/수정. **삭제는 `jbag02575@gmail.com` 관리자만** 가능
 - `support_tickets`(PulseCare): 앱 사용자는 지금처럼 **보내기만** 가능. **읽기·삭제는 관리자만**, 수정은 아무도 못 함
-- `lingo_tickets`(PulseLingo) · `miles_tickets`(PulseMiles): `support_tickets`와 동일한 스키마(+선택 필드 `app`)로 **미리 준비**해 둠
+  - *(v6+)* 선택 스크린샷 첨부 2키 추가 허용: `screenshotBase64`(450,000자 이하) · `screenshotMime`(`image/jpeg` · `image/webp` · `image/png`). 없던 기존 9키 문의는 100% 그대로 통과
+- `lingo_tickets`(PulseLingo) · `miles_tickets`(PulseMiles): `support_tickets`와 동일한 스키마(+선택 필드 `app`)로 **미리 준비**해 둠 — 선택 스크린샷 2키도 동일하게 허용
+- **`app_notices/{noticeId}`** *(신규 · 공지사항 · 업데이트 릴리즈 노트 통합 컬렉션)*
+  - **읽기**: 관리자 또는 `published == true` — 공개한 공지·업데이트는 **로그인 없이 누구나** 읽어요. 앱은 `where('published','==',true)` 단일 필드 쿼리만 써서 복합 인덱스가 필요 없어요
+  - **임시저장 초안(`published == false`)은 관리자만** 읽기 가능
+  - **만들기·수정·삭제는 관리자만** — 값 검증(`isValidNotice`) 통과 시에만 저장
+  - 허용 키: 필수 9키 `app`(`ALL`/`PulseCare`/`PulseLingo`/`PulseMiles`) · `kind`(`notice`/`release`/`maintenance`) · `versionName`(32자 이하) · `title`(1~120자) · `body`(1~3000자) · `pinned` · `published` · `createdAt` · `updatedAt`(=`request.time`) + 선택 3키 `titleEn`(120자 이하) · `bodyEn`(3000자 이하) · `storeUrl`(500자 이하, 빈 문자열 또는 `https://`로 시작). 그 외 키는 `hasOnly` 화이트리스트로 거부
 - **`redeem_codes/{codeHash}`** *(신규 · 1회용 리딤코드 · 무료 선물 쿠폰)*
   - 문서 ID = 평문 코드 정규화(`code.toUpperCase().replace(/[^A-Z0-9]/g, '')`) 후 **SHA-256 소문자 hex 64자**. 평문 코드는 DB에 저장하지 않음
   - **목록(`list`)은 관리자만** (일반 유저 스캔 100% 차단) / 정확한 해시 1건 조회(`get`)는 로그인한(익명 포함) 사용자만
@@ -106,8 +114,19 @@
 
 ## 사용법 (짧게)
 
-- **탭 5개**: `🏆 폴드 순위표` · `🩺 PulseCare` · `🎙️ PulseLingo` · `🏁 PulseMiles` · `🎟️ 코드·VIP`
-  - 폰에서는 화면 아래 **하단 5탭**, PC(≥840px)에서는 **왼쪽 슬림 사이드바**로 자동 전환돼요.
+- **탭 6개**: `🏆 폴드 순위표` · `🩺 PulseCare` · `🎙️ PulseLingo` · `🏁 PulseMiles` · `🎟️ 코드·VIP` · `📢 공지·업데이트`
+  - 폰에서는 화면 아래 **하단 6탭**(`순위표` · `Care` · `Lingo` · `Miles` · `코드·VIP` · `공지`), PC(≥840px)에서는 **왼쪽 슬림 사이드바**로 자동 전환돼요.
+- **📢 공지·업데이트 탭** (`app_notices` — 세 앱 공통 공지·업데이트 릴리즈 노트):
+  - **앱 선택**: `ALL` · `PulseCare` · `PulseLingo` · `PulseMiles` / **종류**: `📢 공지`(`notice`) · `🚀 업데이트`(`release`) · `🛠️ 점검·중요`(`maintenance`)
+  - **앱 버전(`versionName`)**: `kind = release`(업데이트)일 때 입력 필수·강조 표시(예: `1.6.5`), 공지·점검은 선택
+  - **제목(한국어)** 최대 120자 · **본문(한국어)** 최대 3000자 — 입력하는 대로 실시간 글자 수 표시
+  - **`🌍 해외 사용자 영어 (선택)`** 펼침: `titleEn`(120자) · `bodyEn`(3000자)
+  - **스토어 업데이트 링크(선택)**: `https://`로 시작하는 주소만 저장 가능(아니면 빨간 테두리 + 안내)
+  - **토글**: `📌 상단 고정 (앱 홈 배너 노출)` · `👁️ 바로 공개`(끄면 임시저장 초안 — 관리자만 보임)
+  - **`[🚀 릴리즈 노트 템플릿 채우기]`**: 선택한 앱·버전으로 제목·본문 초안을 채워 줘요(이미 내용이 있으면 덮어쓰지 않음)
+  - **목록**: 앱 필터(`전체`/`ALL`/`PulseCare`/`PulseLingo`/`PulseMiles`) · 종류 필터(`전체`/`공지`/`업데이트`/`점검`) · 검색(제목·본문·버전) / 정렬은 `📌 고정` 먼저, 그다음 최신순
+  - **카드 배지**: 종류 · 앱 · 버전 · `📌 고정` · `임시저장`(미공개) · `🌍 EN` / 버튼: `[수정]` · `[📌 고정/해제]` · `[👁️ 공개]/[🙈 숨김]` · `[삭제]`(2단계 확인)
+  - `permission-denied`가 뜨면 목록 위 노란 배너와 함께 `firestore.rules` 재게시를 안내해요
 - **🎟️ 코드·VIP 탭** (관리자 1회용 리딤코드 + 무료 선물 쿠폰 + VIP 명단):
   - 정책 안내: *무료 선물·테스터·보상용 전용 (외부 유료 판매 시 Play 결제 정책 위반)*
   - **앱 선택**: `ALL(PA)` · `PulseCare(PC)` · `PulseLingo(PL)` · `PulseMiles(PM)` — 코드 접두사가 앱마다 달라요
@@ -123,7 +142,8 @@
   - **VIP 목록 (`admin_vip`)**: UID 직접 입력 발급/수정(`PRO` · `AI 패스` · `관리자 배지` 체크, 혜택 기간, 메모) + 카드의 `[수정]` / `[회수]`(2단계 확인)
   - **문의 카드의 `[👑 VIP 부여]`**: `PulseCare` · `PulseLingo` · `PulseMiles` 문의 카드에서 클릭 1번 → 해당 `uid`에 VIP(기본 PRO · 평생)를 바로 부여
 - **검색**: 입력하면 바로 필터돼요. (순위표 = 닉네임·기기명 / 문의함 = 메시지·기기·버전·OS·언어 등)
-- **문의함 필터**: `🚨 크래시만` 버튼으로 크래시 문의만 볼 수 있어요.
+- **문의함 필터**: `🚨 크래시만` · `📎 스크린샷만` 버튼으로 크래시 문의나 스크린샷이 첨부된 문의만 볼 수 있어요(둘 다 켜면 둘 다 해당하는 문의만).
+- **문의 스크린샷 첨부(v6+)**: 앱 문의에 `screenshotBase64` + `screenshotMime`이 있으면 카드에 `📎 스크린샷` 배지와 썸네일(최대 높이 220px)이 떠요. 썸네일을 누르면 **전체화면 라이트박스**가 열려 원본 크기·대략 용량(KB)·MIME을 보여 주고 `[⬇️ 이미지 저장]`(`pulse-ticket-{문서ID}.jpg/png/webp`) · 닫기 버튼 · Esc · 배경 클릭으로 닫을 수 있어요. Firebase Storage 없이(Spark $0) Firestore 문서 안에 base64(45만 자 이하 ≈ 330KB 원본)로만 저장해요.
 - **새로고침**: 각 탭 오른쪽 위 ↻ 버튼. 다른 탭에 갔다 오면 1분이 지났을 때 자동으로 새로 불러와요.
 - **삭제(2단계 확인)**:
   - 순위표 `삭제` → ① "순위표 기록을 삭제할까요? (1/2)" → **다음 단계** → ② "정말 삭제할까요? (2/2)" → **영구 삭제**
@@ -139,7 +159,7 @@
 
 | 화면에 뜨는 메시지 | 원인·해결 |
 |---|---|
-| `권한이 거부됐어요 (permission-denied)` | ① `firestore.rules` 게시 확인 ② `jbag02575@gmail.com`으로 로그인 확인 ③ `email_verified`가 true인 Google 계정인지 확인 |
+| `권한이 거부됐어요 (permission-denied)` | ① `firestore.rules` 게시 확인(v6는 `app_notices` · 스크린샷 2키 포함 — 이미 게시했던 적이 있으면 **다시 붙여넣고 게시**) ② `jbag02575@gmail.com`으로 로그인 확인 ③ `email_verified`가 true인 Google 계정인지 확인 |
 | `auth/unauthorized-domain` | ②-4 승인된 도메인에 배포 주소의 **호스트**(`jbag02575-ai.github.io`) 추가 |
 | `auth/operation-not-allowed` | ② Google 로그인 **사용 설정**이 꺼져 있음 |
 | `auth/configuration-not-found` | Authentication이 아직 시작 전 → 콘솔에서 **시작하기** |
@@ -161,6 +181,9 @@
 - **이중 차단**: 콘솔 화면에서도 관리자가 아닌 이메일은 즉시 로그아웃시켜요.
 - **앱 사용자 권한은 그대로**: 익명 인증 사용자는 `fold_leaderboard` 읽기 + 본인 기록 쓰기, `*_tickets` 생성만 가능해요. 오류함 읽기·삭제·수정은 앱에서도 불가.
 - **비밀값 0건**: `index.html`에는 API 키·비밀번호·토큰이 하드코딩돼 있지 않고, Firebase 웹 앱 설정은 브라우저 localStorage에만 사용자가 직접 넣어요. Public 저장소에 올려도 안전해요. 검색엔진에는 `noindex` 메타로 색인되지 않게 해 두었어요.
-- **XSS 안전**: Firestore에서 읽은 모든 값(닉네임·메시지·진단 로그·인증서 필드 등)은 `textContent`/DOM 생성으로만 그려요. (`innerHTML` 사용 0건)
+- **XSS 안전**: Firestore에서 읽은 모든 값(닉네임·메시지·진단 로그·인증서 필드·공지 제목/본문 등)은 `textContent`/DOM 생성으로만 그려요. (`innerHTML` 사용 0건)
+  - 스크린샷은 `screenshotMime`이 `image/jpeg` · `image/webp` · `image/png` 중 하나이고 `screenshotBase64`가 `/^[A-Za-z0-9+/=\s]+$/` · 45만 자 이하일 때만 `data:` 이미지로 그려요(아니면 무시)
+  - `storeUrl`은 `https://`로 시작하고 URL로 해석되는 주소일 때만 `href`에 넣어요
+- **공지·업데이트 공개 범위**: `app_notices`는 `published == true`인 문서만 로그인 없이 읽혀요(`allow read: if isAdmin() || resource.data.published == true`). 초안은 관리자만 읽고, 쓰기·삭제는 관리자만 가능해요. 공지·목록은 모두 텍스트(개인정보 없음)이며 Firebase Storage를 쓰지 않아 Spark 무료 플랜($0) 그대로예요.
 - **배터리 인증서 공개 검증**: `battery_certs`는 개인정보 0건(기종·건강도·사이클·신뢰등급·측정일·해시)만 저장하고, 누구나 **정확한 `certId` 1건만 `get`** 가능해요. 목록 스캔은 관리자만, 수정은 규칙상 불가(`allow update: if false`)예요. 검증 페이지는 로그인·API 키 없이 `firestore.googleapis.com` 공개 REST GET 1건만 호출해요.
 - **외부 요청 최소화**: Firebase 공식 CDN ESM(`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js` 10.14.1) 3개 + 배터리 인증서 공개 검증 시 Firestore 공식 REST(`firestore.googleapis.com`) 1건뿐. 폰트·이미지·분석·광고 스크립트 0건.
