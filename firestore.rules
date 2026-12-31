@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ============================================================================
-// Pulse 삼총사 통합 보안 규칙 — PulseCare · PulseLingo · PulseMiles
+// Pulse 통합 보안 규칙 — PulseCare · PulseLingo · PulseMiles · PulseRecover
 // ----------------------------------------------------------------------------
 // 컬렉션
 //   · fold_leaderboard/{uid}      폴드 순위표 (PulseCare)
@@ -15,6 +15,9 @@ rules_version = '2';
 //   · miles_tickets/{ticketId}    PulseMiles 오류·문의함 (lingo_tickets 와 동일)
 //       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
 //       - 선택 스크린샷 첨부(v6+): screenshotBase64 · screenshotMime (support_tickets 와 동일)
+//   · recover_tickets/{ticketId}  PulseRecover 오류·문의함 (lingo_tickets / miles_tickets 와 동일, v7+)
+//       - 앱: 생성만 가능 / 읽기·삭제: 관리자만 / 수정: 누구도 불가
+//       - 선택 스크린샷 첨부: screenshotBase64 · screenshotMime (support_tickets 와 동일)
 //   · redeem_codes/{codeHash}     1회용 리딤코드 · 선물 쿠폰 (문서 ID = 평문 코드의 SHA-256 hex)
 //       - 평문 코드는 저장하지 않음 / list: 관리자만 / get: 로그인 사용자(정확한 해시 1건)
 //       - create, delete: 관리자만 / update: 관리자 또는 미사용·미만료 코드를 본인 uid로 1회 사용 처리
@@ -145,6 +148,20 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // ------------------------------------------------------------------------
+    // 4-1) PulseRecover 오류함 recover_tickets — lingo_tickets / miles_tickets 와 동일 (v7+)
+    // ------------------------------------------------------------------------
+    match /recover_tickets/{ticketId} {
+      allow create: if request.auth != null
+        && hasOnlyPulseTicketKeys(request.resource.data)
+        && isValidTicketCore(request.resource.data)
+        && isValidOptionalApp(request.resource.data)
+        && isValidOptionalScreenshot(request.resource.data);
+
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
     // ---- 오류·문의함 공통 검증 함수 ------------------------------------------
 
     // support_tickets 필수 키 9개 유지 + 선택 스크린샷 2키(screenshotBase64 · screenshotMime)만 추가 허용
@@ -156,7 +173,7 @@ service cloud.firestore {
                               'screenshotBase64', 'screenshotMime']);
     }
 
-    // lingo_tickets / miles_tickets — 필수 9개 + 선택 필드 'app' + 선택 스크린샷 2키만 허용
+    // lingo_tickets / miles_tickets / recover_tickets — 필수 9개 + 선택 필드 'app' + 선택 스크린샷 2키만 허용
     function hasOnlyPulseTicketKeys(d) {
       return d.keys().hasAll(['uid', 'message', 'report', 'appVersion', 'deviceModel',
                                'androidVersion', 'locale', 'hasCrash', 'createdAt'])
@@ -321,7 +338,7 @@ service cloud.firestore {
     function isValidNotice(d) {
       return d.keys().hasAll(['app', 'kind', 'versionName', 'title', 'body', 'pinned', 'published', 'createdAt', 'updatedAt'])
         && d.keys().hasOnly(['app', 'kind', 'versionName', 'title', 'body', 'titleEn', 'bodyEn', 'storeUrl', 'pinned', 'published', 'createdAt', 'updatedAt'])
-        && d.app in ['ALL', 'PulseCare', 'PulseLingo', 'PulseMiles']
+        && d.app in ['ALL', 'PulseCare', 'PulseLingo', 'PulseMiles', 'PulseRecover']
         && d.kind in ['notice', 'release', 'maintenance']
         && d.versionName is string && d.versionName.size() <= 32
         && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
